@@ -16,7 +16,7 @@
       }
     } catch (e) {}
   </script>
-  <title>⚔️ Clinical Battle Arena (v2.3-HQ) | ภก.รัฐนนท์ แสงไทยทวีพร</title>
+  <title>⚔️ Clinical Battle Arena (v3.0-HQ) | ภก.รัฐนนท์ แสงไทยทวีพร</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800;900&family=Sarabun:wght@400;500;600;700&family=Bungee&display=swap" rel="stylesheet">
@@ -794,6 +794,11 @@
       border: 1px solid var(--tone-emerald-border);
       color: var(--tone-emerald-ink);
     }
+    .impact-badge {
+      background: var(--tone-amber-bg);
+      border: 1px solid var(--tone-amber-border);
+      color: var(--tone-amber-ink);
+    }
     .paper-title {
       font-size: 0.96rem;
       font-weight: 700;
@@ -1108,9 +1113,9 @@
   </nav>
 
   <header class="arena-header">
-    <div class="live-tag">🟢 7-TRACK CLINICAL SENTINEL • 5-ALLIED HQs LINKED</div>
+    <div class="live-tag">🟢 PUBMED SENTINEL v3.0-HQ • ZERO-REPEAT &amp; DYNAMIC ARENA</div>
     <h1 class="arena-title">⚔️ CLINICAL BATTLE ARENA</h1>
-    <div class="arena-subtitle">ระบบเฝ้าระวังหลักฐานเชิงประจักษ์ 7 สายงานคลินิก • กรองเฉพาะงานวิจัยคุณภาพ N ≥ 30 &amp; Free PMC • รพ.เสิงสาง</div>
+    <div class="arena-subtitle">ระบบเฝ้าระวังงานวิจัยยา PubMed รายสัปดาห์ (3 คลินิกหลัก + 4 หมวดเปิดกว้างเภสัชกรรมคลินิก &amp; ความปลอดภัย) • รพ.เสิงสาง</div>
     <div class="kpi-strip">
       <div class="kpi-chip">📅 อัปเดตล่าสุด: <strong>2026-11-30</strong></div>
       <div class="kpi-chip">📚 เปเปอร์ผ่านเกณฑ์: <strong>15 เรื่อง</strong></div>
@@ -1127,13 +1132,13 @@
 
     <div class="filter-scroll no-print" id="trackPills">
       <button class="pill-btn active" onclick="filterTrack('all', this)">🌟 ทั้งหมด (7 หมวด)</button>
-      <button class="pill-btn" data-pill-track="asthma_copd" onclick="filterTrack('asthma_copd', this)">🫁 Asthma/COPD <span class="pill-count">3</span></button>
+      <button class="pill-btn" data-pill-track="asthma_copd" onclick="filterTrack('asthma_copd', this)">🫁 Asthma/COPD <span class="pill-count">2</span></button>
       <button class="pill-btn" data-pill-track="smoking_cessation" onclick="filterTrack('smoking_cessation', this)">🚭 เลิกบุหรี่ (Smoking) <span class="pill-count">2</span></button>
-      <button class="pill-btn" data-pill-track="thai_herbs" onclick="filterTrack('thai_herbs', this)">🌿 สมุนไพรไทย (Herbs) <span class="pill-count">2</span></button>
-      <button class="pill-btn" data-pill-track="cardio_renal" onclick="filterTrack('cardio_renal', this)">🫀 Cardio-Renal (CRM) <span class="pill-count">3</span></button>
-      <button class="pill-btn" data-pill-track="anticoagulation" onclick="filterTrack('anticoagulation', this)">🩸 Anticoagulants (HAD) <span class="pill-count">2</span></button>
-      <button class="pill-btn" data-pill-track="ams_rdu" onclick="filterTrack('ams_rdu', this)">🦠 ยาปฏิชีวนะ (AMS) <span class="pill-count">1</span></button>
-      <button class="pill-btn" data-pill-track="deprescribing" onclick="filterTrack('deprescribing', this)">👴 Deprescribing <span class="pill-count">2</span></button>
+      <button class="pill-btn" data-pill-track="schizophrenia_psych" onclick="filterTrack('schizophrenia_psych', this)">🧠 จิตเภท (Schizophrenia) <span class="pill-count">2</span></button>
+      <button class="pill-btn" data-pill-track="trending_drug_trials" onclick="filterTrack('trending_drug_trials', this)">🔥 Hot Drug Trials <span class="pill-count">3</span></button>
+      <button class="pill-btn" data-pill-track="clinical_pharmacy_practice" onclick="filterTrack('clinical_pharmacy_practice', this)">💊 Clinical Pharmacy <span class="pill-count">2</span></button>
+      <button class="pill-btn" data-pill-track="drug_safety_adr" onclick="filterTrack('drug_safety_adr', this)">⚠️ Drug Safety & ADR <span class="pill-count">2</span></button>
+      <button class="pill-btn" data-pill-track="ams_deprescribing" onclick="filterTrack('ams_deprescribing', this)">🛡️ AMS & Deprescribing <span class="pill-count">2</span></button>
     </div>
 
     <!-- DYNAMIC MULTI-BOUT MAIN EVENT ARENA (Fix #4) -->
@@ -1175,129 +1180,129 @@
       </div>
       <div class="champ-deck-grid">
         
-        <div class="champ-card" data-track-id="asthma_copd" onclick="handleChampCardClick('asthma_copd', event)">
+        <div class="champ-card" data-track-id="asthma_copd" data-bout-id="asthma_copd" onclick="handleChampCardClick('asthma_copd', event)">
           <div class="champ-header">
-            <span class="champ-tag">🫁 Inhaler: Triple vs Dual</span>
-            <span class="champ-status">🥊 KO VERDICT</span>
+            <span class="champ-tag">🫁 เด็กหอบหืด: Dupilumab vs Omalizumab</span>
+            <span class="champ-status">⭐ คู่เอก #1</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 Single Inhaler Triple (Trelegy)</div>
+            <div class="champ-fighter red">🔴 Dupilumab</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 Dual Bronchodilators (LAMA+LABA)</div>
+            <div class="champ-fighter blue">🔵 Omalizumab</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> Triple Therapy ลด Exacerbation ขาดลอย คุ้มค่าสูงสุดตัดวงจร Re-admission รพ.เสิงสาง
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> Dupilumab ลดหอบกำเริบยืนหนึ่ง Omalizumab เด่นเรื่องปอดและปลอดภัย!
           </div>
           <div class="champ-footer">
-            <button class="champ-read-btn" onclick="goToFormalTrack('asthma_copd')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
+            <button type="button" class="champ-read-btn" onclick="goToFormalTrack('asthma_copd')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
           </div>
         </div>
 
-        <div class="champ-card" data-track-id="smoking_cessation" onclick="handleChampCardClick('smoking_cessation', event)">
+        <div class="champ-card" data-track-id="smoking_cessation" data-bout-id="smoking_cessation" onclick="handleChampCardClick('smoking_cessation', event)">
           <div class="champ-header">
-            <span class="champ-tag">🚭 คลินิกฟ้าใส: Smoking Cessation</span>
-            <span class="champ-status">🥊 KO VERDICT</span>
+            <span class="champ-tag">🚬 เลิกบุหรี่: EXIT โครงการผู้ไร้บ้าน</span>
+            <span class="champ-status">⭐ คู่เอก #2</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 สูตรผสม BUP + ZON</div>
+            <div class="champ-fighter red">🔴 EXIT Intervention</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 สูตรเดี่ยว BUP + ชาหญ้าดอกขาว</div>
+            <div class="champ-fighter blue">🔵 Standard Care</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> คลินิกฟ้าใส รพ.เสิงสาง ชู Bupropion + ชาหญ้าดอกขาว พร้อมใช้งานจริงทันที
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> EXIT จับมือเภสัชชุมชนและโค้ชโทรศัพท์ ช่วยผู้ไร้บ้านพิชิตนิโคติน!
           </div>
           <div class="champ-footer">
-            <button class="champ-read-btn" onclick="goToFormalTrack('smoking_cessation')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
+            <button type="button" class="champ-read-btn" onclick="goToFormalTrack('smoking_cessation')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
           </div>
         </div>
 
-        <div class="champ-card" data-track-id="thai_herbs" onclick="handleChampCardClick('thai_herbs', event)">
+        <div class="champ-card" data-track-id="schizophrenia_psych" data-bout-id="schizophrenia_psych" onclick="handleChampCardClick('schizophrenia_psych', event)">
           <div class="champ-header">
-            <span class="champ-tag">🌿 สมุนไพรไทย: ฟ้าทะลายโจร</span>
-            <span class="champ-status">🥊 KO VERDICT</span>
+            <span class="champ-tag">🧠 จิตเภท: เริ่มยาคู่ vs ยาเดี่ยว</span>
+            <span class="champ-status">⭐ คู่เอก #3</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 ฟ้าทะลายโจร (Andrographolide)</div>
+            <div class="champ-fighter red">🔴 Antipsychotic Co-initiation</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 Symptomatic Treatment แผนปัจจุบัน</div>
+            <div class="champ-fighter blue">🔵 Monotherapy Initiation</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> ฟ้าทะลายโจรลดไอเจ็บคอเร็วกว่า หนุนธง RDU ตัด Antibiotics ในหวัดพร่ำเพรื่อ
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> เริ่มยาคู่ต้านโรคจิต เร่งผลตอบสนองไว ไม่เพิ่ม ADR ระยะสั้น!
           </div>
           <div class="champ-footer">
-            <button class="champ-read-btn" onclick="goToFormalTrack('thai_herbs')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
+            <button type="button" class="champ-read-btn" onclick="goToFormalTrack('schizophrenia_psych')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
           </div>
         </div>
 
-        <div class="champ-card" data-track-id="cardio_renal" onclick="handleChampCardClick('cardio_renal', event)">
+        <div class="champ-card" data-track-id="trending_drug_trials" data-bout-id="trending_drug_trials" onclick="handleChampCardClick('trending_drug_trials', event)">
           <div class="champ-header">
-            <span class="champ-tag">🫀 Cardio-Renal: SGLT2i</span>
-            <span class="champ-status">🥊 KO VERDICT</span>
+            <span class="champ-tag">🥊 ดวลยาลดความดัน</span>
+            <span class="champ-status">🥊 ไฮไลต์ #4</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 Dapagliflozin 10 mg</div>
+            <div class="champ-fighter red">🔴 มุมแดง: ยาลดความดัน</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 Standard Care เดี่ยว</div>
+            <div class="champ-fighter blue">🔵 มุมน้ำเงิน: กลุ่มเสี่ยงต่ำ</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> Dapagliflozin ชนะขาดทั้งกลุ่ม DM และ Non-DM คุ้มค่าลด Re-admission รพ.เสิงสาง
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> ยาลดความดันลดเสี่ยงหัวใจได้ทุกเรต ความเสี่ยงต่ำกว่า 4 เปอร์เซ็นต์ก็ฟาดเรียบ!
           </div>
           <div class="champ-footer">
-            <button class="champ-read-btn" onclick="goToFormalTrack('cardio_renal')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
+            <button type="button" class="champ-read-btn" onclick="goToFormalTrack('trending_drug_trials')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
           </div>
         </div>
 
-        <div class="champ-card" data-track-id="anticoagulation" onclick="handleChampCardClick('anticoagulation', event)">
+        <div class="champ-card" data-track-id="ams_deprescribing" data-bout-id="ams_deprescribing" onclick="handleChampCardClick('ams_deprescribing', event)">
           <div class="champ-header">
-            <span class="champ-tag">🩸 Anticoagulants: VTE Prevention</span>
-            <span class="champ-status">🥊 KO VERDICT</span>
+            <span class="champ-tag">🥊 ดวลปอดอักเสบ</span>
+            <span class="champ-status">🥊 ไฮไลต์ #5</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 Aspirin 81 mg BID</div>
+            <div class="champ-fighter red">🔴 มุมแดง: ปฏิชีวนะระยะสั้น</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 Warfarin / Rivaroxaban</div>
+            <div class="champ-fighter blue">🔵 มุมน้ำเงิน: ปฏิชีวนะระยะยาว</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> Aspirin ได้ผล Non-inferior เลือดออกน้อยกว่า ไม่ต้องเจาะ INR ลดภาระคลินิกวาร์ฟาริน
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> เทียบชัดๆ ยาปฏิชีวนะสั้นยาวในปอดอักเสบ ชี้ชะตาด้วยความรุนแรงของโรค!
           </div>
           <div class="champ-footer">
-            <button class="champ-read-btn" onclick="goToFormalTrack('anticoagulation')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
+            <button type="button" class="champ-read-btn" onclick="goToFormalTrack('ams_deprescribing')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
           </div>
         </div>
 
-        <div class="champ-card" data-track-id="ams_rdu" onclick="handleChampCardClick('ams_rdu', event)">
+        <div class="champ-card" data-track-id="clinical_pharmacy_practice" data-bout-id="clinical_pharmacy_practice" onclick="handleChampCardClick('clinical_pharmacy_practice', event)">
           <div class="champ-header">
-            <span class="champ-tag">🦠 Short-Course Antibiotics (AMS)</span>
-            <span class="champ-status">🥊 KO VERDICT</span>
+            <span class="champ-tag">🥊 ดวลหัวใจล้มเหลว</span>
+            <span class="champ-status">🥊 ไฮไลต์ #6</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 Short-Course Amoxicillin (3–5 วัน)</div>
+            <div class="champ-fighter red">🔴 มุมแดง: ทีมดูแลตนเอง</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 Standard-Course (7–10 วัน)</div>
+            <div class="champ-fighter blue">🔵 มุมน้ำเงิน: การแพทย์ทั่วไป</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> Short-Course Amox 3–5 วัน หายเท่ากัน Adherence สูง ลดเชื้อดื้อยา ประหยัดงบ รพ.
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> โปรแกรมดูแลตัวเองในใจล้มเหลว เน้นยาสร้างสุข พยาบาลนำทัพสู้โรค!
           </div>
           <div class="champ-footer">
-            <button class="champ-read-btn" onclick="goToFormalTrack('ams_rdu')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
+            <button type="button" class="champ-read-btn" onclick="goToFormalTrack('clinical_pharmacy_practice')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
           </div>
         </div>
 
-        <div class="champ-card" data-track-id="deprescribing" onclick="handleChampCardClick('deprescribing', event)">
+        <div class="champ-card" data-track-id="drug_safety_adr" data-bout-id="drug_safety_adr" onclick="handleChampCardClick('drug_safety_adr', event)">
           <div class="champ-header">
-            <span class="champ-tag">👴 Deprescribing: Tapering ยานอนหลับ</span>
-            <span class="champ-status">🥊 KO VERDICT</span>
+            <span class="champ-tag">🥊 ดวลความปลอดภัยเฟส 1</span>
+            <span class="champ-status">🥊 ไฮไลต์ #7</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 Pharmacist-Led Deprescribing</div>
+            <div class="champ-fighter red">🔴 มุมแดง: ยาศึกษาวิจัย</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 Usual Care (Status Quo)</div>
+            <div class="champ-fighter blue">🔵 มุมน้ำเงิน: ยาหลอก</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> Pharmacist Tapering ยานอนหลับ ลดหกล้ม 40% คุ้มครองผู้สูงอายุและเซฟค่ารักษา
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> เทียบผลข้างเคียงเฟส 1 ในอาสาสมัครสุขภาพดี สถิติฟ้องต้องระวังวิธีวิเคราะห์!
           </div>
           <div class="champ-footer">
-            <button class="champ-read-btn" onclick="goToFormalTrack('deprescribing')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
+            <button type="button" class="champ-read-btn" onclick="goToFormalTrack('drug_safety_adr')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
           </div>
         </div>
       </div>
@@ -1337,113 +1342,80 @@
         <section class="track-section" data-track-id="asthma_copd">
           <div class="track-header">
             <span class="track-icon">🫁</span>
-            <h2 class="track-title">1. เภสัชบำบัดโรคหอบหืดและปอดอุดกั้นเรื้อรัง (Asthma &amp; COPD Pharmacotherapy)</h2>
-            <span class="track-window">ย้อนหลัง 14 วัน</span>
+            <h2 class="track-title">1. เภสัชบำบัดโรคหอบหืดและปอดอุดกั้นเรื้อรัง (Asthma &amp; COPD Clinic)</h2>
+            <span class="track-window">สแกน 7 วัน (Zero-Repeat)</span>
           </div>
           
             <article class="paper-card">
               <div class="paper-top-bar">
                 <span class="formulary-tag tier-PTC_CANDIDATE">🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC</span>
                 <div class="badge-group">
-                  <span class="meta-badge n-badge">📚 4 Studies (SR/NMA)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13812850/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                  <span class="meta-badge impact-badge">🔥 Impact 77/100</span>
+                  <span class="meta-badge n-badge">📚 13 Studies (SR/NMA) • 👥 N=3,269</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13788454/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
                 </div>
               </div>
-              <h3 class="paper-title">1. Effects of different interventions on smoking cessation in patients with chronic respiratory diseases: a systematic review and network meta-analysis.</h3>
+              <h3 class="paper-title">1. Biologics for moderate-to-severe eosinophilic asthma in children: a network meta-analysis.</h3>
               <div class="paper-meta">
-                📰 <strong>Frontiers in public health</strong> (2026) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43105529/" target="_blank">PMID: 43105529</a>
+                📰 <strong>American journal of translational research</strong> (2026) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43068078/" target="_blank">PMID: 43068078</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การทำจิตบำบัด (CBT) และการใช้ร่วมกับ NRT ช่วยเพิ่มอัตราการเลิกบุหรี่ในผู้ป่วยโรคระบบทางเดินหายใจเรื้อรัง (CRDs) ได้อย่างมีนัยสำคัญ
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยาชีววัตถุในเด็กหอบหืดรุนแรง: Dupilumab ลดอาการกำเริบได้ดีที่สุด ส่วน Omalizumab เด่นเรื่องสมรรถภาพปอดและความปลอดภัย
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>CBT vs Usual care: OR = 5.54 (95% CI: 2.07 - 14.86)</li><li>CBT + NRT vs Usual care: OR = 5.43 (95% CI: 1.61 - 18.35)</li></ul>
+                <ul><li>N = 3,269 (13 RCTs)</li><li>Dupilumab ลด Exacerbation ดีกว่า Placebo (RR 0.34) และ Omalizumab (RR 0.58)</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ภก.รัฐนนท์แนะนำ: ควรจัดบริการคลินิกเลิกบุหรี่ที่บูรณาการ Cognitive Behavioral Therapy (CBT) ร่วมกับ NRT ในผู้ป่วย CRD ของโรงพยาบาลเสิงสาง
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> พิจารณาเลือกใช้ Omalizumab เป็นลำดับต้นๆ ในเด็กหอบหืด eosinophilic ที่ต้องการความปลอดภัยสูงและปรับ FEV1
                 </div>
                 <div class="hq-box rx-box">
                   🏥 <strong>Rx-Sentinel Safety Alert:</strong> ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์
                 </div>
                 <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการส่งตัวผ่าตัดซ้ำหรือลดการแอดมิด ICU ได้ชัดเจน
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการแอดมิดหรือลด Oral Steroid ได้ชัดเจน
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43105529/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-PTC_CANDIDATE">🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC</span>
-                <div class="badge-group">
-                  <span class="meta-badge n-badge">📚 2 Studies (SR/NMA) • 👥 N=17,384</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13813792/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">2. Comparative effectiveness of biologic therapies for preventing asthma exacerbations in severe asthma: a systematic review and network meta-analysis.</h3>
-              <div class="paper-meta">
-                📰 <strong>BMC pulmonary medicine</strong> (2026 Sep) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43104425/" target="_blank">PMID: 43104425</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยาชีววัตถุ (Biologics) ทั้ง 6 ชนิดลดอัตราการกำเริบของหอบืดรุนแรงได้ดีกว่ายาหลอก โดย Tezepelumab ให้ผลดีที่สุด
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>จำนวนผู้ป่วยรวม N = 17,384 คน (32 การศึกษา)</li><li>Tezepelumab vs Placebo: RR = 0.34 (95% CI: 0.24 - 0.49, P-score 0.934)</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ภก.รัฐนนท์แนะนำ: พิจารณาเลือกใช้ยากลุ่ม Biologics ในผู้ป่วยหอบืดรุนแรงแบบจำเพาะรายบุคคล (Tailored therapy) โดยประเมินฟีโนไทป์และภาระค่าใช้จ่ายร่วมด้วย
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการส่งตัวผ่าตัดซ้ำหรือลดการแอดมิด ICU ได้ชัดเจน
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43104425/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43068078/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
             <article class="paper-card">
               <div class="paper-top-bar">
                 <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
                 <div class="badge-group">
-                  <span class="meta-badge n-badge">👥 N=148 (RCT)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13772527/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                  <span class="meta-badge impact-badge">🔥 Impact 70/100</span>
+                  <span class="meta-badge n-badge">📚 21 Studies (SR/MA) • 👥 N=13,494</span>
+                  
                 </div>
               </div>
-              <h3 class="paper-title">3. Elarekibep, an inhaled Anticalin protein, targets IL-4Rα locally: first-in-human randomized phase 1 trials of a novel potential therapeutic class in asthma.</h3>
+              <h3 class="paper-title">2. Effectiveness of Single-Inhaler Triple Therapy in Chronic Obstructive Pulmonary Disease: A Systematic Review and Meta-Analysis of Real-World Studies.</h3>
               <div class="paper-meta">
-                📰 <strong>Respiratory research</strong> (2026 Aug) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43035707/" target="_blank">PMID: 43035707</a>
+                📰 <strong>Respirology (Carlton, Vic.)</strong> (2026 Nov) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43078087/" target="_blank">PMID: 43078087</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยาพ่นใหม่ Elarekibep จับตัวรับ IL-4Rα ในปอดได้ดี ปลอดภัย ในผู้ป่วยหืด
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยาพ่นเดี่ยว 3 ประสาน (SITT) ในผู้ป่วย COPD ช่วยเพิ่มการทำงานของปอดและลดอัตรากำเริบรุนแรงได้จริงในสถานการณ์จริง
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 148 คน</li><li>ลดค่า FeNO ได้อย่างรวดเร็วที่ขนาดยา ≥ 2 มก.</li></ul>
+                <ul><li>N = 13,494 (21 observational studies)</li><li>Severe exacerbations ลดลง 55% (IRR 0.45), FEV1 เพิ่มขึ้น 0.16 ลิตรที่ 12 เดือน</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> รอติดตามผลการศึกษา Phase 2a เพิ่มเติมเพื่อประยุกต์ใช้ในอนาคต
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> สนับสนุนการใช้ยาพ่น SITT ในผู้ป่วย COPD ที่ยังมีอาการหรือหอบกำเริบซ้ำ เพื่อเพิ่มความร่วมมือในการใช้ยา (Adherence)
                 </div>
                 <div class="hq-box rx-box">
                   🏥 <strong>Rx-Sentinel Safety Alert:</strong> ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์
                 </div>
                 <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการส่งตัวผ่าตัดซ้ำหรือลดการแอดมิด ICU ได้ชัดเจน
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการแอดมิดหรือลด Oral Steroid ได้ชัดเจน
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43035707/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43078087/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
         </section>
@@ -1451,473 +1423,521 @@
         <section class="track-section" data-track-id="smoking_cessation">
           <div class="track-header">
             <span class="track-icon">🚭</span>
-            <h2 class="track-title">2. เภสัชบำบัดช่วยเลิกบุหรี่ (Smoking Cessation Pharmacotherapy)</h2>
-            <span class="track-window">ย้อนหลัง 60 วัน</span>
-          </div>
-          
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-PTC_CANDIDATE">🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC</span>
-                <div class="badge-group">
-                  <span class="meta-badge n-badge">👥 N=9,963 (RCT)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13639801/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">1. Smoking Cessation Among Underserved Patients Referred for Lung Cancer Screening: A Randomized Clinical Trial.</h3>
-              <div class="paper-meta">
-                📰 <strong>JAMA</strong> (2026 Nov) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42832220/" target="_blank">PMID: 42832220</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การให้สิ่งจูงใจทางการเงิน (Financial incentives) ช่วยเพิ่มอัตราการเลิกบุหรี่ในกลุ่มผู้ป่วยด้อยโอกาสที่คัดกรองมะเร็งปอดได้อย่างมีประสิทธิผลสูงสุด
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>จำนวนผู้ป่วย N = 9,963 คน (วิเคราะห์ 3,220 คน)</li><li>Sustained tobacco abstinence 6 เดือน: กลุ่ม Financial incentives 8.8% vs Usual care 4.3% (P &lt; 0.001)</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ภก.รัฐนนท์แนะนำ: นำระบบแรงจูงใจเชิงบวกหรือกิจกรรมเสริมพลังมาประยุกต์ใช้ในคลินิกเลิกบุหรี่สำหรับกลุ่มผู้ป่วยเปราะบางในพื้นที่
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหลอดเลือดหัวใจและ COPD กำเริบ
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42832220/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-PTC_CANDIDATE">🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC</span>
-                <div class="badge-group">
-                  <span class="meta-badge n-badge">📚 4 Studies (SR/NMA)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13812850/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">2. Effects of different interventions on smoking cessation in patients with chronic respiratory diseases: a systematic review and network meta-analysis.</h3>
-              <div class="paper-meta">
-                📰 <strong>Frontiers in public health</strong> (2026) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43105529/" target="_blank">PMID: 43105529</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การทำจิตบำบัด (CBT) และการใช้ร่วมกับ NRT ช่วยเพิ่มอัตราการเลิกบุหรี่ในผู้ป่วยโรคระบบทางเดินหายใจเรื้อรัง (CRDs) ได้อย่างมีนัยสำคัญ
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>CBT vs Usual care: OR = 5.54 (95% CI: 2.07 - 14.86)</li><li>CBT + NRT vs Usual care: OR = 5.43 (95% CI: 1.61 - 18.35)</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ภก.รัฐนนท์แนะนำ: ควรจัดบริการคลินิกเลิกบุหรี่ที่บูรณาการ Cognitive Behavioral Therapy (CBT) ร่วมกับ NRT ในผู้ป่วย CRD ของโรงพยาบาลเสิงสาง
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหลอดเลือดหัวใจและ COPD กำเริบ
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43105529/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-        </section>
-
-        <section class="track-section" data-track-id="thai_herbs">
-          <div class="track-header">
-            <span class="track-icon">🌿</span>
-            <h2 class="track-title">3. สมุนไพรไทยทางคลินิกในระบบทางเดินหายใจ (Thai Herbal Medicine in Respiratory Care)</h2>
-            <span class="track-window">ย้อนหลัง 180 วัน</span>
+            <h2 class="track-title">2. เภสัชบำบัดช่วยเลิกบุหรี่ (Smoking Cessation / คลินิกฟ้าใส)</h2>
+            <span class="track-window">สแกน 7 วัน (Zero-Repeat)</span>
           </div>
           
             <article class="paper-card">
               <div class="paper-top-bar">
                 <span class="formulary-tag tier-IN_FORMULARY">🟢 มีในคลังยา รพ.เสิงสาง</span>
                 <div class="badge-group">
-                  <span class="meta-badge n-badge">🔬 Preclinical / In Vivo Model</span>
-                  
+                  <span class="meta-badge impact-badge">🔥 Impact 76/100</span>
+                  <span class="meta-badge n-badge">👥 N=150 (RCT)</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13813658/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
                 </div>
               </div>
-              <h3 class="paper-title">1. Triple-pathway synergistic senolysis via AKAP1 silencing and calcium overload: An aptamer-functionalized DNAzyme nanoplatform for anti-pulmonary fibrosis research.</h3>
+              <h3 class="paper-title">1. Extended Intervention for Tobacco Use (EXIT) for people experiencing homelessness: study protocol for a randomized controlled trial.</h3>
               <div class="paper-meta">
-                📰 <strong>Colloids and surfaces. B, Biointerfaces</strong> (2027 Jan) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42667699/" target="_blank">PMID: 42667699</a>
+                📰 <strong>Addiction science &amp; clinical practice</strong> (2026 Sep) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43104575/" target="_blank">PMID: 43104575</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การใช้เคอร์คูมิน (Curcumin จากขมิ้นชัน) ในรูปแบบนาโนแพลตฟอร์มส่งยาเข้าสู่เซลล์ถุงลมปอดโดยตรง ช่วยทำลายเซลล์เสื่อมสภาพและชะลอภาวะพังผืดในปอด
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> โครงการ EXIT จับมือเภสัชกรชุมชนให้ NRT ควบคู่โค้ชทางโทรศัพท์ ลุยช่วยผู้ไร้บ้านเลิกบุหรี่
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>นวัตกรรม CCMD@Lipo-Apt ปลดปล่อย Curcumin + Ca2+ กระตุ้น Calcium overload ในเซลล์ปอดที่เสื่อมสภาพอย่างจำเพาะเจาะจง</li><li>ลดการแสดงออกของยีนพังผืดและยับยั้ง SAEC II senescent cells ช่วยฟื้นฟูเนื้อเยื่อถุงลมปอดในภาวะ Pulmonary Fibrosis</li></ul>
+                <ul><li>N = 150 (Randomized Controlled Trial)</li><li>เปรียบเทียบ EXIT (NRT 6 เดือน + Coaching 14 ครั้ง) กับกลุ่มรับ NRT และ 5As เดี่ยวๆ</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> สารสกัดขมิ้นชันมีศักยภาพสูงในการต่อยอดสู่นวัตกรรมบำบัดโรคปอดเรื้อรัง ควบคู่กับการเฝ้าระวังอันตรกิริยาต่อตับและยาละลายลิ่มเลือด
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> นำแนวทางให้คำปรึกษาแบบ 5As และการติดตามต่อเนื่องระยะยาวมาปรับใช้กับผู้ป่วยกลุ่มเปราะบางที่ติดบุหรี่ในชุมชน
                 </div>
                 <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> CYP450 Herb-Drug Alert: ฟ้าทะลายโจรและขมิ้นชันยับยั้ง CYP2C9/CYP3A4 ห้ามจ่ายร่วมกับ Warfarin หรือยากดภูมิคุ้มกัน (เสี่ยงเลือดออกง่าย)
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว
                 </div>
                 <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ส่งเสริมการใช้ยาสมุนไพรในบัญชียาหลักแห่งชาติ ทดแทนยานำเข้าและสร้างความมั่นคงทางยาของ รพ.ชุมชน
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหัวใจและ COPD กำเริบ
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42667699/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43104575/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
             <article class="paper-card">
               <div class="paper-top-bar">
-                <span class="formulary-tag tier-IN_FORMULARY">🟢 มีในคลังยา รพ.เสิงสาง</span>
+                <span class="formulary-tag tier-PTC_CANDIDATE">🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC</span>
                 <div class="badge-group">
-                  <span class="meta-badge n-badge">🔬 Preclinical / In Vivo Model</span>
+                  <span class="meta-badge impact-badge">📊 Score 66/100</span>
+                  <span class="meta-badge n-badge">👥 N=137 (RCT)</span>
                   
                 </div>
               </div>
-              <h3 class="paper-title">2. Integrated analytical characterization and multiscale modeling of supramolecular interactions in lumefantrine-curcumin coamorphous systems with enhanced biopharmaceutical and anticancer performance.</h3>
+              <h3 class="paper-title">2. Financial Incentives for Smoking Cessation in a Homeless Health Care Setting: A Randomized Controlled Trial.</h3>
               <div class="paper-meta">
-                📰 <strong>Talanta</strong> (2027 Jan) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42398138/" target="_blank">PMID: 42398138</a>
+                📰 <strong>Nicotine &amp; tobacco research : official journal of the Society for Research on Nicotine and Tobacco</strong> (2026 Nov) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43084434/" target="_blank">PMID: 43084434</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> นวัตกรรมพัฒนายาร่วม Lumefantrine และเคอร์คูมิน (ขมิ้นชัน) รูปแบบ Coamorphous ช่วยแก้ปัญหาการละลาย เพิ่มการดูดซึม และคงตัวได้นาน 6 เดือน
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การให้สิ่งจูงใจทางการเงินแก่คนไร้บ้านเพื่อเลิกบุหรี่ ยังไม่พบความแตกต่างอย่างมีนัยสำคัญในการงดสูบระยะยาว
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>เพิ่มการละลายน้ำ (Apparent solubility) สูงขึ้น 2-4 เท่า และปลดปล่อยตัวยา &gt;85-90% ภายใน 6 ชั่วโมง</li><li>คงสภาพโครงสร้าง amorphous นาน 6 เดือน ในสภาวะเร่ง และเพิ่มฤทธิ์เร่งการตาย (Apoptosis) ของเซลล์มะเร็งปอด A549</li></ul>
+                <ul><li>N = 137 (RCT)</li><li>7-day PPA ที่ 12 สัปดาห์ (Control 4.4% vs. Incentive 5.8%, p=0.71)</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ใช้เป็นข้อมูลสนับสนุนการพัฒนานวัตกรรมนำส่งยาจากสารสกัดสมุนไพรไทย (ขมิ้นชัน) ร่วมกับยาแผนปัจจุบันเพื่อเพิ่มประสิทธิผลการรักษา
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ตระหนักว่าการเลิกบุหรี่ในกลุ่มเปราะบางมีความท้าทายสูง ต้องผสมผสานการสนับสนุนด้านพฤติกรรมอย่างใกล้ชิดควบคู่ Pharmacotherapy
                 </div>
                 <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> CYP450 Herb-Drug Alert: ฟ้าทะลายโจรและขมิ้นชันยับยั้ง CYP2C9/CYP3A4 ห้ามจ่ายร่วมกับ Warfarin หรือยากดภูมิคุ้มกัน (เสี่ยงเลือดออกง่าย)
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว
                 </div>
                 <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ส่งเสริมการใช้ยาสมุนไพรในบัญชียาหลักแห่งชาติ ทดแทนยานำเข้าและสร้างความมั่นคงทางยาของ รพ.ชุมชน
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหัวใจและ COPD กำเริบ
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42398138/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43084434/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
         </section>
 
-        <section class="track-section" data-track-id="cardio_renal">
+        <section class="track-section" data-track-id="schizophrenia_psych">
           <div class="track-header">
-            <span class="track-icon">🫀</span>
-            <h2 class="track-title">4. ชะลอไตเสื่อม &amp; เมตาบอลิกหัวใจ (Cardio-Renal CRM: SGLT2i, GLP-1RA, Finerenone)</h2>
-            <span class="track-window">ย้อนหลัง 14 วัน</span>
+            <span class="track-icon">🧠</span>
+            <h2 class="track-title">3. เภสัชบำบัดโรคจิตเภทและยาจิตเวช (Schizophrenia &amp; Psychopharmacology Clinic)</h2>
+            <span class="track-window">สแกน 7 วัน (Zero-Repeat)</span>
           </div>
           
             <article class="paper-card">
               <div class="paper-top-bar">
-                <span class="formulary-tag tier-J2_RESTRICTED">🟡 ยาบัญชี จ(2) / เงื่อนไขเฉพาะ รพ.</span>
+                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
                 <div class="badge-group">
+                  <span class="meta-badge impact-badge">🔥 Impact 75/100</span>
                   <span class="meta-badge n-badge">📚 Systematic Review &amp; Meta-Analysis</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13813510/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9630158/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
                 </div>
               </div>
-              <h3 class="paper-title">1. SGLT2 inhibitors for heart failure outcomes across baseline glycemic status: a systematic review and stratified meta-analysis of independent parent trial populations.</h3>
+              <h3 class="paper-title">1. Antipsychotic Co-Initiation Versus Monotherapy Initiation for People with Acute/Exacerbated Schizophrenia Spectrum Disorders: A Systematic Review and Meta-analysis of Randomized Controlled Trials.</h3>
               <div class="paper-meta">
-                📰 <strong>BMC cardiovascular disorders</strong> (2026 Sep) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43104316/" target="_blank">PMID: 43104316</a>
+                📰 <strong>CNS drugs</strong> (2026 Nov) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43097378/" target="_blank">PMID: 43097378</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยากลุ่ม SGLT2i (Dapagliflozin/Empagliflozin) ลดความเสี่ยงโรครวมและนอนโรงพยาบาลจากภาวะหัวใจล้มเหลวได้ดีทุกระดับน้ำตาลในเลือด
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การเริ่มยาต้านโรคจิตร่วมกัน 2 ตัว (Co-initiation) ในผู้ป่วยจิตเภทกำเริบ ช่วยเร่งการตอบสนองได้เร็วขึ้นโดยไม่เพิ่มผลข้างเคียงระยะสั้น
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>จำนวนผู้ป่วย N = 20,725 คน (จาก 4 การศึกษาหลัก)</li><li>Primary composite outcome: HR = 0.78 (95% CI: 0.73 - 0.83)</li></ul>
+                <ul><li>Moderate certainty evidence</li><li>Treatment response ดีขึ้น (RR = 1.28, 95% CI 1.11-1.48) โดยไม่เพิ่ม ADR หรือการหยุดยา</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ภก.รัฐนนท์แนะนำ: เภสัชกรควรสนับสนุนการใช้ SGLT2 inhibitors ในผู้ป่วย Heart Failure ทุกรายไม่ว่าจะมีภาวะเบาหวานหรือไม่ก็ตาม
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> พิจารณาใช้ยาต้านโรคจิตร่วมกันเฉพาะกรณีผู้ป่วยจิตเภทกำเริบรุนแรงที่ต้องการผลเร่งด่วน ภายใต้การติดตามผลข้างเคียงอย่างใกล้ชิด
                 </div>
                 <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ตรวจ eGFR ก่อนเริ่มยา (Dapagliflozin ห้ามเริ่มหาก eGFR &lt; 25 mL/min) • เฝ้าระวัง Euglycemic DKA และการติดเชื้อทางเดินปัสสาวะ
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome
                 </div>
                 <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> คุ้มค่าสูง (High ROI): ลดค่าใช้จ่ายการนอน รพ.ซ้ำจากภาวะหัวใจล้มเหลว (HF Readmission) และชะลอการฟอกไตในระยะยาว
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43104316/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43097378/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
             <article class="paper-card">
               <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
+                <span class="formulary-tag tier-IN_FORMULARY">🟢 มีในคลังยา รพ.เสิงสาง</span>
                 <div class="badge-group">
-                  <span class="meta-badge n-badge">📚 6 Studies (SR/MA) • 👥 N=8,752</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13791769/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                  <span class="meta-badge impact-badge">🔥 Impact 72/100</span>
+                  <span class="meta-badge n-badge">📚 7 Studies (SR/MA)</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5509641/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
                 </div>
               </div>
-              <h3 class="paper-title">2. Safety and efficacy of ertugliflozin on heart failure outcomes across cardiovascular diseases: a systematic review and meta-analysis.</h3>
+              <h3 class="paper-title">2. Clozapine Intoxication: What Can We Learn from Case Reports? A Systematic Review.</h3>
               <div class="paper-meta">
-                📰 <strong>BMC cardiovascular disorders</strong> (2026 Aug) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43069059/" target="_blank">PMID: 43069059</a>
+                📰 <strong>Drugs - real world outcomes</strong> (2026 Nov) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43084151/" target="_blank">PMID: 43084151</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> Ertugliflozin ยังไม่พบหลักฐานชัดเจนในการลดอัตราการเสียชีวิตจากCV และการนอนโรงพยาบาลจาก HF ในผู้ป่วยโรคหัวใจและหลอดเลือด
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> พิษจากยาClozapineอันตรายถึงชีวิต! พบเข้ารับการรักษาใน ICU สูงถึง 34% ส่วนใหญ่เกิดจากจงใจเกินขนาดและการติดเชื้อ
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>จำนวนผู้ป่วย N = 8,752 คน (จาก 6 การศึกษา)</li><li>Cardiovascular mortality: RR = 0.92 (95% CI: 0.77 - 1.10)</li></ul>
+                <ul><li>100 case reports จาก 87 การศึกษา</li><li>34% ต้องเข้า ICU, เสียชีวิต 2 ราย, สาเหตุหลักจากการตั้งใจเกินขนาด (35%) และการติดเชื้อ/อักเสบ (22%)</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ภก.รัฐนนท์แนะนำ: สำหรับผู้ป่วยหัวใจล้มเหลวที่ รพ.เสิงสาง ควรเลือกใช้ SGLT2i ตัวที่มีหลักฐานชัดเจน เช่น Dapagliflozin หรือ Empagliflozin ก่อน
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> เฝ้าระวัง Drug Interaction และระดับยา Clozapine ในผู้ป่วยที่มีการติดเชื้อ สูบบุหรี่ลดลง หรือได้รับยาอื่นร่วมด้วยเพื่อป้องกันพิษ
                 </div>
                 <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ตรวจ eGFR ก่อนเริ่มยา (Dapagliflozin ห้ามเริ่มหาก eGFR &lt; 25 mL/min) • เฝ้าระวัง Euglycemic DKA และการติดเชื้อทางเดินปัสสาวะ
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome
                 </div>
                 <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> คุ้มค่าสูง (High ROI): ลดค่าใช้จ่ายการนอน รพ.ซ้ำจากภาวะหัวใจล้มเหลว (HF Readmission) และชะลอการฟอกไตในระยะยาว
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43069059/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
-                <div class="badge-group">
-                  <span class="meta-badge n-badge">📚 SR/MA • 👥 N=73,220</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13786859/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">3. SGLT2 inhibitors and cardiorenal outcomes across operationally mapped cardiovascular-kidney-metabolic syndrome stages 2-3 and stage 4: a systematic review and meta-analysis.</h3>
-              <div class="paper-meta">
-                📰 <strong>BMC endocrine disorders</strong> (2026 Aug) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43058673/" target="_blank">PMID: 43058673</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยา SGLT2i ลดความเสี่ยงโรคหัวใจล้มเหลวและโรคไตในผู้ป่วย CKM syndrome ระยะ 2-4 อย่างชัดเจน
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 73,220 คนจาก 11 การศึกษา</li><li>HR 0.77 (0.73-0.81) สำหรับเหตุการณ์หัวใจล้มเหลวในระยะ 4</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> สนับสนุนการใช้ SGLT2 inhibitors ในผู้ป่วย CKM syndrome ตามข้อบ่งใช้เพื่อป้องกันโรคหัวใจและไต
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ตรวจ eGFR ก่อนเริ่มยา (Dapagliflozin ห้ามเริ่มหาก eGFR &lt; 25 mL/min) • เฝ้าระวัง Euglycemic DKA และการติดเชื้อทางเดินปัสสาวะ
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> คุ้มค่าสูง (High ROI): ลดค่าใช้จ่ายการนอน รพ.ซ้ำจากภาวะหัวใจล้มเหลว (HF Readmission) และชะลอการฟอกไตในระยะยาว
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43058673/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43084151/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
         </section>
 
-        <section class="track-section" data-track-id="anticoagulation">
+        <section class="track-section" data-track-id="trending_drug_trials">
           <div class="track-header">
-            <span class="track-icon">🩸</span>
-            <h2 class="track-title">5. ยาต้านการแข็งตัวของเลือด &amp; HAD (Warfarin vs DOACs)</h2>
-            <span class="track-window">ย้อนหลัง 30 วัน</span>
-          </div>
-          
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-J2_RESTRICTED">🟡 ยาบัญชี จ(2) / เงื่อนไขเฉพาะ รพ.</span>
-                <div class="badge-group">
-                  <span class="meta-badge n-badge">👥 Clinical Trial (RCT)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13787776/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">1. Apixaban reduces hepatic decompensation in patients with cirrhosis (ApiHep): A randomized controlled trial.</h3>
-              <div class="paper-meta">
-                📰 <strong>Hepatology communications</strong> (2026 Dec) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43056610/" target="_blank">PMID: 43056610</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยา Apixaban ช่วยลดภาวะตับวายระยะ decompensation ในผู้ป่วยโรคตับแข็งโดยไม่เพิ่มความเสี่ยงเลือดออก
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 134 คน (Apixaban 67, SMT 67)</li><li>ลดภาวะตับ decompensation เหลือ 33.1% เทียบกับ 54.3% (p=0.013)</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> พิจารณาความคุ้มค่าและความปลอดภัยร่วมกับแพทย์ผู้เชี่ยวชาญก่อนใช้ในผู้ป่วยตับแข็ง Child-Pugh B-C
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และระวังอันตรกิริยากับยาฆ่าเชื้อ/สมุนไพร
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ลดต้นทุนแฝง รพ.: การใช้ Aspirin ในกลุ่มเสี่ยงต่ำหลังผ่าตัดข้อ หรือเลือก DOAC ในกลุ่มเสี่ยงเลือดออกทางเดินอาหาร ช่วยลดภาระการเจาะ Lab INR และค่านอน รพ.จาก GI Bleed
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43056610/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-J2_RESTRICTED">🟡 ยาบัญชี จ(2) / เงื่อนไขเฉพาะ รพ.</span>
-                <div class="badge-group">
-                  <span class="meta-badge n-badge">📚 Network Meta-Analysis (NMA)</span>
-                  
-                </div>
-              </div>
-              <h3 class="paper-title">2. Pharmacological strategies for hemodialysis arteriovenous fistula and graft patency: an access-stratified systematic review and network meta-analysis.</h3>
-              <div class="paper-meta">
-                📰 <strong>European journal of clinical pharmacology</strong> (2026 Nov) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43043490/" target="_blank">PMID: 43043490</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยาต้านเกล็ดเลือด Ticlopidine และ Clopidogrel อาจช่วยลดภาวะเส้นฟิสทูล่าล้มเหลวระยะแรกในผู้ป่วยฟอกไต
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>วิเคราะห์จาก 31 รายงาน (15 AVF และ 8 AVG)</li><li>Ticlopidine (OR 0.37) และ Clopidogrel (OR 0.49) ลดการอุดตันระยะแรกใน AVF</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ระมัดระวังการใช้ยาต้านเกล็ดเลือดเพื่อป้องกัน AVF/AVG โดยต้องประเมินความเสี่ยงเลือดออกร่วมด้วย
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และระวังอันตรกิริยากับยาฆ่าเชื้อ/สมุนไพร
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ลดต้นทุนแฝง รพ.: การใช้ Aspirin ในกลุ่มเสี่ยงต่ำหลังผ่าตัดข้อ หรือเลือก DOAC ในกลุ่มเสี่ยงเลือดออกทางเดินอาหาร ช่วยลดภาระการเจาะ Lab INR และค่านอน รพ.จาก GI Bleed
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43043490/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-        </section>
-
-        <section class="track-section" data-track-id="ams_rdu">
-          <div class="track-header">
-            <span class="track-icon">🦠</span>
-            <h2 class="track-title">6. การจัดการยาปฏิชีวนะ &amp; สูตรยาสั้น (AMS &amp; Short-Course RDU)</h2>
-            <span class="track-window">ย้อนหลัง 45 วัน</span>
+            <span class="track-icon">🔥</span>
+            <h2 class="track-title">4. งานวิจัยยาตัวท็อปหลากหลายโรค (Hot Drug Trials • Top Core Journals)</h2>
+            <span class="track-window">สแกน 30 วัน (Zero-Repeat)</span>
           </div>
           
             <article class="paper-card">
               <div class="paper-top-bar">
                 <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
                 <div class="badge-group">
-                  <span class="meta-badge n-badge">📚 4 Studies (SR/MA)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6812437/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                  <span class="meta-badge impact-badge">🔥 Impact 90/100</span>
+                  <span class="meta-badge n-badge">📚 51 Studies (SR) • 👥 N=357,440</span>
+                  
                 </div>
               </div>
-              <h3 class="paper-title">1. Nafithromycin in community-acquired bacterial pneumonia: a focused systematic review of the human clinical development program.</h3>
+              <h3 class="paper-title">1. Blood-Pressure-Lowering Treatment across the Cardiovascular Risk Spectrum.</h3>
               <div class="paper-meta">
-                📰 <strong>BMC infectious diseases</strong> (2026 Aug) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43009825/" target="_blank">PMID: 43009825</a>
+                📰 <strong>The New England journal of medicine</strong> (2026 Nov) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43084787/" target="_blank">PMID: 43084787</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> Nafithromycin ยาปฏิชีวนะชนิดรับประทานสูตรสั้น 3 วัน ให้ผลการรักษาปอดอักเสบชุมชน (CABP) ไม่ด้อยกว่าการทาน Moxifloxacin 7 วัน
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยาลดความดันโลหิตช่วยลดความเสี่ยงโรคหัวใจและหลอดเลือดได้ทุกระดับความเสี่ยง แม้ความเสี่ยง 5 ปีจะต่ำกว่า 4%
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>Phase 3 RCT ยืนยันการทาน Nafithromycin 3 วัน มีอัตราการตอบสนองทางคลินิกไม่ด้อยกว่า (Non-inferior) Moxifloxacin 7 วัน</li><li>ตัวยาสามารถกระจายตัวเข้าสู่เนื้อเยื่อปอดและถุงลมได้ความเข้มข้นสูง ช่วยลดระยะเวลาการใช้ยาปฏิชีวนะลงกว่าครึ่ง</li></ul>
+                <ul><li>N = 357,440 (51 trials)</li><li>Hazard ratio 0.90 ต่อการลด SBP 5 mmHg, ลดเหตุการณ์หัวใจและหลอดเลือดได้สม่ำเสมอทุกกลุ่มเสี่ยง</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> สนับสนุนแนวทาง Short-Course RDU (3–5 วัน) ในโรคปอดอักเสบชุมชนชนิดไม่รุนแรงเพื่อเพิ่มความร่วมมือในการกินยาและลดการดื้อยา
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ส่งเสริมการควบคุมความดันโลหิตให้ได้ตามเป้าหมายในผู้ป่วยทุกกลุ่มความเสี่ยงเพื่อป้องกัน CV events ระยะยาว
                 </div>
                 <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> เกณฑ์ Short-Course RDU ใช้เฉพาะผู้ป่วย Non-severe ที่ภูมิคุ้มกันปกติ • ประเมินอาการไข้ลดลงครบ 48 ชม. ก่อนหยุดยา
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง
                 </div>
                 <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ประหยัดงบค่ายาโดยตรง 40–50% ต่อคอร์ส ลดโอกาสเกิดเชื้อดื้อยาที่ต้องใช้ยาฉีดราคาแพง (Carbapenems/Vancomycin)
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ประเมิน Cost-Effectiveness &amp; 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43009825/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43084787/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+              </div>
+            </article>
+            <article class="paper-card">
+              <div class="paper-top-bar">
+                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
+                <div class="badge-group">
+                  <span class="meta-badge impact-badge">🔥 Impact 80/100</span>
+                  <span class="meta-badge n-badge">👥 N=6,219 (RCT)</span>
+                  
+                </div>
+              </div>
+              <h3 class="paper-title">2. Effect of intensive blood pressure control on cognitive outcomes and brain structures in adults with type 2 diabetes: prespecified analysis of secondary outcomes of BPROAD randomised controlled trial.</h3>
+              <div class="paper-meta">
+                📰 <strong>BMJ (Clinical research ed.)</strong> (2026 Nov) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43020520/" target="_blank">PMID: 43020520</a>
+              </div>
+              <div class="paper-takeaway">
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> คุมความดันโลหิตเข้มงวด (SBP &lt;120) ในผู้ป่วยเบาหวานชนิดที่ 2 ไม่ลดอุบัติการณ์ภาวะสมองเสื่อมรวม แต่ช่วยลดการเพิ่มขึ้นของรอยโรคในเนื้อขาวสมอง
+              </div>
+              <div class="paper-metrics">
+                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
+                <ul><li>N = 6,219 (RCT)</li><li>Primary outcome ไม่ต่างกัน (HR 0.96, p=0.38), แต่ white matter lesion volume ลดลงอย่างมีนัยสำคัญ (p=0.01)</li></ul>
+              </div>
+              <div class="hq-grid">
+                <div class="hq-box action-box">
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> พิจารณาปรับเป้าหมายความดันโลหิตแบบเฉพาะบุคคล โดยคำนึงถึงประโยชน์ต่อโครงสร้างสมองในผู้ป่วยเบาหวาน
+                </div>
+                <div class="hq-box rx-box">
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง
+                </div>
+                <div class="hq-box bi-box">
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ประเมิน Cost-Effectiveness &amp; 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC
+                </div>
+              </div>
+              <div class="paper-footer">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43020520/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+              </div>
+            </article>
+            <article class="paper-card">
+              <div class="paper-top-bar">
+                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
+                <div class="badge-group">
+                  <span class="meta-badge impact-badge">🔥 Impact 78/100</span>
+                  <span class="meta-badge n-badge">👥 N=45 (RCT)</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13768160/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                </div>
+              </div>
+              <h3 class="paper-title">3. A live biotherapeutic product for adult allogeneic hematopoietic cell transplantation recipients: a partially randomized, placebo-controlled phase 1b trial.</h3>
+              <div class="paper-meta">
+                📰 <strong>Nature medicine</strong> (2026 Nov) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42977758/" target="_blank">PMID: 42977758</a>
+              </div>
+              <div class="paper-takeaway">
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ผลิตภัณฑ์จุลินทรีย์มีชีวิต (SER-155) ช่วยลดความเสี่ยงภาวะติดเชื้อในกระแสเลือดหลังปลูกถ่ายเซลล์ต้นกำเนิดเม็ดเลือดได้อย่างมีนัยสำคัญ
+              </div>
+              <div class="paper-metrics">
+                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
+                <ul><li>N = 45 (Phase 1b RCT)</li><li>BSI incidence 10.0% vs. 43% ในกลุ่มยาหลอก (RR reduction 77%, p=0.0423)</li></ul>
+              </div>
+              <div class="hq-grid">
+                <div class="hq-box action-box">
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ติดตามความก้าวหน้าของ Live Biotherapeutic Products ในการป้องกันการติดเชื้อในผู้ป่วยภูมิคุ้มกันบกพร่องรุนแรง
+                </div>
+                <div class="hq-box rx-box">
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง
+                </div>
+                <div class="hq-box bi-box">
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ประเมิน Cost-Effectiveness &amp; 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC
+                </div>
+              </div>
+              <div class="paper-footer">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42977758/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
         </section>
 
-        <section class="track-section" data-track-id="deprescribing">
+        <section class="track-section" data-track-id="clinical_pharmacy_practice">
           <div class="track-header">
-            <span class="track-icon">👴</span>
-            <h2 class="track-title">7. การทบทวนและหยุดยาที่ไม่เหมาะสมในผู้สูงอายุ (Deprescribing &amp; Polypharmacy)</h2>
-            <span class="track-window">ย้อนหลัง 60 วัน</span>
+            <span class="track-icon">💊</span>
+            <h2 class="track-title">5. งานบริบาลเภสัชกรรมคลินิก &amp; ความร่วมมือในการใช้ยา (Clinical Pharmacy &amp; MTM)</h2>
+            <span class="track-window">สแกน 7 วัน (Zero-Repeat)</span>
           </div>
           
             <article class="paper-card">
               <div class="paper-top-bar">
                 <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
                 <div class="badge-group">
-                  <span class="meta-badge n-badge">📚 52 Studies (Qualitative SR)</span>
-                  
+                  <span class="meta-badge impact-badge">🔥 Impact 77/100</span>
+                  <span class="meta-badge n-badge">📚 9 Studies (SR) • 👥 N=5,026</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13812813/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
                 </div>
               </div>
-              <h3 class="paper-title">1. Barriers and enablers to deprescribing from the perspectives of older adults with polypharmacy and their stakeholders: A systematic review of qualitative studies.</h3>
+              <h3 class="paper-title">1. Educational Content and Delivery Strategies in Heart Failure Self Care Interventions: A Systematic Review of Randomized Controlled Trials.</h3>
               <div class="paper-meta">
-                📰 <strong>International journal of nursing studies</strong> (2026 Dec) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42815285/" target="_blank">PMID: 42815285</a>
+                📰 <strong>Patient preference and adherence</strong> (2026) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43105197/" target="_blank">PMID: 43105197</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ความสำเร็จของการตัดยาล้นเกิน (Deprescribing) ในผู้สูงอายุขึ้นอยู่กับความไว้วางใจในทีมสุขภาพและการสื่อสารแบบตัดสินใจร่วมกัน (Shared Decision-Making) เพื่อลดความกลัวโรคกำเริบ
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> โปรแกรมดูแลตนเองในผู้ป่วยหัวใจล้มเหลวยังคงเน้นเรื่องอาการ ยา อาหาร และวิถีชีวิต โดยพยาบาลเป็นแกนหลัก
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>Systematic Review วิเคราะห์ปัจจัยส่งเสริมและอุปสรรคของการหยุดยาในผู้สูงอายุที่ใช้ยาตั้งแต่ 5 รายการขึ้นไป (Polypharmacy)</li><li>การวางแผนลดยาเป็นลำดับขั้น (Stepwise Tapering) ร่วมกับการให้ข้อมูลที่ชัดเจนช่วยเพิ่มการยอมรับของผู้ป่วยและญาติ</li></ul>
+                <ul><li>N = 5,026 (29 RCTs จาก 15 ประเทศ)</li><li>8 โครงสร้างการศึกษาหลักครอบคลุมการติดตามอาการ การใช้ยา และการปรับเปลี่ยนพฤติกรรม</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> เภสัชกรประจำคลินิกผู้สูงอายุและ NCDs รพ.เสิงสาง ควรใช้แนวทางค่อยๆ ปรับลดขนาดยาควบคู่กับการสร้างความมั่นใจแก่ผู้ป่วยและผู้ดูแล
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> บูรณาการการให้คำปรึกษาเรื่องการใช้ยา อาหารโซเดียมต่ำ และการสังเกตอาการเตือนภัย ให้เป็นมาตรฐานในคลินิก Heart Failure ของโรงพยาบาล
                 </div>
                 <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> การหยุดยาในผู้สูงอายุ (Deprescribing) โดยเฉพาะกลุ่ม BZD, Beta-blocker และ PPI ต้องทำ Tapering ค่อยๆ ลดขนาดยาเพื่อป้องกันอาการถอนยา
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> เชื่อมข้อมูล Medication Reconciliation ตั้งแต่แรกรับถึงจำหน่าย (Discharge Counseling) พร้อมตรวจสอบ DRPs และ Adherence ซ้ำทุกนัด
                 </div>
                 <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ลดมูลค่าค่ายาส่วนเกิน (Polypharmacy Waste) ในคลินิกผู้สูงอายุและป้องกันค่าใช้จ่ายจากการรักษาอาการไม่พึงประสงค์จากการใช้ยา (ADE)
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> บริการ MTM และ Med Rec โดยเภสัชกรช่วยลดมูลค่าค่ายาสูญเปล่าและลด 30-day Readmission สร้าง High ROI ให้ทีมสหวิชาชีพ
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42815285/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43105197/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
             <article class="paper-card">
               <div class="paper-top-bar">
                 <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
                 <div class="badge-group">
-                  <span class="meta-badge n-badge">📚 SR/MA • 👥 N=1,548</span>
-                  
+                  <span class="meta-badge impact-badge">🔥 Impact 76/100</span>
+                  <span class="meta-badge n-badge">👥 N=240 (RCT)</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13789307/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
                 </div>
               </div>
-              <h3 class="paper-title">2. Planned Antihypertensive Deprescribing in Long-Term Care Residents: A Systematic Review of Randomized Evidence.</h3>
+              <h3 class="paper-title">2. Postdiagnostic support programme for people newly diagnosed with early-stage dementia: a randomised controlled trial.</h3>
               <div class="paper-meta">
-                📰 <strong>Drugs &amp; aging</strong> (2026 Nov) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42888381/" target="_blank">PMID: 42888381</a>
+                📰 <strong>Age and ageing</strong> (2026 Oct) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43068457/" target="_blank">PMID: 43068457</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การหยุดยาลดความดันโลหิตในผู้สูงอายุเปราะบางช่วยลดจำนวนยาที่ต้องกินลงได้ แต่ต้องระวังความดันโลหิตซิสโตลิกที่อาจขยับสูงขึ้นประมาณ 11 mmHg
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> โปรแกรมสนับสนุนหลังวินิจฉัยสำหรับผู้ป่วยสมองเสื่อมระยะเริ่มแรก ช่วยเพิ่มกิจกรรมทางกายและความร่วมมือในการใช้ยาอย่างชัดเจน
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>ทบทวน RCTs (DANTON &amp; RETREAT-FRAIL) พบการหยุดยาลดความดันทำให้ SBP เพิ่มขึ้นเฉลี่ย 11.0 mmHg และลดจำนวนยาลงได้ 1.2 รายการ</li><li>ต้องคัดกรองผู้สูงอายุที่มีภาวะความดันต่ำเมื่อเปลี่ยนท่าหรือมีผลข้างเคียงชัดเจนจึงจะได้ประโยชน์สูงสุดจากการหยุดยา</li></ul>
+                <ul><li>N = 240 (RCT)</li><li>PASE score ดีขึ้น (DiD = 16.4, p=0.039) และ Medication adherence ดีขึ้น (DiD = 0.27, p=0.031) ที่ 12 สัปดาห์</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> การทำ Deprescribing ยาลดความดันในผู้สูงอายุเปราะบางที่ รพ.เสิงสาง ต้องทำแบบค่อยเป็นค่อยไป (Tapering) และนัดวัดความดันติดตามอย่างใกล้ชิด
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> สร้างเครือข่ายสหวิชาชีพให้คำแนะนำและติดตามผู้ป่วยสมองเสื่อมระยะแรกอย่างเป็นระบบ เพื่อหนุนเสริมการกินยาและการเคลื่อนไหว
                 </div>
                 <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> การหยุดยาในผู้สูงอายุ (Deprescribing) โดยเฉพาะกลุ่ม BZD, Beta-blocker และ PPI ต้องทำ Tapering ค่อยๆ ลดขนาดยาเพื่อป้องกันอาการถอนยา
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> เชื่อมข้อมูล Medication Reconciliation ตั้งแต่แรกรับถึงจำหน่าย (Discharge Counseling) พร้อมตรวจสอบ DRPs และ Adherence ซ้ำทุกนัด
                 </div>
                 <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ลดมูลค่าค่ายาส่วนเกิน (Polypharmacy Waste) ในคลินิกผู้สูงอายุและป้องกันค่าใช้จ่ายจากการรักษาอาการไม่พึงประสงค์จากการใช้ยา (ADE)
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> บริการ MTM และ Med Rec โดยเภสัชกรช่วยลดมูลค่าค่ายาสูญเปล่าและลด 30-day Readmission สร้าง High ROI ให้ทีมสหวิชาชีพ
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42888381/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43068457/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+              </div>
+            </article>
+        </section>
+
+        <section class="track-section" data-track-id="drug_safety_adr">
+          <div class="track-header">
+            <span class="track-icon">⚠️</span>
+            <h2 class="track-title">6. ความปลอดภัยด้านยา, ADR, Drug Interactions &amp; High-Alert Drugs</h2>
+            <span class="track-window">สแกน 7 วัน (Zero-Repeat)</span>
+          </div>
+          
+            <article class="paper-card">
+              <div class="paper-top-bar">
+                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
+                <div class="badge-group">
+                  <span class="meta-badge impact-badge">📊 Score 65/100</span>
+                  <span class="meta-badge n-badge">📚 1 Studies (SR/MA)</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13807166/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                </div>
+              </div>
+              <h3 class="paper-title">1. Comparative Adverse-Event Risk in Placebo-Controlled Phase I Trials: A Systematic Review and Meta-Analysis in Healthy Korean Participants.</h3>
+              <div class="paper-meta">
+                📰 <strong>Pharmaceuticals (Basel, Switzerland)</strong> (2026 Nov) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43093374/" target="_blank">PMID: 43093374</a>
+              </div>
+              <div class="paper-takeaway">
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การศึกษาเปรียบเทียบอาการไม่พึงประสงค์ในระยะที่ 1 (Phase I) ของอาสาสมัครสุขภาพดี ชี้ว่าข้อมูลความปลอดภัยยังขึ้นอยู่กับวิธีวิเคราะห์สถิติ
+              </div>
+              <div class="paper-metrics">
+                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
+                <ul><li>41 studies (อาสาสมัครสุขภาพดีชาวเกาหลี)</li><li>Prespecified risk ratio ของ TEAE เท่ากับ 1.108 (95% CI 0.885-1.388) ไม่แตกต่างอย่างมีนัยสำคัญทางสถิติ</li></ul>
+              </div>
+              <div class="hq-grid">
+                <div class="hq-box action-box">
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ระมัดระวังในการแปลผลความปลอดภัยจากการทดลองระยะแรก และต้องมีกลุ่มควบคุมที่ชัดเจนในการประเมิน ADR เสมอ
+                </div>
+                <div class="hq-box rx-box">
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช
+                </div>
+                <div class="hq-box bi-box">
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล
+                </div>
+              </div>
+              <div class="paper-footer">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43093374/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+              </div>
+            </article>
+            <article class="paper-card">
+              <div class="paper-top-bar">
+                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
+                <div class="badge-group">
+                  <span class="meta-badge impact-badge">📊 Score 64/100</span>
+                  <span class="meta-badge n-badge">📚 6 Studies (SR/MA) • 👥 N=797</span>
+                  
+                </div>
+              </div>
+              <h3 class="paper-title">2. Histology-specific immune toxicity patterns of checkpoint inhibitors in thymic epithelial tumours: A systematic review, meta-analysis, and pharmacovigilance study.</h3>
+              <div class="paper-meta">
+                📰 <strong>Lung cancer (Amsterdam, Netherlands)</strong> (2026 Nov) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43103180/" target="_blank">PMID: 43103180</a>
+              </div>
+              <div class="paper-takeaway">
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> เนื้องอกต่อมไทม์มัส (TETs) ที่รักษาด้วยภูมิคุ้มกันบำบัด (ICIs) เกิดพิษต่อระบบภูมิคุ้มกันสูงและรุนแรง โดยเฉพาะชนิด Thymoma
+              </div>
+              <div class="paper-metrics">
+                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
+                <ul><li>N = 797 (6 studies/meta-analysis)</li><li>All-grade irAEs 57.7%, ความรุนแรงสูงใน Thymoma (49.1% vs 10.2% ใน Thymic carcinoma) เด่นเรื่องกล้ามเนื้อหัวใจและระบบประสาท</li></ul>
+              </div>
+              <div class="hq-grid">
+                <div class="hq-box action-box">
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> เฝ้าระวังและคัดกรองอาการทางหัวใจและระบบประสาท (Myositis, Myocarditis, MG) ตั้งแต่เข็มแรกในผู้ป่วย TETs ที่ได้ ICI
+                </div>
+                <div class="hq-box rx-box">
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช
+                </div>
+                <div class="hq-box bi-box">
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล
+                </div>
+              </div>
+              <div class="paper-footer">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43103180/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+              </div>
+            </article>
+        </section>
+
+        <section class="track-section" data-track-id="ams_deprescribing">
+          <div class="track-header">
+            <span class="track-icon">🛡️</span>
+            <h2 class="track-title">7. การใช้ยาสมเหตุผล: จัดการยาปฏิชีวนะ &amp; ลดยาไม่เหมาะสม (AMS &amp; Deprescribing)</h2>
+            <span class="track-window">สแกน 7 วัน (Zero-Repeat)</span>
+          </div>
+          
+            <article class="paper-card">
+              <div class="paper-top-bar">
+                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
+                <div class="badge-group">
+                  <span class="meta-badge impact-badge">🔥 Impact 85/100</span>
+                  <span class="meta-badge n-badge">📚 Systematic Review &amp; Meta-Analysis</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13810040/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                </div>
+              </div>
+              <h3 class="paper-title">1. Short versus prolonged-course antibiotic therapy in adults hospitalised with community-acquired pneumonia, stratified by disease severity: protocol for a systematic review and meta-analysis.</h3>
+              <div class="paper-meta">
+                📰 <strong>BMJ open</strong> (2026 Nov) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43072838/" target="_blank">PMID: 43072838</a>
+              </div>
+              <div class="paper-takeaway">
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การศึกษาความเหมาะสมของการให้ยาปฏิชีวนะระยะสั้นเทียบกับระยะยาวในผู้ป่วยปอดอักเสบชุมชนตามระดับความรุนแรงของโรค
+              </div>
+              <div class="paper-metrics">
+                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
+                <ul><li>Systematic review and meta-analysis protocol</li><li>ประเมินผลลัพธ์หลักคืออัตราการเสียชีวิต (30 วัน) แยกตามกลุ่มโรครุนแรงและผู้ป่วย ICU</li></ul>
+              </div>
+              <div class="hq-grid">
+                <div class="hq-box action-box">
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> รอติดตามผลการศึกษาเพื่อนำมาปรับใช้ในการทำ Antimicrobial Stewardship (AMS) ลดระยะเวลาการให้ยาปฏิชีวนะใน CAP อย่างปลอดภัย
+                </div>
+                <div class="hq-box rx-box">
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ใช้ Short-Course AMS เฉพาะเคส Non-severe ที่อาการดีขึ้นครบ 48 ชม. • การหยุด BZD/PPI ในผู้สูงอายุต้องทำ Stepwise Tapering เสมอ
+                </div>
+                <div class="hq-box bi-box">
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ประหยัดงบยาปฏิชีวนะ 40–50% ต่อคอร์ส ลดเชื้อดื้อยาแพง และลด Polypharmacy Waste ในคลินิกผู้สูงอายุ
+                </div>
+              </div>
+              <div class="paper-footer">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43072838/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+              </div>
+            </article>
+            <article class="paper-card">
+              <div class="paper-top-bar">
+                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
+                <div class="badge-group">
+                  <span class="meta-badge impact-badge">📊 Score 65/100</span>
+                  <span class="meta-badge n-badge">📚 SR/MA • 👥 N=7</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13810909/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                </div>
+              </div>
+              <h3 class="paper-title">2. Antimicrobial prescribing in acute care hospitals in the Middle East: a systematic review and meta-analysis of point-prevalence studies.</h3>
+              <div class="paper-meta">
+                📰 <strong>BMC infectious diseases</strong> (2026 Sep) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43086757/" target="_blank">PMID: 43086757</a>
+              </div>
+              <div class="paper-takeaway">
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ตะลึง! ผู้ป่วยในตะวันออกกลางได้รับยาต้านจุลชีพสูงถึง 58.6% แถมใช้กลุ่ม Watch/Reserve และให้ Surgical Prophylaxis นานเกินความจำเป็นเพียบ
+              </div>
+              <div class="paper-metrics">
+                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
+                <ul><li>Pooled prevalence การใช้ยาต้านจุลชีพในผู้ป่วยใน = 58.6% (95% CI: 51.89-65.36)</li><li>สัดส่วนการใช้ยากลุ่ม Watch และ Reserve สูงถึง 56.2% และ 6.9% ตามลำดับ โดยมีการให้ Surgical prophylaxis นานเกินไปถึง 79%</li></ul>
+              </div>
+              <div class="hq-grid">
+                <div class="hq-box action-box">
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ทีม IM รพ.เสิงสางต้องเข้มงวด Antimicrobial Stewardship (AMS) เน้นยุทธศาสตร์ลดการใช้ยา Watch/Reserve และกำหนด Stop/Review date ให้ชัดเจนในการผ่าตัด
+                </div>
+                <div class="hq-box rx-box">
+                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ใช้ Short-Course AMS เฉพาะเคส Non-severe ที่อาการดีขึ้นครบ 48 ชม. • การหยุด BZD/PPI ในผู้สูงอายุต้องทำ Stepwise Tapering เสมอ
+                </div>
+                <div class="hq-box bi-box">
+                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ประหยัดงบยาปฏิชีวนะ 40–50% ต่อคอร์ส ลดเชื้อดื้อยาแพง และลด Polypharmacy Waste ในคลินิกผู้สูงอายุ
+                </div>
+              </div>
+              <div class="paper-footer">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43086757/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
         </section>
@@ -1948,8 +1968,8 @@
   </dialog>
 
   <script>
-    const mdContent = "# 🩺 สรุปรายงานวิจัยทางคลินิก 7 หมวดสำคัญ (Clinical Pharmacy Research Update)\n**ประจำวันที่:** 2026-11-30 | **เวอร์ชันเครื่องยนต์:** `v2.2.0-HQ (5-Allied HQs Synchronized)`  \n*ทีมสารสนเทศสมุนไพรและเภสัชบำบัด (IM Team) โรงพยาบาลเสิงสาง*\n\n---\n\n### 1. 🫁 เภสัชบำบัดโรคหอบหืดและปอดอุดกั้นเรื้อรัง (Asthma & COPD Pharmacotherapy)\n\n#### 1. Effects of different interventions on smoking cessation in patients with chronic respiratory diseases: a systematic review and network meta-analysis.\n- **วารสาร & PMID:** Frontiers in public health • [PMID: 43105529](https://pubmed.ncbi.nlm.nih.gov/43105529/) • `📚 4 Studies (SR/NMA)` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13812850/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การทำจิตบำบัด (CBT) และการใช้ร่วมกับ NRT ช่วยเพิ่มอัตราการเลิกบุหรี่ในผู้ป่วยโรคระบบทางเดินหายใจเรื้อรัง (CRDs) ได้อย่างมีนัยสำคัญ\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [CBT vs Usual care: OR = 5.54 (95% CI: 2.07 - 14.86)]\n  • [CBT + NRT vs Usual care: OR = 5.43 (95% CI: 1.61 - 18.35)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ภก.รัฐนนท์แนะนำ: ควรจัดบริการคลินิกเลิกบุหรี่ที่บูรณาการ Cognitive Behavioral Therapy (CBT) ร่วมกับ NRT ในผู้ป่วย CRD ของโรงพยาบาลเสิงสาง\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการส่งตัวผ่าตัดซ้ำหรือลดการแอดมิด ICU ได้ชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43105529/)\n\n#### 2. Comparative effectiveness of biologic therapies for preventing asthma exacerbations in severe asthma: a systematic review and network meta-analysis.\n- **วารสาร & PMID:** BMC pulmonary medicine • [PMID: 43104425](https://pubmed.ncbi.nlm.nih.gov/43104425/) • `📚 2 Studies (SR/NMA) • 👥 N=17,384` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13813792/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยาชีววัตถุ (Biologics) ทั้ง 6 ชนิดลดอัตราการกำเริบของหอบืดรุนแรงได้ดีกว่ายาหลอก โดย Tezepelumab ให้ผลดีที่สุด\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [จำนวนผู้ป่วยรวม N = 17,384 คน (32 การศึกษา)]\n  • [Tezepelumab vs Placebo: RR = 0.34 (95% CI: 0.24 - 0.49, P-score 0.934)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ภก.รัฐนนท์แนะนำ: พิจารณาเลือกใช้ยากลุ่ม Biologics ในผู้ป่วยหอบืดรุนแรงแบบจำเพาะรายบุคคล (Tailored therapy) โดยประเมินฟีโนไทป์และภาระค่าใช้จ่ายร่วมด้วย\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการส่งตัวผ่าตัดซ้ำหรือลดการแอดมิด ICU ได้ชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43104425/)\n\n#### 3. Elarekibep, an inhaled Anticalin protein, targets IL-4Rα locally: first-in-human randomized phase 1 trials of a novel potential therapeutic class in asthma.\n- **วารสาร & PMID:** Respiratory research • [PMID: 43035707](https://pubmed.ncbi.nlm.nih.gov/43035707/) • `👥 N=148 (RCT)` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13772527/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยาพ่นใหม่ Elarekibep จับตัวรับ IL-4Rα ในปอดได้ดี ปลอดภัย ในผู้ป่วยหืด\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 148 คน]\n  • [ลดค่า FeNO ได้อย่างรวดเร็วที่ขนาดยา ≥ 2 มก.]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** รอติดตามผลการศึกษา Phase 2a เพิ่มเติมเพื่อประยุกต์ใช้ในอนาคต\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการส่งตัวผ่าตัดซ้ำหรือลดการแอดมิด ICU ได้ชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43035707/)\n\n---\n\n### 2. 🚭 เภสัชบำบัดช่วยเลิกบุหรี่ (Smoking Cessation Pharmacotherapy)\n\n#### 1. Smoking Cessation Among Underserved Patients Referred for Lung Cancer Screening: A Randomized Clinical Trial.\n- **วารสาร & PMID:** JAMA • [PMID: 42832220](https://pubmed.ncbi.nlm.nih.gov/42832220/) • `👥 N=9,963 (RCT)` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13639801/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การให้สิ่งจูงใจทางการเงิน (Financial incentives) ช่วยเพิ่มอัตราการเลิกบุหรี่ในกลุ่มผู้ป่วยด้อยโอกาสที่คัดกรองมะเร็งปอดได้อย่างมีประสิทธิผลสูงสุด\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [จำนวนผู้ป่วย N = 9,963 คน (วิเคราะห์ 3,220 คน)]\n  • [Sustained tobacco abstinence 6 เดือน: กลุ่ม Financial incentives 8.8% vs Usual care 4.3% (P < 0.001)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ภก.รัฐนนท์แนะนำ: นำระบบแรงจูงใจเชิงบวกหรือกิจกรรมเสริมพลังมาประยุกต์ใช้ในคลินิกเลิกบุหรี่สำหรับกลุ่มผู้ป่วยเปราะบางในพื้นที่\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหลอดเลือดหัวใจและ COPD กำเริบ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42832220/)\n\n#### 2. Effects of different interventions on smoking cessation in patients with chronic respiratory diseases: a systematic review and network meta-analysis.\n- **วารสาร & PMID:** Frontiers in public health • [PMID: 43105529](https://pubmed.ncbi.nlm.nih.gov/43105529/) • `📚 4 Studies (SR/NMA)` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13812850/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การทำจิตบำบัด (CBT) และการใช้ร่วมกับ NRT ช่วยเพิ่มอัตราการเลิกบุหรี่ในผู้ป่วยโรคระบบทางเดินหายใจเรื้อรัง (CRDs) ได้อย่างมีนัยสำคัญ\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [CBT vs Usual care: OR = 5.54 (95% CI: 2.07 - 14.86)]\n  • [CBT + NRT vs Usual care: OR = 5.43 (95% CI: 1.61 - 18.35)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ภก.รัฐนนท์แนะนำ: ควรจัดบริการคลินิกเลิกบุหรี่ที่บูรณาการ Cognitive Behavioral Therapy (CBT) ร่วมกับ NRT ในผู้ป่วย CRD ของโรงพยาบาลเสิงสาง\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหลอดเลือดหัวใจและ COPD กำเริบ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43105529/)\n\n---\n\n### 3. 🌿 สมุนไพรไทยทางคลินิกในระบบทางเดินหายใจ (Thai Herbal Medicine in Respiratory Care)\n\n#### 1. Triple-pathway synergistic senolysis via AKAP1 silencing and calcium overload: An aptamer-functionalized DNAzyme nanoplatform for anti-pulmonary fibrosis research.\n- **วารสาร & PMID:** Colloids and surfaces. B, Biointerfaces • [PMID: 42667699](https://pubmed.ncbi.nlm.nih.gov/42667699/) • `🔬 Preclinical / In Vivo Model`\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟢 มีในคลังยา รพ.เสิงสาง`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การใช้เคอร์คูมิน (Curcumin จากขมิ้นชัน) ในรูปแบบนาโนแพลตฟอร์มส่งยาเข้าสู่เซลล์ถุงลมปอดโดยตรง ช่วยทำลายเซลล์เสื่อมสภาพและชะลอภาวะพังผืดในปอด\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [นวัตกรรม CCMD@Lipo-Apt ปลดปล่อย Curcumin + Ca2+ กระตุ้น Calcium overload ในเซลล์ปอดที่เสื่อมสภาพอย่างจำเพาะเจาะจง]\n  • [ลดการแสดงออกของยีนพังผืดและยับยั้ง SAEC II senescent cells ช่วยฟื้นฟูเนื้อเยื่อถุงลมปอดในภาวะ Pulmonary Fibrosis]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** สารสกัดขมิ้นชันมีศักยภาพสูงในการต่อยอดสู่นวัตกรรมบำบัดโรคปอดเรื้อรัง ควบคู่กับการเฝ้าระวังอันตรกิริยาต่อตับและยาละลายลิ่มเลือด\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** CYP450 Herb-Drug Alert: ฟ้าทะลายโจรและขมิ้นชันยับยั้ง CYP2C9/CYP3A4 ห้ามจ่ายร่วมกับ Warfarin หรือยากดภูมิคุ้มกัน (เสี่ยงเลือดออกง่าย)\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ส่งเสริมการใช้ยาสมุนไพรในบัญชียาหลักแห่งชาติ ทดแทนยานำเข้าและสร้างความมั่นคงทางยาของ รพ.ชุมชน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42667699/)\n\n#### 2. Integrated analytical characterization and multiscale modeling of supramolecular interactions in lumefantrine-curcumin coamorphous systems with enhanced biopharmaceutical and anticancer performance.\n- **วารสาร & PMID:** Talanta • [PMID: 42398138](https://pubmed.ncbi.nlm.nih.gov/42398138/) • `🔬 Preclinical / In Vivo Model`\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟢 มีในคลังยา รพ.เสิงสาง`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** นวัตกรรมพัฒนายาร่วม Lumefantrine และเคอร์คูมิน (ขมิ้นชัน) รูปแบบ Coamorphous ช่วยแก้ปัญหาการละลาย เพิ่มการดูดซึม และคงตัวได้นาน 6 เดือน\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [เพิ่มการละลายน้ำ (Apparent solubility) สูงขึ้น 2-4 เท่า และปลดปล่อยตัวยา >85-90% ภายใน 6 ชั่วโมง]\n  • [คงสภาพโครงสร้าง amorphous นาน 6 เดือน ในสภาวะเร่ง และเพิ่มฤทธิ์เร่งการตาย (Apoptosis) ของเซลล์มะเร็งปอด A549]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ใช้เป็นข้อมูลสนับสนุนการพัฒนานวัตกรรมนำส่งยาจากสารสกัดสมุนไพรไทย (ขมิ้นชัน) ร่วมกับยาแผนปัจจุบันเพื่อเพิ่มประสิทธิผลการรักษา\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** CYP450 Herb-Drug Alert: ฟ้าทะลายโจรและขมิ้นชันยับยั้ง CYP2C9/CYP3A4 ห้ามจ่ายร่วมกับ Warfarin หรือยากดภูมิคุ้มกัน (เสี่ยงเลือดออกง่าย)\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ส่งเสริมการใช้ยาสมุนไพรในบัญชียาหลักแห่งชาติ ทดแทนยานำเข้าและสร้างความมั่นคงทางยาของ รพ.ชุมชน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42398138/)\n\n---\n\n### 4. 🫀 ชะลอไตเสื่อม & เมตาบอลิกหัวใจ (Cardio-Renal CRM: SGLT2i, GLP-1RA, Finerenone)\n\n#### 1. SGLT2 inhibitors for heart failure outcomes across baseline glycemic status: a systematic review and stratified meta-analysis of independent parent trial populations.\n- **วารสาร & PMID:** BMC cardiovascular disorders • [PMID: 43104316](https://pubmed.ncbi.nlm.nih.gov/43104316/) • `📚 Systematic Review & Meta-Analysis` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13813510/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟡 ยาบัญชี จ(2) / เงื่อนไขเฉพาะ รพ.`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยากลุ่ม SGLT2i (Dapagliflozin/Empagliflozin) ลดความเสี่ยงโรครวมและนอนโรงพยาบาลจากภาวะหัวใจล้มเหลวได้ดีทุกระดับน้ำตาลในเลือด\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [จำนวนผู้ป่วย N = 20,725 คน (จาก 4 การศึกษาหลัก)]\n  • [Primary composite outcome: HR = 0.78 (95% CI: 0.73 - 0.83)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ภก.รัฐนนท์แนะนำ: เภสัชกรควรสนับสนุนการใช้ SGLT2 inhibitors ในผู้ป่วย Heart Failure ทุกรายไม่ว่าจะมีภาวะเบาหวานหรือไม่ก็ตาม\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ตรวจ eGFR ก่อนเริ่มยา (Dapagliflozin ห้ามเริ่มหาก eGFR < 25 mL/min) • เฝ้าระวัง Euglycemic DKA และการติดเชื้อทางเดินปัสสาวะ\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** คุ้มค่าสูง (High ROI): ลดค่าใช้จ่ายการนอน รพ.ซ้ำจากภาวะหัวใจล้มเหลว (HF Readmission) และชะลอการฟอกไตในระยะยาว\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43104316/)\n\n#### 2. Safety and efficacy of ertugliflozin on heart failure outcomes across cardiovascular diseases: a systematic review and meta-analysis.\n- **วารสาร & PMID:** BMC cardiovascular disorders • [PMID: 43069059](https://pubmed.ncbi.nlm.nih.gov/43069059/) • `📚 6 Studies (SR/MA) • 👥 N=8,752` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13791769/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** Ertugliflozin ยังไม่พบหลักฐานชัดเจนในการลดอัตราการเสียชีวิตจากCV และการนอนโรงพยาบาลจาก HF ในผู้ป่วยโรคหัวใจและหลอดเลือด\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [จำนวนผู้ป่วย N = 8,752 คน (จาก 6 การศึกษา)]\n  • [Cardiovascular mortality: RR = 0.92 (95% CI: 0.77 - 1.10)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ภก.รัฐนนท์แนะนำ: สำหรับผู้ป่วยหัวใจล้มเหลวที่ รพ.เสิงสาง ควรเลือกใช้ SGLT2i ตัวที่มีหลักฐานชัดเจน เช่น Dapagliflozin หรือ Empagliflozin ก่อน\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ตรวจ eGFR ก่อนเริ่มยา (Dapagliflozin ห้ามเริ่มหาก eGFR < 25 mL/min) • เฝ้าระวัง Euglycemic DKA และการติดเชื้อทางเดินปัสสาวะ\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** คุ้มค่าสูง (High ROI): ลดค่าใช้จ่ายการนอน รพ.ซ้ำจากภาวะหัวใจล้มเหลว (HF Readmission) และชะลอการฟอกไตในระยะยาว\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43069059/)\n\n#### 3. SGLT2 inhibitors and cardiorenal outcomes across operationally mapped cardiovascular-kidney-metabolic syndrome stages 2-3 and stage 4: a systematic review and meta-analysis.\n- **วารสาร & PMID:** BMC endocrine disorders • [PMID: 43058673](https://pubmed.ncbi.nlm.nih.gov/43058673/) • `📚 SR/MA • 👥 N=73,220` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13786859/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยา SGLT2i ลดความเสี่ยงโรคหัวใจล้มเหลวและโรคไตในผู้ป่วย CKM syndrome ระยะ 2-4 อย่างชัดเจน\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 73,220 คนจาก 11 การศึกษา]\n  • [HR 0.77 (0.73-0.81) สำหรับเหตุการณ์หัวใจล้มเหลวในระยะ 4]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** สนับสนุนการใช้ SGLT2 inhibitors ในผู้ป่วย CKM syndrome ตามข้อบ่งใช้เพื่อป้องกันโรคหัวใจและไต\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ตรวจ eGFR ก่อนเริ่มยา (Dapagliflozin ห้ามเริ่มหาก eGFR < 25 mL/min) • เฝ้าระวัง Euglycemic DKA และการติดเชื้อทางเดินปัสสาวะ\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** คุ้มค่าสูง (High ROI): ลดค่าใช้จ่ายการนอน รพ.ซ้ำจากภาวะหัวใจล้มเหลว (HF Readmission) และชะลอการฟอกไตในระยะยาว\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43058673/)\n\n---\n\n### 5. 🩸 ยาต้านการแข็งตัวของเลือด & HAD (Warfarin vs DOACs)\n\n#### 1. Apixaban reduces hepatic decompensation in patients with cirrhosis (ApiHep): A randomized controlled trial.\n- **วารสาร & PMID:** Hepatology communications • [PMID: 43056610](https://pubmed.ncbi.nlm.nih.gov/43056610/) • `👥 Clinical Trial (RCT)` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13787776/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟡 ยาบัญชี จ(2) / เงื่อนไขเฉพาะ รพ.`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยา Apixaban ช่วยลดภาวะตับวายระยะ decompensation ในผู้ป่วยโรคตับแข็งโดยไม่เพิ่มความเสี่ยงเลือดออก\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 134 คน (Apixaban 67, SMT 67)]\n  • [ลดภาวะตับ decompensation เหลือ 33.1% เทียบกับ 54.3% (p=0.013)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** พิจารณาความคุ้มค่าและความปลอดภัยร่วมกับแพทย์ผู้เชี่ยวชาญก่อนใช้ในผู้ป่วยตับแข็ง Child-Pugh B-C\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และระวังอันตรกิริยากับยาฆ่าเชื้อ/สมุนไพร\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดต้นทุนแฝง รพ.: การใช้ Aspirin ในกลุ่มเสี่ยงต่ำหลังผ่าตัดข้อ หรือเลือก DOAC ในกลุ่มเสี่ยงเลือดออกทางเดินอาหาร ช่วยลดภาระการเจาะ Lab INR และค่านอน รพ.จาก GI Bleed\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43056610/)\n\n#### 2. Pharmacological strategies for hemodialysis arteriovenous fistula and graft patency: an access-stratified systematic review and network meta-analysis.\n- **วารสาร & PMID:** European journal of clinical pharmacology • [PMID: 43043490](https://pubmed.ncbi.nlm.nih.gov/43043490/) • `📚 Network Meta-Analysis (NMA)`\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟡 ยาบัญชี จ(2) / เงื่อนไขเฉพาะ รพ.`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยาต้านเกล็ดเลือด Ticlopidine และ Clopidogrel อาจช่วยลดภาวะเส้นฟิสทูล่าล้มเหลวระยะแรกในผู้ป่วยฟอกไต\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [วิเคราะห์จาก 31 รายงาน (15 AVF และ 8 AVG)]\n  • [Ticlopidine (OR 0.37) และ Clopidogrel (OR 0.49) ลดการอุดตันระยะแรกใน AVF]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ระมัดระวังการใช้ยาต้านเกล็ดเลือดเพื่อป้องกัน AVF/AVG โดยต้องประเมินความเสี่ยงเลือดออกร่วมด้วย\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และระวังอันตรกิริยากับยาฆ่าเชื้อ/สมุนไพร\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดต้นทุนแฝง รพ.: การใช้ Aspirin ในกลุ่มเสี่ยงต่ำหลังผ่าตัดข้อ หรือเลือก DOAC ในกลุ่มเสี่ยงเลือดออกทางเดินอาหาร ช่วยลดภาระการเจาะ Lab INR และค่านอน รพ.จาก GI Bleed\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43043490/)\n\n---\n\n### 6. 🦠 การจัดการยาปฏิชีวนะ & สูตรยาสั้น (AMS & Short-Course RDU)\n\n#### 1. Nafithromycin in community-acquired bacterial pneumonia: a focused systematic review of the human clinical development program.\n- **วารสาร & PMID:** BMC infectious diseases • [PMID: 43009825](https://pubmed.ncbi.nlm.nih.gov/43009825/) • `📚 4 Studies (SR/MA)` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6812437/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** Nafithromycin ยาปฏิชีวนะชนิดรับประทานสูตรสั้น 3 วัน ให้ผลการรักษาปอดอักเสบชุมชน (CABP) ไม่ด้อยกว่าการทาน Moxifloxacin 7 วัน\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [Phase 3 RCT ยืนยันการทาน Nafithromycin 3 วัน มีอัตราการตอบสนองทางคลินิกไม่ด้อยกว่า (Non-inferior) Moxifloxacin 7 วัน]\n  • [ตัวยาสามารถกระจายตัวเข้าสู่เนื้อเยื่อปอดและถุงลมได้ความเข้มข้นสูง ช่วยลดระยะเวลาการใช้ยาปฏิชีวนะลงกว่าครึ่ง]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** สนับสนุนแนวทาง Short-Course RDU (3–5 วัน) ในโรคปอดอักเสบชุมชนชนิดไม่รุนแรงเพื่อเพิ่มความร่วมมือในการกินยาและลดการดื้อยา\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** เกณฑ์ Short-Course RDU ใช้เฉพาะผู้ป่วย Non-severe ที่ภูมิคุ้มกันปกติ • ประเมินอาการไข้ลดลงครบ 48 ชม. ก่อนหยุดยา\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประหยัดงบค่ายาโดยตรง 40–50% ต่อคอร์ส ลดโอกาสเกิดเชื้อดื้อยาที่ต้องใช้ยาฉีดราคาแพง (Carbapenems/Vancomycin)\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43009825/)\n\n---\n\n### 7. 👴 การทบทวนและหยุดยาที่ไม่เหมาะสมในผู้สูงอายุ (Deprescribing & Polypharmacy)\n\n#### 1. Barriers and enablers to deprescribing from the perspectives of older adults with polypharmacy and their stakeholders: A systematic review of qualitative studies.\n- **วารสาร & PMID:** International journal of nursing studies • [PMID: 42815285](https://pubmed.ncbi.nlm.nih.gov/42815285/) • `📚 52 Studies (Qualitative SR)`\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ความสำเร็จของการตัดยาล้นเกิน (Deprescribing) ในผู้สูงอายุขึ้นอยู่กับความไว้วางใจในทีมสุขภาพและการสื่อสารแบบตัดสินใจร่วมกัน (Shared Decision-Making) เพื่อลดความกลัวโรคกำเริบ\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [Systematic Review วิเคราะห์ปัจจัยส่งเสริมและอุปสรรคของการหยุดยาในผู้สูงอายุที่ใช้ยาตั้งแต่ 5 รายการขึ้นไป (Polypharmacy)]\n  • [การวางแผนลดยาเป็นลำดับขั้น (Stepwise Tapering) ร่วมกับการให้ข้อมูลที่ชัดเจนช่วยเพิ่มการยอมรับของผู้ป่วยและญาติ]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** เภสัชกรประจำคลินิกผู้สูงอายุและ NCDs รพ.เสิงสาง ควรใช้แนวทางค่อยๆ ปรับลดขนาดยาควบคู่กับการสร้างความมั่นใจแก่ผู้ป่วยและผู้ดูแล\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** การหยุดยาในผู้สูงอายุ (Deprescribing) โดยเฉพาะกลุ่ม BZD, Beta-blocker และ PPI ต้องทำ Tapering ค่อยๆ ลดขนาดยาเพื่อป้องกันอาการถอนยา\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดมูลค่าค่ายาส่วนเกิน (Polypharmacy Waste) ในคลินิกผู้สูงอายุและป้องกันค่าใช้จ่ายจากการรักษาอาการไม่พึงประสงค์จากการใช้ยา (ADE)\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42815285/)\n\n#### 2. Planned Antihypertensive Deprescribing in Long-Term Care Residents: A Systematic Review of Randomized Evidence.\n- **วารสาร & PMID:** Drugs & aging • [PMID: 42888381](https://pubmed.ncbi.nlm.nih.gov/42888381/) • `📚 SR/MA • 👥 N=1,548`\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การหยุดยาลดความดันโลหิตในผู้สูงอายุเปราะบางช่วยลดจำนวนยาที่ต้องกินลงได้ แต่ต้องระวังความดันโลหิตซิสโตลิกที่อาจขยับสูงขึ้นประมาณ 11 mmHg\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [ทบทวน RCTs (DANTON & RETREAT-FRAIL) พบการหยุดยาลดความดันทำให้ SBP เพิ่มขึ้นเฉลี่ย 11.0 mmHg และลดจำนวนยาลงได้ 1.2 รายการ]\n  • [ต้องคัดกรองผู้สูงอายุที่มีภาวะความดันต่ำเมื่อเปลี่ยนท่าหรือมีผลข้างเคียงชัดเจนจึงจะได้ประโยชน์สูงสุดจากการหยุดยา]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** การทำ Deprescribing ยาลดความดันในผู้สูงอายุเปราะบางที่ รพ.เสิงสาง ต้องทำแบบค่อยเป็นค่อยไป (Tapering) และนัดวัดความดันติดตามอย่างใกล้ชิด\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** การหยุดยาในผู้สูงอายุ (Deprescribing) โดยเฉพาะกลุ่ม BZD, Beta-blocker และ PPI ต้องทำ Tapering ค่อยๆ ลดขนาดยาเพื่อป้องกันอาการถอนยา\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดมูลค่าค่ายาส่วนเกิน (Polypharmacy Waste) ในคลินิกผู้สูงอายุและป้องกันค่าใช้จ่ายจากการรักษาอาการไม่พึงประสงค์จากการใช้ยา (ADE)\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42888381/)\n\n---\n\n**จัดทำโดย:** ภก.รัฐนนท์ แสงไทยทวีพร, เภสัชกรชำนาญการ  \n*ประธานทีม Information Management (IM) โรงพยาบาลเสิงสาง*";
-    const boutsData = [{"bout_id": "asthma_copd", "track_id": "asthma_copd", "tab_label": "🫁 Inhaler: Triple vs Dual", "headline": "🫁 ศึกมวยคู่เอก: Single-Inhaler Triple Therapy vs Dual Bronchodilators ในผู้ป่วย COPD กำเริบบ่อย", "red_name": "Single Inhaler Triple (Trelegy)", "red_sub": "FF/UMEC/VI พ่นวันละ 1 ครั้ง", "blue_name": "Dual Bronchodilators (LAMA+LABA)", "blue_sub": "สูตรคุมอาการ 2 ตัวยาเดิม", "rounds": [{"title": "🥊 ยก 1: ลดอัตรา Acute Exacerbation", "verdict": "Triple ชนะขาด (Exacerbation ลดลง 25%)", "red_pct": 85, "blue_pct": 40, "evidence_math": "Exacerbation Reduction 25.0%"}, {"title": "🥊 ยก 2: ความร่วมมือในการพ่นยา (Adherence)", "verdict": "Single Inhaler วันละครั้ง ชนะใส (Adherence สูงกว่า)", "red_pct": 88, "blue_pct": 48, "evidence_math": "Single Inhaler vs Multi-Device Adherence"}, {"title": "🥊 ยก 3: ความเสี่ยงการเกิด Pneumonia", "verdict": "Dual นำเล็กน้อย (Pneumonia Risk ต่ำกว่า)", "red_pct": 45, "blue_pct": 75, "evidence_math": "ICS Pneumonia Risk Profile"}], "verdict_text": "ผู้ป่วย COPD กลุ่ม High-Risk ที่มีประวัติ Acute Exacerbation จนต้อง Admit สูตร Triple คุ้มค่าสูงสุดในการตัดวงจร Re-admission ของ รพ.เสิงสาง!", "punchline": "Triple Therapy ลด Exacerbation ขาดลอย คุ้มค่าสูงสุดตัดวงจร Re-admission รพ.เสิงสาง"}, {"bout_id": "smoking_cessation", "track_id": "smoking_cessation", "tab_label": "🚭 คลินิกฟ้าใส: Smoking Cessation", "headline": "🚭 ศึกมวยคู่เอก: Pharmacotherapy ช่วยเลิกบุหรี่และคุมน้ำหนักตัว (คลินิกฟ้าใส รพ.เสิงสาง)", "red_name": "สูตรผสม BUP + ZON", "red_sub": "Bupropion + Zonisamide", "blue_name": "สูตรเดี่ยว BUP + ชาหญ้าดอกขาว", "blue_sub": "Bupropion + ชาสมุนไพรไทย", "rounds": [{"title": "🥊 ยก 1: อัตราการลดควันบุหรี่ในลมหายใจ (Exhaled CO Drop)", "verdict": "สูตรผสมชนะ (+25%)", "red_pct": 75, "blue_pct": 50}, {"title": "🥊 ยก 2: การคุมน้ำหนักตัวไม่ให้พุ่ง (Weight Gain Control)", "verdict": "สูตรผสมชนะน็อค! (น้ำหนักไม่เด้ง)", "red_pct": 90, "blue_pct": 30, "evidence_math": "Zonisamide Weight Gain Mitigation"}, {"title": "🥊 ยก 3: ความพร้อมใช้งานใน รพ.เสิงสาง", "verdict": "สูตรเดี่ยว BUP + ชาหญ้าดอกขาว มีพร้อมในคลังยา", "red_pct": 45, "blue_pct": 85, "evidence_math": "Soeng Sang Formulary Availability"}], "verdict_text": "สูตรผสมเด่นเรื่องคุมน้ำหนักตัวไม่ให้พุ่ง แต่หน้างานคลินิกฟ้าใส รพ.เสิงสาง ใช้ Bupropion เดี่ยว + ชาหญ้าดอกขาว เบิกจ่ายได้ทันทีและได้ผลดีเยี่ยม!", "punchline": "คลินิกฟ้าใส รพ.เสิงสาง ชู Bupropion + ชาหญ้าดอกขาว พร้อมใช้งานจริงทันที"}, {"bout_id": "thai_herbs", "track_id": "thai_herbs", "tab_label": "🌿 สมุนไพรไทย: ฟ้าทะลายโจร", "headline": "🌿 ศึกมวยคู่เอก: สารสกัดฟ้าทะลายโจร (Andrographis) vs ยาบรรเทาอาการมาตรฐาน ในหวัด/เจ็บคอ (URTI)", "red_name": "ฟ้าทะลายโจร (Andrographolide)", "red_sub": "สารสกัดมาตรฐาน 60–120 mg/day", "blue_name": "Symptomatic Treatment แผนปัจจุบัน", "blue_sub": "ยาแก้ไอ / ลดน้ำมูกมาตรฐาน", "rounds": [{"title": "🥊 ยก 1: ระยะเวลาบรรเทาอาการไอและเจ็บคอ (Symptom Relief)", "verdict": "ฟ้าทะลายโจรชนะ (อาการทุเลาไวกว่า 1–2 วัน)", "red_pct": 82, "blue_pct": 55, "evidence_math": "Clinical Symptom Relief 1-2 Days Faster"}, {"title": "🥊 ยก 2: หนุนตัวชี้วัด RDU ตัดการใช้ Antibiotics เกินจำเป็น", "verdict": "ฟ้าทะลายโจรชนะขาดลอย! (Zero Antibiotics)", "red_pct": 95, "blue_pct": 35, "evidence_math": "Zero Antibiotics Protocol in Viral URTI"}, {"title": "🥊 ยก 3: Safety Profile เมื่อใช้ระยะสั้น ≤ 5 วัน", "verdict": "เสมอกัน (ไม่มีผลต่อตับ/ไต)", "red_pct": 50, "blue_pct": 50}], "verdict_text": "ฟ้าทะลายโจรบรรเทาไอเจ็บคอได้เร็ว หนุนเกณฑ์ RDU ขั้นสูงสุดของ รพ.เสิงสาง ตัดการสั่ง Antibiotics เกินจำเป็นในหวัดได้อย่างเด็ดขาด!", "punchline": "ฟ้าทะลายโจรลดไอเจ็บคอเร็วกว่า หนุนธง RDU ตัด Antibiotics ในหวัดพร่ำเพรื่อ"}, {"bout_id": "cardio_renal", "track_id": "cardio_renal", "tab_label": "🫀 Cardio-Renal: SGLT2i", "headline": "🫀 ศึกมวยคู่เอก: Dapagliflozin ในหัตถการหัวใจ TAVR / โรคไตเรื้อรัง (DAPA-TAVI & DAPA-CKD)", "red_name": "Dapagliflozin 10 mg", "red_sub": "SGLT2i (บัญชียา รพ.เสิงสาง)", "blue_name": "Standard Care เดี่ยว", "blue_sub": "การรักษามาตรฐานเดิม", "rounds": [{"title": "🥊 ยก 1: ลด Mortality & Worsening Heart Failure (DM & Non-DM)", "verdict": "Dapa ชนะขาด (ได้ผลเท่ากันทั้งกลุ่มเบาหวานและไม่เป็นเบาหวาน)", "red_pct": 84, "blue_pct": 38, "evidence_math": "DAPA-TAVI & SGLT2i Meta-analysis (N=13,886)"}, {"title": "🥊 ยก 2: ชะลอ eGFR Decline (Renal Protection)", "verdict": "Dapa ชนะขาดลอย (ชะลอการเสื่อมของไต)", "red_pct": 86, "blue_pct": 40, "evidence_math": "SGLT2i eGFR Decline Protection"}, {"title": "🥊 ยก 3: ความคุ้มค่าด้านงบประมาณสาธารณสุข (BI-HQ ROI)", "verdict": "ประหยัดงบค่ารักษา Re-admission ระยะยาวชัดเจน", "red_pct": 88, "blue_pct": 30, "evidence_math": "High ROI: Reduced HF Re-admission"}], "verdict_text": "Dapagliflozin ป้องกัน Heart Failure กำเริบและชะลอไตเสื่อมได้ทั้งคนที่เป็นและไม่เป็นเบาหวาน คุ้มค่าสูงมากในการลด Re-admission รพ.เสิงสาง!", "punchline": "Dapagliflozin ชนะขาดทั้งกลุ่ม DM และ Non-DM คุ้มค่าลด Re-admission รพ.เสิงสาง"}, {"bout_id": "anticoagulation", "track_id": "anticoagulation", "tab_label": "🩸 Anticoagulants: VTE Prevention", "headline": "🩸 ศึกมวยคู่เอก: ป้องกันลิ่มเลือดอุดตัน VTE หลังผ่าตัดเปลี่ยนข้อ (PEPPER Trial ใน NEJM, N=18,883)", "red_name": "Aspirin 81 mg BID", "red_sub": "Antiplatelet ราคาประหยัด", "blue_name": "Warfarin / Rivaroxaban", "blue_sub": "Anticoagulants มาตรฐาน", "rounds": [{"title": "🥊 ยก 1: ประสิทธิผลป้องกัน VTE & Mortality", "verdict": "เสมอกัน (Non-inferior ชัดเจน)", "red_pct": 50, "blue_pct": 50}, {"title": "🥊 ยก 2: ความปลอดภัยด้าน Major Bleeding", "verdict": "Aspirin ปลอดภัยกว่าชัดเจน (เลือดออกน้อยกว่า)", "red_pct": 65, "blue_pct": 42, "evidence_math": "Significant Lower Major Bleeding (Aspirin)"}, {"title": "🥊 ยก 3: ความคุ้มค่า & ลดภาระการตรวจติดตาม INR", "verdict": "Aspirin ชนะน็อค! (ไม่ต้องเจาะ Lab ติดตาม)", "red_pct": 92, "blue_pct": 25, "evidence_math": "Zero Lab INR Monitoring Burden"}], "verdict_text": "ในผู้ป่วยผ่าตัดเปลี่ยนข้อเข่า/ข้อสะโพกที่มีความเสี่ยง VTE ต่ำ Aspirin มีประสิทธิผลไม่ด้อยกว่า เลือดออกน้อยกว่า และลดภาระงานคลินิกวาร์ฟารินของ รพ.เสิงสาง ได้มหาศาล!", "punchline": "Aspirin ได้ผล Non-inferior เลือดออกน้อยกว่า ไม่ต้องเจาะ INR ลดภาระคลินิกวาร์ฟาริน"}, {"bout_id": "ams_rdu", "track_id": "ams_rdu", "tab_label": "🦠 Short-Course Antibiotics (AMS)", "headline": "🦠 ศึกมวยคู่เอก: Antibiotics สูตรสั้น vs สูตรยาว ในปอดอักเสบเด็ก (Pediatric Non-Severe CAP)", "red_name": "Short-Course Amoxicillin (3–5 วัน)", "red_sub": "สูตรยาสั้นตามหลัก RDU & AMS", "blue_name": "Standard-Course (7–10 วัน)", "blue_sub": "สูตรมาตรฐานเดิม", "rounds": [{"title": "🥊 ยก 1: อัตราการรักษาหายทางคลินิก (Clinical Cure Rate)", "verdict": "เสมอกัน 100% (Non-inferior สมบูรณ์แบบ)", "red_pct": 50, "blue_pct": 50}, {"title": "🥊 ยก 2: Medication Adherence (ความร่วมมือในการกินยาครบโดส)", "verdict": "สูตรสั้นชนะขาด (กินง่าย คอร์สสั้น ผู้ปกครองป้อนครบ)", "red_pct": 86, "blue_pct": 44, "evidence_math": "Higher Course Completion Rate in Short-Course"}, {"title": "🥊 ยก 3: ลดผลข้างเคียงท้องเสีย & ชะลอเชื้อดื้อยา (AMR)", "verdict": "สูตรสั้นชนะน็อคตามเกณฑ์ AMS!", "red_pct": 88, "blue_pct": 32, "evidence_math": "Reduced Diarrhea & AMR Pressure"}], "verdict_text": "ปอดอักเสบเด็กชนิดไม่รุนแรง (Non-severe CAP) จ่าย Amoxicillin สูตรสั้น 3–5 วัน หายเท่ากัน Adherence ดีกว่า ลดเชื้อดื้อยา และประหยัดงบค่ายา รพ.เสิงสาง!", "punchline": "Short-Course Amox 3–5 วัน หายเท่ากัน Adherence สูง ลดเชื้อดื้อยา ประหยัดงบ รพ."}, {"bout_id": "deprescribing", "track_id": "deprescribing", "tab_label": "👴 Deprescribing: Tapering ยานอนหลับ", "headline": "👴 ศึกมวยคู่เอก: Deprescribing หยุดยานอนหลับ Benzodiazepines vs กินต่อเนื่องในผู้สูงอายุที่มี Polypharmacy", "red_name": "Pharmacist-Led Deprescribing", "red_sub": "ค่อยๆ ปรับลดขนาดยา (Stepwise Tapering) + Sleep Hygiene", "blue_name": "Usual Care (Status Quo)", "blue_sub": "รับประทานยาเดิมต่อเนื่อง", "rounds": [{"title": "🥊 ยก 1: ลดอุบัติการณ์หกล้มและกระดูกหัก (Fall & Fracture Risk)", "verdict": "กลุ่ม Deprescribing ชนะขาด (ลดการหกล้มลง 40%)", "red_pct": 85, "blue_pct": 30}, {"title": "🥊 ยก 2: Cognitive Function & ความตื่นตัวระหว่างวัน", "verdict": "สมองแจ่มใส ไม่มึนงงเวลากลางวัน", "red_pct": 80, "blue_pct": 40, "evidence_math": "Improved Daytime Vigilance & Cognition"}, {"title": "🥊 ยก 3: ป้องกัน Rebound Insomnia / Withdrawal Symptoms", "verdict": "Stepwise Tapering ปลอดภัย แทบไม่มีอาการถอนยา", "red_pct": 75, "blue_pct": 50, "evidence_math": "Safe Stepwise Tapering Profile"}], "verdict_text": "เภสัชกรร่วมกับแพทย์ทำ Stepwise Tapering ยานอนหลับในผู้สูงอายุ ลดความเสี่ยงหกล้มสะโพกหักได้มหาศาล เซฟค่าใช้จ่ายผ่าตัดให้ รพ.เสิงสาง ได้หลายแสนบาท!", "punchline": "Pharmacist Tapering ยานอนหลับ ลดหกล้ม 40% คุ้มครองผู้สูงอายุและเซฟค่ารักษา"}];
+    const mdContent = "# 🩺 สรุปรายงานวิจัยทางคลินิก 7 หมวดสำคัญ (Clinical Pharmacy Research Update)\n**ประจำวันที่:** 2026-11-30 | **เวอร์ชันเครื่องยนต์:** `v3.0.0-HQ (Zero-Repeat PubMed & Dynamic Arena)`  \n*กลุ่มงานเภสัชกรรมและทีมสารสนเทศทางการแพทย์ (IM Team) โรงพยาบาลเสิงสาง*\n\n---\n\n### 1. 🫁 เภสัชบำบัดโรคหอบหืดและปอดอุดกั้นเรื้อรัง (Asthma & COPD Clinic)\n\n#### 1. Biologics for moderate-to-severe eosinophilic asthma in children: a network meta-analysis.\n- **วารสาร & PMID:** American journal of translational research • [PMID: 43068078](https://pubmed.ncbi.nlm.nih.gov/43068078/) • `📚 13 Studies (SR/NMA) • 👥 N=3,269` • `🔥 Impact 77/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13788454/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยาชีววัตถุในเด็กหอบหืดรุนแรง: Dupilumab ลดอาการกำเริบได้ดีที่สุด ส่วน Omalizumab เด่นเรื่องสมรรถภาพปอดและความปลอดภัย\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 3,269 (13 RCTs)]\n  • [Dupilumab ลด Exacerbation ดีกว่า Placebo (RR 0.34) และ Omalizumab (RR 0.58)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** พิจารณาเลือกใช้ Omalizumab เป็นลำดับต้นๆ ในเด็กหอบหืด eosinophilic ที่ต้องการความปลอดภัยสูงและปรับ FEV1\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการแอดมิดหรือลด Oral Steroid ได้ชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43068078/)\n\n#### 2. Effectiveness of Single-Inhaler Triple Therapy in Chronic Obstructive Pulmonary Disease: A Systematic Review and Meta-Analysis of Real-World Studies.\n- **วารสาร & PMID:** Respirology (Carlton, Vic.) • [PMID: 43078087](https://pubmed.ncbi.nlm.nih.gov/43078087/) • `📚 21 Studies (SR/MA) • 👥 N=13,494` • `🔥 Impact 70/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยาพ่นเดี่ยว 3 ประสาน (SITT) ในผู้ป่วย COPD ช่วยเพิ่มการทำงานของปอดและลดอัตรากำเริบรุนแรงได้จริงในสถานการณ์จริง\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 13,494 (21 observational studies)]\n  • [Severe exacerbations ลดลง 55% (IRR 0.45), FEV1 เพิ่มขึ้น 0.16 ลิตรที่ 12 เดือน]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** สนับสนุนการใช้ยาพ่น SITT ในผู้ป่วย COPD ที่ยังมีอาการหรือหอบกำเริบซ้ำ เพื่อเพิ่มความร่วมมือในการใช้ยา (Adherence)\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการแอดมิดหรือลด Oral Steroid ได้ชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43078087/)\n\n---\n\n### 2. 🚭 เภสัชบำบัดช่วยเลิกบุหรี่ (Smoking Cessation / คลินิกฟ้าใส)\n\n#### 1. Extended Intervention for Tobacco Use (EXIT) for people experiencing homelessness: study protocol for a randomized controlled trial.\n- **วารสาร & PMID:** Addiction science & clinical practice • [PMID: 43104575](https://pubmed.ncbi.nlm.nih.gov/43104575/) • `👥 N=150 (RCT)` • `🔥 Impact 76/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13813658/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟢 มีในคลังยา รพ.เสิงสาง`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** โครงการ EXIT จับมือเภสัชกรชุมชนให้ NRT ควบคู่โค้ชทางโทรศัพท์ ลุยช่วยผู้ไร้บ้านเลิกบุหรี่\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 150 (Randomized Controlled Trial)]\n  • [เปรียบเทียบ EXIT (NRT 6 เดือน + Coaching 14 ครั้ง) กับกลุ่มรับ NRT และ 5As เดี่ยวๆ]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** นำแนวทางให้คำปรึกษาแบบ 5As และการติดตามต่อเนื่องระยะยาวมาปรับใช้กับผู้ป่วยกลุ่มเปราะบางที่ติดบุหรี่ในชุมชน\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหัวใจและ COPD กำเริบ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43104575/)\n\n#### 2. Financial Incentives for Smoking Cessation in a Homeless Health Care Setting: A Randomized Controlled Trial.\n- **วารสาร & PMID:** Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco • [PMID: 43084434](https://pubmed.ncbi.nlm.nih.gov/43084434/) • `👥 N=137 (RCT)` • `📊 Score 66/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การให้สิ่งจูงใจทางการเงินแก่คนไร้บ้านเพื่อเลิกบุหรี่ ยังไม่พบความแตกต่างอย่างมีนัยสำคัญในการงดสูบระยะยาว\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 137 (RCT)]\n  • [7-day PPA ที่ 12 สัปดาห์ (Control 4.4% vs. Incentive 5.8%, p=0.71)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ตระหนักว่าการเลิกบุหรี่ในกลุ่มเปราะบางมีความท้าทายสูง ต้องผสมผสานการสนับสนุนด้านพฤติกรรมอย่างใกล้ชิดควบคู่ Pharmacotherapy\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหัวใจและ COPD กำเริบ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43084434/)\n\n---\n\n### 3. 🧠 เภสัชบำบัดโรคจิตเภทและยาจิตเวช (Schizophrenia & Psychopharmacology Clinic)\n\n#### 1. Antipsychotic Co-Initiation Versus Monotherapy Initiation for People with Acute/Exacerbated Schizophrenia Spectrum Disorders: A Systematic Review and Meta-analysis of Randomized Controlled Trials.\n- **วารสาร & PMID:** CNS drugs • [PMID: 43097378](https://pubmed.ncbi.nlm.nih.gov/43097378/) • `📚 Systematic Review & Meta-Analysis` • `🔥 Impact 75/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9630158/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การเริ่มยาต้านโรคจิตร่วมกัน 2 ตัว (Co-initiation) ในผู้ป่วยจิตเภทกำเริบ ช่วยเร่งการตอบสนองได้เร็วขึ้นโดยไม่เพิ่มผลข้างเคียงระยะสั้น\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [Moderate certainty evidence]\n  • [Treatment response ดีขึ้น (RR = 1.28, 95% CI 1.11-1.48) โดยไม่เพิ่ม ADR หรือการหยุดยา]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** พิจารณาใช้ยาต้านโรคจิตร่วมกันเฉพาะกรณีผู้ป่วยจิตเภทกำเริบรุนแรงที่ต้องการผลเร่งด่วน ภายใต้การติดตามผลข้างเคียงอย่างใกล้ชิด\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43097378/)\n\n#### 2. Clozapine Intoxication: What Can We Learn from Case Reports? A Systematic Review.\n- **วารสาร & PMID:** Drugs - real world outcomes • [PMID: 43084151](https://pubmed.ncbi.nlm.nih.gov/43084151/) • `📚 7 Studies (SR/MA)` • `🔥 Impact 72/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5509641/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟢 มีในคลังยา รพ.เสิงสาง`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** พิษจากยาClozapineอันตรายถึงชีวิต! พบเข้ารับการรักษาใน ICU สูงถึง 34% ส่วนใหญ่เกิดจากจงใจเกินขนาดและการติดเชื้อ\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [100 case reports จาก 87 การศึกษา]\n  • [34% ต้องเข้า ICU, เสียชีวิต 2 ราย, สาเหตุหลักจากการตั้งใจเกินขนาด (35%) และการติดเชื้อ/อักเสบ (22%)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** เฝ้าระวัง Drug Interaction และระดับยา Clozapine ในผู้ป่วยที่มีการติดเชื้อ สูบบุหรี่ลดลง หรือได้รับยาอื่นร่วมด้วยเพื่อป้องกันพิษ\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43084151/)\n\n---\n\n### 4. 🔥 งานวิจัยยาตัวท็อปหลากหลายโรค (Hot Drug Trials • Top Core Journals)\n\n#### 1. Blood-Pressure-Lowering Treatment across the Cardiovascular Risk Spectrum.\n- **วารสาร & PMID:** The New England journal of medicine • [PMID: 43084787](https://pubmed.ncbi.nlm.nih.gov/43084787/) • `📚 51 Studies (SR) • 👥 N=357,440` • `🔥 Impact 90/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยาลดความดันโลหิตช่วยลดความเสี่ยงโรคหัวใจและหลอดเลือดได้ทุกระดับความเสี่ยง แม้ความเสี่ยง 5 ปีจะต่ำกว่า 4%\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 357,440 (51 trials)]\n  • [Hazard ratio 0.90 ต่อการลด SBP 5 mmHg, ลดเหตุการณ์หัวใจและหลอดเลือดได้สม่ำเสมอทุกกลุ่มเสี่ยง]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ส่งเสริมการควบคุมความดันโลหิตให้ได้ตามเป้าหมายในผู้ป่วยทุกกลุ่มความเสี่ยงเพื่อป้องกัน CV events ระยะยาว\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประเมิน Cost-Effectiveness & 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43084787/)\n\n#### 2. Effect of intensive blood pressure control on cognitive outcomes and brain structures in adults with type 2 diabetes: prespecified analysis of secondary outcomes of BPROAD randomised controlled trial.\n- **วารสาร & PMID:** BMJ (Clinical research ed.) • [PMID: 43020520](https://pubmed.ncbi.nlm.nih.gov/43020520/) • `👥 N=6,219 (RCT)` • `🔥 Impact 80/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** คุมความดันโลหิตเข้มงวด (SBP <120) ในผู้ป่วยเบาหวานชนิดที่ 2 ไม่ลดอุบัติการณ์ภาวะสมองเสื่อมรวม แต่ช่วยลดการเพิ่มขึ้นของรอยโรคในเนื้อขาวสมอง\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 6,219 (RCT)]\n  • [Primary outcome ไม่ต่างกัน (HR 0.96, p=0.38), แต่ white matter lesion volume ลดลงอย่างมีนัยสำคัญ (p=0.01)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** พิจารณาปรับเป้าหมายความดันโลหิตแบบเฉพาะบุคคล โดยคำนึงถึงประโยชน์ต่อโครงสร้างสมองในผู้ป่วยเบาหวาน\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประเมิน Cost-Effectiveness & 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43020520/)\n\n#### 3. A live biotherapeutic product for adult allogeneic hematopoietic cell transplantation recipients: a partially randomized, placebo-controlled phase 1b trial.\n- **วารสาร & PMID:** Nature medicine • [PMID: 42977758](https://pubmed.ncbi.nlm.nih.gov/42977758/) • `👥 N=45 (RCT)` • `🔥 Impact 78/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13768160/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ผลิตภัณฑ์จุลินทรีย์มีชีวิต (SER-155) ช่วยลดความเสี่ยงภาวะติดเชื้อในกระแสเลือดหลังปลูกถ่ายเซลล์ต้นกำเนิดเม็ดเลือดได้อย่างมีนัยสำคัญ\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 45 (Phase 1b RCT)]\n  • [BSI incidence 10.0% vs. 43% ในกลุ่มยาหลอก (RR reduction 77%, p=0.0423)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ติดตามความก้าวหน้าของ Live Biotherapeutic Products ในการป้องกันการติดเชื้อในผู้ป่วยภูมิคุ้มกันบกพร่องรุนแรง\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประเมิน Cost-Effectiveness & 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42977758/)\n\n---\n\n### 5. 💊 งานบริบาลเภสัชกรรมคลินิก & ความร่วมมือในการใช้ยา (Clinical Pharmacy & MTM)\n\n#### 1. Educational Content and Delivery Strategies in Heart Failure Self Care Interventions: A Systematic Review of Randomized Controlled Trials.\n- **วารสาร & PMID:** Patient preference and adherence • [PMID: 43105197](https://pubmed.ncbi.nlm.nih.gov/43105197/) • `📚 9 Studies (SR) • 👥 N=5,026` • `🔥 Impact 77/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13812813/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** โปรแกรมดูแลตนเองในผู้ป่วยหัวใจล้มเหลวยังคงเน้นเรื่องอาการ ยา อาหาร และวิถีชีวิต โดยพยาบาลเป็นแกนหลัก\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 5,026 (29 RCTs จาก 15 ประเทศ)]\n  • [8 โครงสร้างการศึกษาหลักครอบคลุมการติดตามอาการ การใช้ยา และการปรับเปลี่ยนพฤติกรรม]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** บูรณาการการให้คำปรึกษาเรื่องการใช้ยา อาหารโซเดียมต่ำ และการสังเกตอาการเตือนภัย ให้เป็นมาตรฐานในคลินิก Heart Failure ของโรงพยาบาล\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** เชื่อมข้อมูล Medication Reconciliation ตั้งแต่แรกรับถึงจำหน่าย (Discharge Counseling) พร้อมตรวจสอบ DRPs และ Adherence ซ้ำทุกนัด\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** บริการ MTM และ Med Rec โดยเภสัชกรช่วยลดมูลค่าค่ายาสูญเปล่าและลด 30-day Readmission สร้าง High ROI ให้ทีมสหวิชาชีพ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43105197/)\n\n#### 2. Postdiagnostic support programme for people newly diagnosed with early-stage dementia: a randomised controlled trial.\n- **วารสาร & PMID:** Age and ageing • [PMID: 43068457](https://pubmed.ncbi.nlm.nih.gov/43068457/) • `👥 N=240 (RCT)` • `🔥 Impact 76/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13789307/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** โปรแกรมสนับสนุนหลังวินิจฉัยสำหรับผู้ป่วยสมองเสื่อมระยะเริ่มแรก ช่วยเพิ่มกิจกรรมทางกายและความร่วมมือในการใช้ยาอย่างชัดเจน\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 240 (RCT)]\n  • [PASE score ดีขึ้น (DiD = 16.4, p=0.039) และ Medication adherence ดีขึ้น (DiD = 0.27, p=0.031) ที่ 12 สัปดาห์]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** สร้างเครือข่ายสหวิชาชีพให้คำแนะนำและติดตามผู้ป่วยสมองเสื่อมระยะแรกอย่างเป็นระบบ เพื่อหนุนเสริมการกินยาและการเคลื่อนไหว\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** เชื่อมข้อมูล Medication Reconciliation ตั้งแต่แรกรับถึงจำหน่าย (Discharge Counseling) พร้อมตรวจสอบ DRPs และ Adherence ซ้ำทุกนัด\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** บริการ MTM และ Med Rec โดยเภสัชกรช่วยลดมูลค่าค่ายาสูญเปล่าและลด 30-day Readmission สร้าง High ROI ให้ทีมสหวิชาชีพ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43068457/)\n\n---\n\n### 6. ⚠️ ความปลอดภัยด้านยา, ADR, Drug Interactions & High-Alert Drugs\n\n#### 1. Comparative Adverse-Event Risk in Placebo-Controlled Phase I Trials: A Systematic Review and Meta-Analysis in Healthy Korean Participants.\n- **วารสาร & PMID:** Pharmaceuticals (Basel, Switzerland) • [PMID: 43093374](https://pubmed.ncbi.nlm.nih.gov/43093374/) • `📚 1 Studies (SR/MA)` • `📊 Score 65/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13807166/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การศึกษาเปรียบเทียบอาการไม่พึงประสงค์ในระยะที่ 1 (Phase I) ของอาสาสมัครสุขภาพดี ชี้ว่าข้อมูลความปลอดภัยยังขึ้นอยู่กับวิธีวิเคราะห์สถิติ\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [41 studies (อาสาสมัครสุขภาพดีชาวเกาหลี)]\n  • [Prespecified risk ratio ของ TEAE เท่ากับ 1.108 (95% CI 0.885-1.388) ไม่แตกต่างอย่างมีนัยสำคัญทางสถิติ]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ระมัดระวังในการแปลผลความปลอดภัยจากการทดลองระยะแรก และต้องมีกลุ่มควบคุมที่ชัดเจนในการประเมิน ADR เสมอ\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43093374/)\n\n#### 2. Histology-specific immune toxicity patterns of checkpoint inhibitors in thymic epithelial tumours: A systematic review, meta-analysis, and pharmacovigilance study.\n- **วารสาร & PMID:** Lung cancer (Amsterdam, Netherlands) • [PMID: 43103180](https://pubmed.ncbi.nlm.nih.gov/43103180/) • `📚 6 Studies (SR/MA) • 👥 N=797` • `📊 Score 64/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** เนื้องอกต่อมไทม์มัส (TETs) ที่รักษาด้วยภูมิคุ้มกันบำบัด (ICIs) เกิดพิษต่อระบบภูมิคุ้มกันสูงและรุนแรง โดยเฉพาะชนิด Thymoma\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 797 (6 studies/meta-analysis)]\n  • [All-grade irAEs 57.7%, ความรุนแรงสูงใน Thymoma (49.1% vs 10.2% ใน Thymic carcinoma) เด่นเรื่องกล้ามเนื้อหัวใจและระบบประสาท]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** เฝ้าระวังและคัดกรองอาการทางหัวใจและระบบประสาท (Myositis, Myocarditis, MG) ตั้งแต่เข็มแรกในผู้ป่วย TETs ที่ได้ ICI\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43103180/)\n\n---\n\n### 7. 🛡️ การใช้ยาสมเหตุผล: จัดการยาปฏิชีวนะ & ลดยาไม่เหมาะสม (AMS & Deprescribing)\n\n#### 1. Short versus prolonged-course antibiotic therapy in adults hospitalised with community-acquired pneumonia, stratified by disease severity: protocol for a systematic review and meta-analysis.\n- **วารสาร & PMID:** BMJ open • [PMID: 43072838](https://pubmed.ncbi.nlm.nih.gov/43072838/) • `📚 Systematic Review & Meta-Analysis` • `🔥 Impact 85/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13810040/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การศึกษาความเหมาะสมของการให้ยาปฏิชีวนะระยะสั้นเทียบกับระยะยาวในผู้ป่วยปอดอักเสบชุมชนตามระดับความรุนแรงของโรค\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [Systematic review and meta-analysis protocol]\n  • [ประเมินผลลัพธ์หลักคืออัตราการเสียชีวิต (30 วัน) แยกตามกลุ่มโรครุนแรงและผู้ป่วย ICU]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** รอติดตามผลการศึกษาเพื่อนำมาปรับใช้ในการทำ Antimicrobial Stewardship (AMS) ลดระยะเวลาการให้ยาปฏิชีวนะใน CAP อย่างปลอดภัย\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ใช้ Short-Course AMS เฉพาะเคส Non-severe ที่อาการดีขึ้นครบ 48 ชม. • การหยุด BZD/PPI ในผู้สูงอายุต้องทำ Stepwise Tapering เสมอ\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประหยัดงบยาปฏิชีวนะ 40–50% ต่อคอร์ส ลดเชื้อดื้อยาแพง และลด Polypharmacy Waste ในคลินิกผู้สูงอายุ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43072838/)\n\n#### 2. Antimicrobial prescribing in acute care hospitals in the Middle East: a systematic review and meta-analysis of point-prevalence studies.\n- **วารสาร & PMID:** BMC infectious diseases • [PMID: 43086757](https://pubmed.ncbi.nlm.nih.gov/43086757/) • `📚 SR/MA • 👥 N=7` • `📊 Score 65/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13810909/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ตะลึง! ผู้ป่วยในตะวันออกกลางได้รับยาต้านจุลชีพสูงถึง 58.6% แถมใช้กลุ่ม Watch/Reserve และให้ Surgical Prophylaxis นานเกินความจำเป็นเพียบ\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [Pooled prevalence การใช้ยาต้านจุลชีพในผู้ป่วยใน = 58.6% (95% CI: 51.89-65.36)]\n  • [สัดส่วนการใช้ยากลุ่ม Watch และ Reserve สูงถึง 56.2% และ 6.9% ตามลำดับ โดยมีการให้ Surgical prophylaxis นานเกินไปถึง 79%]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ทีม IM รพ.เสิงสางต้องเข้มงวด Antimicrobial Stewardship (AMS) เน้นยุทธศาสตร์ลดการใช้ยา Watch/Reserve และกำหนด Stop/Review date ให้ชัดเจนในการผ่าตัด\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ใช้ Short-Course AMS เฉพาะเคส Non-severe ที่อาการดีขึ้นครบ 48 ชม. • การหยุด BZD/PPI ในผู้สูงอายุต้องทำ Stepwise Tapering เสมอ\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประหยัดงบยาปฏิชีวนะ 40–50% ต่อคอร์ส ลดเชื้อดื้อยาแพง และลด Polypharmacy Waste ในคลินิกผู้สูงอายุ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43086757/)\n\n---\n\n**จัดทำโดย:** ภก.รัฐนนท์ แสงไทยทวีพร, เภสัชกรชำนาญการ  \n*ประธานทีม Information Management (IM) โรงพยาบาลเสิงสาง*";
+    const boutsData = [{"bout_id": "asthma_copd", "track_id": "asthma_copd", "bout_rank": 1, "is_main_event": true, "main_event_badge": "⭐ คู่เอก #1", "is_ai_generated": true, "source_pmid": "43068078", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43068078/", "tab_label": "🫁 เด็กหอบหืด: Dupilumab vs Omalizumab", "headline": "ศึกยาชีววัตถุเด็กหอบหืดรุนแรง Dupilumab คว้าแชมป์ลดกำเริบ ส่วน Omalizumab เด่นปอด", "red_name": "Dupilumab", "red_sub": "หมัดหนักลดหอบกำเริบ (RR 0.34)", "blue_name": "Omalizumab", "blue_sub": "เก่งฟื้นฟูสมรรถภาพปอดและความปลอดภัย", "rounds": [{"title": "🥊 ยก 1: วางมวยรุกฆาตลดหอบกำเริบ", "verdict": "Dupilumab ออกหมัดได้รุนแรงกว่ากลุ่มยาหลอกและคู่แข่งชัดเจน", "evidence_math": "N=3,269 จาก 13 RCTs, Dupilumab ลด Exacerbation ดีกว่า Placebo (RR 0.34) และ Omalizumab (RR 0.58)", "red_pct": 90, "blue_pct": 55}, {"title": "🥊 ยก 2: วัดความอึดสมรรถภาพปอด FEV1", "verdict": "Omalizumab โชว์ฟอร์มเก๋าเรื่องความปลอดภัยและปอดที่ดีขึ้น", "evidence_math": "Indirect evidence ชี้ Omalizumab มีประโยชน์เด่นชัดด้าน lung function และ safety profile", "red_pct": 75, "blue_pct": 80}, {"title": "🥊 ยก 3: อัดยาวความปลอดภัยและผลข้างเคียง", "verdict": "ยังขาดข้อมูล Head-to-head ตรงๆ แพทย์ต้องเลือกใช้ยาให้เหมาะกับผู้ป่วยรายบุคคล", "evidence_math": "ประเมิน AEs และ SAEs จาก network meta-analysis สรุปว่าเลือกใช้ตามความเหมาะสมเฉพาะราย", "red_pct": 70, "blue_pct": 70}], "verdict_text": "ฟันธง รพ.เสิงสาง: เลือก Dupilumab เมื่อเน้นลดกำเริบเฉียบพลัน หรือเลือก Omalizumab เมื่อเน้นปอดและปลอดภัย", "punchline": "Dupilumab ลดหอบกำเริบยืนหนึ่ง Omalizumab เด่นเรื่องปอดและปลอดภัย!"}, {"bout_id": "smoking_cessation", "track_id": "smoking_cessation", "bout_rank": 2, "is_main_event": true, "main_event_badge": "⭐ คู่เอก #2", "is_ai_generated": true, "source_pmid": "43104575", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43104575/", "tab_label": "🚬 เลิกบุหรี่: EXIT โครงการผู้ไร้บ้าน", "headline": "โปรเจกต์ EXIT ผสาน NRT ยาว 6 เดือนกับโค้ชโทรศัพท์ ลุยสู้ศึกนิโคตินในผู้ไร้บ้าน", "red_name": "EXIT Intervention", "red_sub": "NRT ยาว 6 เดือน + โค้ช 14 ครั้ง", "blue_name": "Standard Care", "blue_sub": "NRT เดี่ยวตามแนวทาง 5As ทั่วไป", "rounds": [{"title": "🥊 ยก 1: เปิดปมปัญหาคาใจผู้ไร้บ้าน", "verdict": "กลุ่มไร้บ้านสูบบุหรี่สูงถึง 70 เปอร์เซ็นต์ เจอทั้งอุปสรรคชีวิตและปัญหาสุขภาพจิต", "evidence_math": "N=150 (RCT), อัตราสูบในผู้ไร้บ้าน 70% เทียบกับประชากรทั่วไป 9.9%", "red_pct": 85, "blue_pct": 40}, {"title": "🥊 ยก 2: ออกอาวุธยาวต่อเนื่องผ่านร้านยา", "verdict": "EXIT อุดช่องว่างความเหลื่อมล้ำ เชื่อมโยงเภสัชกรชุมชนกับระบบดูแลสุขภาพ", "evidence_math": "Extended pharmacotherapy ควบคู่ wellness-focused telephone coaching", "red_pct": 80, "blue_pct": 45}, {"title": "🥊 ยก 3: ระฆังยกสุดท้ายวัดความยั่งยืน", "verdict": "โครงการต้นแบบเตรียมขยายผลสร้างโมเดลเลิกบุหรี่ที่เข้าถึงได้จริง", "evidence_math": "ClinicalTrials.gov NCT07148232 ประเมินความเป็นไปได้และความคุ้มค่า", "red_pct": 75, "blue_pct": 50}], "verdict_text": "ฟันธง รพ.เสิงสาง: การให้ยาต่อเนื่องพร้อมโค้ชใกล้ชิดช่วยทะลวงกำแพงเลิกบุหรี่ในกลุ่มเปราะบางได้ดีขึ้น", "punchline": "EXIT จับมือเภสัชชุมชนและโค้ชโทรศัพท์ ช่วยผู้ไร้บ้านพิชิตนิโคติน!"}, {"bout_id": "schizophrenia_psych", "track_id": "schizophrenia_psych", "bout_rank": 3, "is_main_event": true, "main_event_badge": "⭐ คู่เอก #3", "is_ai_generated": true, "source_pmid": "43097378", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43097378/", "tab_label": "🧠 จิตเภท: เริ่มยาคู่ vs ยาเดี่ยว", "headline": "หมัดฮุกจิตเวช: เริ่มยาต้านโรคจิตคู่ (Co-initiation) เร่งผลตอบสลองไวโดยไม่เพิ่มผลข้างเคียง", "red_name": "Antipsychotic Co-initiation", "red_sub": "เริ่มยาคู่ 2 ตัว เร่งตอบสนองไว", "blue_name": "Monotherapy Initiation", "blue_sub": "เริ่มยาเดี่ยวมาตรฐาน", "rounds": [{"title": "🥊 ยก 1: ออกหมัดเร็วคุมอาการกำเริบเฉียบพลัน", "verdict": "การเริ่มยาคู่ช่วยให้ผู้ป่วยจิตเภทตอบสนองต่อการรักษาได้เร็วยิ่งขึ้น", "evidence_math": "SR & Meta-analysis, Treatment response ดีขึ้นชัดเจน (RR 1.28, 95% CI 1.11-1.48)", "red_pct": 85, "blue_pct": 50}, {"title": "🥊 ยก 2: เช็กความปลอดภัยและผลข้างเคียงระยะสั้น", "verdict": "หมัดฮุกนี้ไม่ทำให้ผู้ป่วยหยุดยาเพิ่มขึ้นและปลอดภัยในระยะสั้น", "evidence_math": "Moderate certainty evidence ยืนยันไม่เพิ่ม short-term discontinuation หรือ ADR", "red_pct": 80, "blue_pct": 55}, {"title": "🥊 ยก 3: ระฆังออมสินสรุปแต้มความคุ้มค่า", "verdict": "แม้ผลลัพธ์อื่นยังต้องรอข้อมูลเพิ่ม แต่วิธีนี้ตอบโจทย์เคสเฉียบพลันหน้างาน", "evidence_math": "หลักฐานถูกลดระดับความเชื่อมั่นบางส่วนจากปัญหา missing data ต้องรอ RCT ขนาดใหญ่เสริม", "red_pct": 75, "blue_pct": 60}], "verdict_text": "ฟันธง รพ.เสิงสาง: พิจารณาเริ่มยาคู่ในเคสจิตเภทกำเริบเฉียบพลันเพื่อเร่งการตอบสนองอย่างปลอดภัย", "punchline": "เริ่มยาคู่ต้านโรคจิต เร่งผลตอบสนองไว ไม่เพิ่ม ADR ระยะสั้น!"}, {"bout_id": "trending_drug_trials", "track_id": "trending_drug_trials", "bout_rank": 4, "is_main_event": false, "main_event_badge": "🥊 ไฮไลต์ #4", "is_ai_generated": true, "source_pmid": "43084787", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43084787/", "tab_label": "🥊 ดวลยาลดความดัน", "headline": "ยาลดความดันซัดความเสี่ยงหัวใจคว่ำกระดาน ทุกระดับความเสี่ยง", "red_name": "มุมแดง: ยาลดความดัน", "red_sub": "51 Trials ใหญ่ยักษ์", "blue_name": "มุมน้ำเงิน: กลุ่มเสี่ยงต่ำ", "blue_sub": "5-year risk < 4%", "rounds": [{"title": "🥊 ยก 1: เปิดฉากแลกหมัดความเสี่ยง", "verdict": "ยาลดความดันออกอาวุธแม่นยำ ลุยลดเหตุการณ์หัวใจและหลอดเลือดได้สม่ำเสมอทุกกลุ่ม", "evidence_math": "Hazard ratio 0.90 ต่อการลด SBP 5 mmHg", "red_pct": 88, "blue_pct": 52}, {"title": "🥊 ยก 2: เจาะลึกกลุ่มเสี่ยงต่ำ", "verdict": "แม้ความเสี่ยง 5 ปีจะต่ำกว่า 4เปอร์เซ็นต์ ยาลดความดันก็ยังโชว์ฟอร์มเหนือชั้น ลดโรคได้ต่อเนื่อง", "evidence_math": "N = 357,440 (51 studies)", "red_pct": 85, "blue_pct": 55}, {"title": "🥊 ยก 3: ระฆังยาวความปลอดภัย", "verdict": "ความปลอดภัยคงเส้นคงวา ไม่มีผลข้างเคียงประหลาดโผล่มาพลิกเกม", "evidence_math": "Consistent safety profile across deciles", "red_pct": 90, "blue_pct": 50}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ยาลดความดันไม่ได้มีไว้แค่คนเสี่ยงสูง คนเสี่ยงต่ำก็ได้ประโยชน์เน้นๆ", "punchline": "ยาลดความดันลดเสี่ยงหัวใจได้ทุกเรต ความเสี่ยงต่ำกว่า 4 เปอร์เซ็นต์ก็ฟาดเรียบ!"}, {"bout_id": "ams_deprescribing", "track_id": "ams_deprescribing", "bout_rank": 5, "is_main_event": false, "main_event_badge": "🥊 ไฮไลต์ #5", "is_ai_generated": true, "source_pmid": "43072838", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43072838/", "tab_label": "🥊 ดวลปอดอักเสบ", "headline": "ซัดเดือดปอดอักเสบชุมชน ยาปฏิชีวนะสั้น vs ยาว", "red_name": "มุมแดง: ปฏิชีวนะระยะสั้น", "red_sub": "แนวทางใหม่ลดดื้อยา", "blue_name": "มุมน้ำเงิน: ปฏิชีวนะระยะยาว", "blue_sub": "สูตรดั้งเดิมจัดเต็ม", "rounds": [{"title": "🥊 ยก 1: ระฆังยกแรกปอดอักเสบชุมชน", "verdict": "CAP เป็นปัญหาโลกแตก การให้ยาให้ถูกระยะคือโจทย์ใหญ่ที่ต้องเคลียร์", "evidence_math": "Systematic Review Protocol", "red_pct": 75, "blue_pct": 70}, {"title": "🥊 ยก 2: วัดหมัดความรุนแรงและ ICU", "verdict": "เคสหนักหรืออยู่ ICU มักโดนตัดออกจาก trial ระยะสั้น งานนี้เลยต้องดึงสถิติมาซัดแฟร์ๆ", "evidence_math": "Stratified by disease severity", "red_pct": 80, "blue_pct": 65}, {"title": "🥊 ยก 3: อัดน็อกด้วยตัวเลข 30 วัน", "verdict": "ประเมินอัตราตาย 30 วันชัดเจน ใครรอดใครร่วงรอฟังคำตอบจากเมตาแอนาลีซิสชุดนี้", "evidence_math": "All-cause mortality at 30 days", "red_pct": 85, "blue_pct": 60}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ยาสั้นหรือยาวต้องดูความรุนแรงของโรค ป้องกันดื้อยาคือชัยชนะแท้จริง", "punchline": "เทียบชัดๆ ยาปฏิชีวนะสั้นยาวในปอดอักเสบ ชี้ชะตาด้วยความรุนแรงของโรค!"}, {"bout_id": "clinical_pharmacy_practice", "track_id": "clinical_pharmacy_practice", "bout_rank": 6, "is_main_event": false, "main_event_badge": "🥊 ไฮไลต์ #6", "is_ai_generated": true, "source_pmid": "43105197", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43105197/", "tab_label": "🥊 ดวลหัวใจล้มเหลว", "headline": "โปรแกรมดูแลใจล้มเหลว พยาบาลนำทัพปรับวิถีชีวิต", "red_name": "มุมแดง: ทีมดูแลตนเอง", "red_sub": "เน้นอาการ-ยา-อาหาร", "blue_name": "มุมน้ำเงิน: การแพทย์ทั่วไป", "blue_sub": "รักษาตามอาการปกติ", "rounds": [{"title": "🥊 ยก 1: เปิดเกมความรู้โรคหัวใจ", "verdict": "การดูแลตนเองคือหัวใจหลัก โปรแกรมการศึกษานี้ช่วยผู้ป่วยเข้าใจโรคได้ดีขึ้น", "evidence_math": "N = 5,026 (29 RCTs จาก 15 ประเทศ)", "red_pct": 85, "blue_pct": 50}, {"title": "🥊 ยก 2: หมัดชุด 8 โครงสร้างหลัก", "verdict": "เจาะลึก 8 องค์ประกอบ ทั้งการติดตามอาการ การใช้ยา และปรับพฤติกรรม ออกหมัดได้ตรงจุด", "evidence_math": "Core educational content & delivery", "red_pct": 90, "blue_pct": 45}, {"title": "🥊 ยก 3: ระฆังทองผู้ป่วยเป็นศูนย์กลาง", "verdict": "ออกแบบโปรแกรมให้เหมาะกับคนไข้แต่ละราย ลดการนอนโรงพยาบาลได้อยู่หมัด", "evidence_math": "Person-centred self-care programs", "red_pct": 88, "blue_pct": 52}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ความรู้เรื่องยาและอาหารคือกุญแจทอง คุมหัวใจล้มเหลวอยู่หมัด", "punchline": "โปรแกรมดูแลตัวเองในใจล้มเหลว เน้นยาสร้างสุข พยาบาลนำทัพสู้โรค!"}, {"bout_id": "drug_safety_adr", "track_id": "drug_safety_adr", "bout_rank": 7, "is_main_event": false, "main_event_badge": "🥊 ไฮไลต์ #7", "is_ai_generated": true, "source_pmid": "43093374", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43093374/", "tab_label": "🥊 ดวลความปลอดภัยเฟส 1", "headline": "ซัดนผลข้างเคียงเฟส 1 อาสาสมัครสุขภาพดีเกาหลี", "red_name": "มุมแดง: ยาศึกษาวิจัย", "red_sub": "Phase I Active Drug", "blue_name": "มุมน้ำเงิน: ยาหลอก", "blue_sub": "Placebo Control", "rounds": [{"title": "🥊 ยก 1: ระฆังยกแรกผลข้างเคียง", "verdict": "ผลไม่พึงประสงค์ในระยะที่ 1 อาจมาจากยา อาการเดิม หรือขั้นตอนวิจัย ซัดกันให้เคลียร์", "evidence_math": "41 studies (healthy Korean participants)", "red_pct": 78, "blue_pct": 72}, {"title": "🥊 ยก 2: วัดพลังสถิติ TEAE", "verdict": "อุบัติการณ์อาการไม่พึงประสงค์ (TEAE) ใกล้เคียงกัน สถิติไม่ต่างอย่างมีนัยสำคัญ", "evidence_math": "Risk ratio 1.108 (95% CI 0.885-1.388)", "red_pct": 80, "blue_pct": 75}, {"title": "🥊 ยก 3: หมัดน็อกตีความข้อมูล", "verdict": "ข้อมูลเปราะบางต้องระวัง การรายงานผลแบบแยกกลุ่มรายแขนยังคงสำคัญสุดๆ", "evidence_math": "Sensitive to sparse-data methods", "red_pct": 75, "blue_pct": 70}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: เฟส 1 ปลอดภัยดี แต่ต้องอาศัยกลุ่มควบคุมแม่นยำอ่านผล", "punchline": "เทียบผลข้างเคียงเฟส 1 ในอาสาสมัครสุขภาพดี สถิติฟ้องต้องระวังวิธีวิเคราะห์!"}];
     let currentBoutIndex = 0;
     let currentMode = 'fun';
     let currentTrackFilter = 'all';
@@ -2044,7 +2064,24 @@
         `<button type="button" class="bout-tab ${idx === index ? 'active' : ''}" onclick="renderBout(${idx})">${item.tab_label}</button>`
       ).join('');
 
-      document.getElementById('boutHeadline').textContent = b.headline;
+      const headlineEl = document.getElementById('boutHeadline');
+      headlineEl.textContent = '';
+      if (b.main_event_badge) {
+        const mb = document.createElement('span');
+        mb.style.cssText = 'display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:var(--tone-amber-bg);border:1px solid var(--tone-amber-border);color:var(--tone-amber-ink);font-size:0.72rem;';
+        mb.textContent = b.main_event_badge;
+        headlineEl.appendChild(mb);
+      }
+      headlineEl.appendChild(document.createTextNode(b.headline || ''));
+      if (b.source_pmid) {
+        const pLink = document.createElement('a');
+        pLink.href = b.source_url || `https://pubmed.ncbi.nlm.nih.gov/${b.source_pmid}/`;
+        pLink.target = '_blank';
+        pLink.rel = 'noopener';
+        pLink.style.cssText = 'margin-left:8px;font-size:0.72rem;color:var(--accent);text-decoration:underline;';
+        pLink.textContent = `[PMID: ${b.source_pmid}]`;
+        headlineEl.appendChild(pLink);
+      }
       document.getElementById('redName').textContent = b.red_name;
       document.getElementById('redSub').textContent = b.red_sub;
       document.getElementById('blueName').textContent = b.blue_name;
@@ -2120,9 +2157,9 @@
       filterTrack(currentTrackFilter, null);
     }
 
-    function handleChampCardClick(trackId, event) {
+    function handleChampCardClick(boutOrTrackId, event) {
       if (event.target.closest('.champ-read-btn')) return;
-      const matchIdx = boutsData.findIndex(b => b.track_id === trackId);
+      const matchIdx = boutsData.findIndex(b => b.bout_id === boutOrTrackId || b.track_id === boutOrTrackId);
       if (matchIdx !== -1) {
         renderBout(matchIdx);
         document.getElementById('main-showdown').scrollIntoView({ behavior: 'smooth', block: 'start' });

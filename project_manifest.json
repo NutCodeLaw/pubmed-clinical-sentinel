@@ -1,7 +1,7 @@
 {
   "project_name": "pubmed-clinical-sentinel",
   "project_title": "PubMed Clinical Sentinel & Multi-HQ Intelligence Grid",
-  "version": "2.2.0-HQ",
+  "version": "3.0.0-HQ",
   "lead_investigator": "ภก.รัฐนนท์ แสงไทยทวีพร (เภสัชกรชำนาญการ, ประธานทีม IM โรงพยาบาลเสิงสาง)",
   "official_workspace_path": "c:\\Users\\LENOVO\\OneDrive\\Desktop\\รวมไฟล์งาน\\GitHub Projects\\pubmed-clinical-sentinel",
   "github_repository": "https://github.com/NutCodeLaw/pubmed-clinical-sentinel",
@@ -36,13 +36,13 @@
     "Fix #8: Standardized Multi-HQ output bus (data/latest_sentinel_payload.json)"
   ],
   "active_tracks": [
-    "Asthma & COPD Pharmacotherapy (14-day window)",
-    "Smoking Cessation & Varenicline (60-day window)",
-    "Thai Herbal Medicine in Respiratory Care (180-day window)",
-    "Cardio-Renal-Metabolic (CRM: SGLT2i, GLP-1 RA, Finerenone) (14-day window)",
-    "High-Alert & Anticoagulation (Warfarin vs DOACs, INR & BLEEDING) (30-day window)",
-    "Antimicrobial Stewardship (AMS Short-Course RDU) (45-day window)",
-    "Deprescribing & Polypharmacy in Elderly (60-day window)"
+    "Asthma & COPD Pharmacotherapy (Core Clinic, Adaptive 7->30->90d Zero-Repeat)",
+    "Smoking Cessation Pharmacotherapy (Core Clinic, Adaptive 7->30->90d Zero-Repeat)",
+    "Schizophrenia & Psychopharmacology (Core Clinic, Adaptive 7->30->90d Zero-Repeat)",
+    "Hot Drug Trials & Landmark Pharmacotherapy Across Diseases (Core Clinical Journals)",
+    "Clinical Pharmacy Services, MTM & Medication Adherence",
+    "Medication Safety, ADR, Drug-Drug Interactions & High-Alert Drugs",
+    "Rational Drug Use: Antimicrobial Stewardship (AMS) & Deprescribing"
   ],
   "allied_hq_network": {
     "rx_sentinel_hq": {

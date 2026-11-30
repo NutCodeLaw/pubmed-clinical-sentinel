@@ -1,24 +1,23 @@
 #!/usr/bin/env python3
 """
-PubMed Clinical Sentinel (v2.2.0-HQ — Argon Surgical Upgrade Edition)
-Master Automated 7-Track Clinical Intelligence & Battle Arena Pipeline:
-1. Asthma & COPD Pharmacotherapy (14 days)
-2. Smoking Cessation Pharmacotherapy (60 days)
-3. Thai Herbal Medicine in Respiratory Care (180 days)
-4. Cardio-Renal-Metabolic (CRM) & ชะลอไตเสื่อม (14 days)
-5. Anticoagulation & High Alert Drugs (Warfarin & DOACs) (30 days)
-6. Antimicrobial Stewardship (AMS) & Short-Course RDU (45 days)
-7. Deprescribing & Polypharmacy in Elderly (60 days)
+PubMed Clinical Sentinel (v3.0.0-HQ — Zero-Repeat Trending & Dynamic Weekly Arena)
+Master Automated 7-Track Clinical Pharmacy Intelligence & Battle Arena Pipeline:
+Core Clinic Tracks (Fixed Foundation):
+1. Asthma & COPD Pharmacotherapy
+2. Smoking Cessation Pharmacotherapy
+3. Schizophrenia & Psychopharmacology
+Broad Trending & Clinical Pharmacy Safety Tracks:
+4. Hot Drug Trials & Landmark Pharmacotherapy (Diverse Diseases)
+5. Clinical Pharmacy Services, MTM & Medication Adherence
+6. Medication Safety, ADR, Drug Interactions & High-Alert Drugs
+7. Rational Drug Use: Antimicrobial Stewardship (AMS) & Deprescribing
 
-Upgrades in v2.2.0-HQ:
-- Fix #1: Smart 3,000-char abstract preservation (never clips RESULTS/CONCLUSIONS)
-- Fix #2: Comma-aware sample size regex (N >= 30 de-noiser, handles N=1,222)
-- Fix #3: Deterministic data-track-id DOM filtering (zero disappearing H3 articles)
-- Fix #4: Dynamic 4-Bout Showdown Arena with interactive switcher
-- Fix #5: Non-destructive README.md marker injection + Idempotent article cache
-- Fix #6: Rx-Sentinel HQ integration (Soeng Sang Formulary Badges + GFR/CYP450 Alerts)
-- Fix #7: The Economic / BI-HQ integration (1-line Hospital Cost-Effectiveness & BIA)
-- Fix #8: Standardized Multi-HQ output bus (data/latest_sentinel_payload.json)
+Upgrades in v3.0.0-HQ:
+- Strict Zero-Repeat Policy: Enforces seen_pmids.json + cross-track uniqueness (no recycled articles)
+- Adaptive Search Window: Automatically expands 7 -> 30 -> 90 days to find unseen high-impact papers
+- MeSH-Lag Unlocked Queries: Combines [tiab] + [Mesh] so brand-new trials are captured immediately
+- Impact & Freshness Scoring (0-100): Ranks by Journal Tier, Study Design, N, Freshness & Free PMC
+- 100% Dynamic Weekly Showdown Arena: Gemini generates fresh 3-round duels from this week's papers
 
 Author: ภก.รัฐนนท์ แสงไทยทวีพร, เภสัชกรชำนาญการ
 Hospital: โรงพยาบาลเสิงสาง (ประธานทีม Information Management - IM)
@@ -71,233 +70,252 @@ TRACK_CONFIGS = [
         "id": "asthma_copd",
         "pill_label": "🫁 Asthma/COPD",
         "name": "Asthma & COPD Pharmacotherapy",
-        "name_th": "เภสัชบำบัดโรคหอบหืดและปอดอุดกั้นเรื้อรัง (Asthma & COPD Pharmacotherapy)",
+        "name_th": "เภสัชบำบัดโรคหอบหืดและปอดอุดกั้นเรื้อรัง (Asthma & COPD Clinic)",
         "icon": "🫁",
-        "days": 14,
-        "max_results": 3,
+        "days": 7,
+        "window_ladder": [7, 30, 90],
+        "max_results": 2,
         "query": (
-            '("Asthma"[Mesh] OR "Pulmonary Disease, Chronic Obstructive"[Mesh] OR Asthma[tiab] OR COPD[tiab]) '
-            'AND ("Drug Therapy"[Mesh] OR "pharmacotherapy"[tiab] OR "triple therapy"[tiab] OR "biologic"[tiab] '
-            'OR "inhaler"[tiab] OR "ensifentrine"[tiab] OR "dupilumab"[tiab] OR "mepolizumab"[tiab] '
-            'OR "benralizumab"[tiab] OR "tezepelumab"[tiab] OR "itepekimab"[tiab]) '
-            'AND ("Clinical Trial"[pt] OR "Randomized Controlled Trial"[pt] OR "Systematic Review"[pt] OR "Meta-Analysis"[pt]) '
-            'AND "Humans"[Mesh]'
+            '("Asthma"[Mesh] OR "Pulmonary Disease, Chronic Obstructive"[Mesh] OR asthma[tiab] OR COPD[tiab]) '
+            'AND ("Drug Therapy"[sh] OR pharmacotherapy[tiab] OR inhaler[tiab] OR "triple therapy"[tiab] '
+            'OR biologic[tiab] OR LAMA[tiab] OR LABA[tiab] OR corticosteroid*[tiab] OR budesonide[tiab] '
+            'OR ensifentrine[tiab] OR dupilumab[tiab] OR mepolizumab[tiab] OR benralizumab[tiab] OR tezepelumab[tiab]) '
+            'AND ("Randomized Controlled Trial"[pt] OR "Clinical Trial"[pt] OR "Systematic Review"[pt] '
+            'OR "Meta-Analysis"[pt] OR "Practice Guideline"[pt] OR randomized[tiab] OR meta-analysis[tiab]) '
+            'NOT ("Animals"[Mesh] NOT "Humans"[Mesh])'
         )
     },
     {
         "id": "smoking_cessation",
         "pill_label": "🚭 เลิกบุหรี่ (Smoking)",
         "name": "Smoking Cessation Pharmacotherapy",
-        "name_th": "เภสัชบำบัดช่วยเลิกบุหรี่ (Smoking Cessation Pharmacotherapy)",
+        "name_th": "เภสัชบำบัดช่วยเลิกบุหรี่ (Smoking Cessation / คลินิกฟ้าใส)",
         "icon": "🚭",
-        "days": 60,
+        "days": 7,
+        "window_ladder": [7, 30, 90],
         "max_results": 2,
         "query": (
-            '("Smoking Cessation"[Mesh] OR "smoking cessation"[tiab] OR "tobacco cessation"[tiab]) '
-            'AND ("Varenicline"[Mesh] OR "Bupropion"[Mesh] OR "Cytisine"[Mesh] OR "varenicline"[tiab] '
-            'OR "cytisine"[tiab] OR "bupropion"[tiab] OR "nicotine replacement"[tiab] OR "NRT"[tiab]) '
-            'AND ("Clinical Trial"[pt] OR "Randomized Controlled Trial"[pt] OR "Systematic Review"[pt] OR "Meta-Analysis"[pt]) '
-            'AND "Humans"[Mesh]'
+            '("Smoking Cessation"[Mesh] OR "smoking cessation"[tiab] OR "tobacco cessation"[tiab] OR "quit smoking"[tiab] OR vaping[tiab]) '
+            'AND (varenicline[tiab] OR bupropion[tiab] OR cytisine[tiab] OR cytisinicline[tiab] OR "nicotine replacement"[tiab] '
+            'OR NRT[tiab] OR pharmacotherapy[tiab] OR "Drug Therapy"[sh] OR nortriptyline[tiab]) '
+            'AND ("Randomized Controlled Trial"[pt] OR "Clinical Trial"[pt] OR "Systematic Review"[pt] '
+            'OR "Meta-Analysis"[pt] OR "Practice Guideline"[pt] OR randomized[tiab] OR meta-analysis[tiab]) '
+            'NOT ("Animals"[Mesh] NOT "Humans"[Mesh])'
         )
     },
     {
-        "id": "thai_herbs",
-        "pill_label": "🌿 สมุนไพรไทย (Herbs)",
-        "name": "Thai Herbal Medicine in Respiratory Care",
-        "name_th": "สมุนไพรไทยทางคลินิกในระบบทางเดินหายใจ (Thai Herbal Medicine in Respiratory Care)",
-        "icon": "🌿",
-        "days": 180,
+        "id": "schizophrenia_psych",
+        "pill_label": "🧠 จิตเภท (Schizophrenia)",
+        "name": "Schizophrenia & Psychopharmacology",
+        "name_th": "เภสัชบำบัดโรคจิตเภทและยาจิตเวช (Schizophrenia & Psychopharmacology Clinic)",
+        "icon": "🧠",
+        "days": 7,
+        "window_ladder": [7, 30, 90],
         "max_results": 2,
         "query": (
-            '("Vernonia cinerea"[tiab] OR "little ironweed"[tiab] OR "Andrographis paniculata"[tiab] '
-            'OR "andrographolide"[tiab] OR "Curcuma longa"[tiab] OR "curcumin"[tiab] OR "Phyllanthus emblica"[tiab]) '
-            'AND ("respiratory"[tiab] OR "cough"[tiab] OR "asthma"[tiab] OR "copd"[tiab] OR "pulmonary"[tiab] '
-            'OR "lung"[tiab] OR "smoking"[tiab] OR "bronchitis"[tiab] OR "airway"[tiab] OR "pharyngitis"[tiab]) '
-            'AND ("Humans"[Mesh] OR "Clinical Trial"[pt] OR "Systematic Review"[pt] OR "Meta-Analysis"[pt])'
+            '("Schizophrenia"[Mesh] OR schizophrenia[tiab] OR schizoaffective[tiab] OR psychosis[tiab] OR "treatment-resistant schizophrenia"[tiab]) '
+            'AND ("Antipsychotic Agents"[Mesh] OR antipsychotic*[tiab] OR clozapine[tiab] OR risperidone[tiab] OR olanzapine[tiab] '
+            'OR aripiprazole[tiab] OR paliperidone[tiab] OR quetiapine[tiab] OR haloperidol[tiab] OR xanomeline[tiab] '
+            'OR cariprazine[tiab] OR brexpiprazole[tiab] OR "long-acting injectable"[tiab]) '
+            'AND ("Randomized Controlled Trial"[pt] OR "Clinical Trial"[pt] OR "Systematic Review"[pt] '
+            'OR "Meta-Analysis"[pt] OR "Practice Guideline"[pt] OR randomized[tiab] OR meta-analysis[tiab]) '
+            'NOT ("Animals"[Mesh] NOT "Humans"[Mesh])'
         )
     },
     {
-        "id": "cardio_renal",
-        "pill_label": "🫀 Cardio-Renal (CRM)",
-        "name": "Cardio-Renal-Metabolic (CRM) & Renal Protection",
-        "name_th": "ชะลอไตเสื่อม & เมตาบอลิกหัวใจ (Cardio-Renal CRM: SGLT2i, GLP-1RA, Finerenone)",
-        "icon": "🫀",
-        "days": 14,
+        "id": "trending_drug_trials",
+        "pill_label": "🔥 Hot Drug Trials",
+        "name": "Hot Drug Trials & Landmark Pharmacotherapy",
+        "name_th": "งานวิจัยยาตัวท็อปหลากหลายโรค (Hot Drug Trials • Top Core Journals)",
+        "icon": "🔥",
+        "days": 7,
+        "window_ladder": [7, 30, 90],
         "max_results": 3,
         "query": (
-            '("Chronic Kidney Disease"[Mesh] OR "Heart Failure"[Mesh] OR "Diabetic Nephropathies"[Mesh] OR "Cardio-renal"[tiab] OR "renal protection"[tiab]) '
-            'AND ("Sodium-Glucose Transporter 2 Inhibitors"[Mesh] OR "SGLT2"[tiab] OR "dapagliflozin"[tiab] OR "empagliflozin"[tiab] OR "finerenone"[tiab] OR "semaglutide"[tiab]) '
-            'AND ("Clinical Trial"[pt] OR "Randomized Controlled Trial"[pt] OR "Systematic Review"[pt] OR "Meta-Analysis"[pt]) '
-            'AND "Humans"[Mesh]'
+            '(jsubsetaim[text] OR "N Engl J Med"[ta] OR "Lancet"[ta] OR "JAMA"[ta] OR "BMJ"[ta] '
+            'OR "Ann Intern Med"[ta] OR "Nat Med"[ta] OR "Circulation"[ta] OR "J Am Coll Cardiol"[ta] OR "Diabetes Care"[ta]) '
+            'AND ("Drug Therapy"[sh] OR pharmacotherapy[tiab] OR "drug therapy"[tiab] OR inhibitor[tiab] '
+            'OR agonist[tiab] OR "monoclonal antibody"[tiab] OR SGLT2[tiab] OR GLP-1[tiab] OR oral[tiab]) '
+            'AND ("Randomized Controlled Trial"[pt] OR "Meta-Analysis"[pt] OR "Systematic Review"[pt] OR "Practice Guideline"[pt]) '
+            'NOT ("Animals"[Mesh] NOT "Humans"[Mesh])'
         )
     },
     {
-        "id": "anticoagulation",
-        "pill_label": "🩸 Anticoagulants (HAD)",
-        "name": "Anticoagulation & High Alert Drugs (Warfarin & DOACs)",
-        "name_th": "ยาต้านการแข็งตัวของเลือด & HAD (Warfarin vs DOACs)",
-        "icon": "🩸",
-        "days": 30,
+        "id": "clinical_pharmacy_practice",
+        "pill_label": "💊 Clinical Pharmacy",
+        "name": "Clinical Pharmacy Services & Adherence",
+        "name_th": "งานบริบาลเภสัชกรรมคลินิก & ความร่วมมือในการใช้ยา (Clinical Pharmacy & MTM)",
+        "icon": "💊",
+        "days": 7,
+        "window_ladder": [7, 30, 90],
         "max_results": 2,
         "query": (
-            '("Warfarin"[Mesh] OR "Anticoagulants"[Mesh] OR "apixaban"[tiab] OR "rivaroxaban"[tiab] OR "edoxaban"[tiab] OR "dabigatran"[tiab] OR "INR"[tiab]) '
-            'AND ("bleeding"[tiab] OR "drug interaction"[tiab] OR "reversal"[tiab] OR "TTR"[tiab] OR "stroke prevention"[tiab]) '
-            'AND ("Clinical Trial"[pt] OR "Randomized Controlled Trial"[pt] OR "Systematic Review"[pt] OR "Meta-Analysis"[pt]) '
-            'AND "Humans"[Mesh]'
+            '("clinical pharmacist"[tiab] OR "pharmacist-led"[tiab] OR "pharmaceutical care"[tiab] '
+            'OR "medication therapy management"[tiab] OR "medication reconciliation"[tiab] OR "Pharmacy Service, Hospital"[Mesh] '
+            'OR ("medication adherence"[tiab] AND (pharmacist*[tiab] OR intervention[tiab]))) '
+            'AND ("Randomized Controlled Trial"[pt] OR "Clinical Trial"[pt] OR "Systematic Review"[pt] '
+            'OR "Meta-Analysis"[pt] OR randomized[tiab] OR meta-analysis[tiab]) '
+            'NOT ("Animals"[Mesh] NOT "Humans"[Mesh])'
         )
     },
     {
-        "id": "ams_rdu",
-        "pill_label": "🦠 ยาปฏิชีวนะ (AMS)",
-        "name": "Antimicrobial Stewardship & Short-Course Therapy",
-        "name_th": "การจัดการยาปฏิชีวนะ & สูตรยาสั้น (AMS & Short-Course RDU)",
-        "icon": "🦠",
-        "days": 45,
+        "id": "drug_safety_adr",
+        "pill_label": "⚠️ Drug Safety & ADR",
+        "name": "Medication Safety, ADR & High-Alert Drugs",
+        "name_th": "ความปลอดภัยด้านยา, ADR, Drug Interactions & High-Alert Drugs",
+        "icon": "⚠️",
+        "days": 7,
+        "window_ladder": [7, 30, 90],
         "max_results": 2,
         "query": (
-            '("Antimicrobial Stewardship"[Mesh] OR "Anti-Bacterial Agents"[Mesh] OR "antibiotic stewardship"[tiab]) '
-            'AND ("short course"[tiab] OR "duration of therapy"[tiab] OR "oral switch"[tiab] OR "rational drug use"[tiab]) '
-            'AND ("Clinical Trial"[pt] OR "Randomized Controlled Trial"[pt] OR "Systematic Review"[pt] OR "Meta-Analysis"[pt]) '
-            'AND "Humans"[Mesh]'
+            '("Drug-Related Side Effects and Adverse Reactions"[Mesh] OR "adverse drug reaction*"[tiab] OR "adverse drug event*"[tiab] '
+            'OR "drug-drug interaction*"[tiab] OR pharmacovigilance[tiab] OR "medication error*"[tiab] OR "high-alert"[tiab] '
+            'OR (("warfarin"[tiab] OR apixaban[tiab] OR rivaroxaban[tiab] OR "QT prolongation"[tiab] OR nephrotoxicity[tiab]) AND (bleeding[tiab] OR safety[tiab]))) '
+            'AND ("Randomized Controlled Trial"[pt] OR "Clinical Trial"[pt] OR "Systematic Review"[pt] '
+            'OR "Meta-Analysis"[pt] OR "Practice Guideline"[pt] OR meta-analysis[tiab]) '
+            'NOT ("Animals"[Mesh] NOT "Humans"[Mesh])'
         )
     },
     {
-        "id": "deprescribing",
-        "pill_label": "👴 Deprescribing",
-        "name": "Deprescribing & Polypharmacy in Elderly",
-        "name_th": "การทบทวนและหยุดยาที่ไม่เหมาะสมในผู้สูงอายุ (Deprescribing & Polypharmacy)",
-        "icon": "👴",
-        "days": 60,
+        "id": "ams_deprescribing",
+        "pill_label": "🛡️ AMS & Deprescribing",
+        "name": "Rational Drug Use: AMS & Deprescribing",
+        "name_th": "การใช้ยาสมเหตุผล: จัดการยาปฏิชีวนะ & ลดยาไม่เหมาะสม (AMS & Deprescribing)",
+        "icon": "🛡️",
+        "days": 7,
+        "window_ladder": [7, 30, 90],
         "max_results": 2,
         "query": (
-            '("Inappropriate Prescribing"[Mesh] OR "Polypharmacy"[Mesh] OR "deprescribing"[tiab] OR "Beers criteria"[tiab] OR "STOPP"[tiab]) '
-            'AND ("aged"[Mesh] OR "elderly"[tiab] OR "older adults"[tiab]) '
-            'AND ("Clinical Trial"[pt] OR "Randomized Controlled Trial"[pt] OR "Systematic Review"[pt] OR "Meta-Analysis"[pt]) '
-            'AND "Humans"[Mesh]'
+            '("Antimicrobial Stewardship"[Mesh] OR "antimicrobial stewardship"[tiab] '
+            'OR (("short-course"[tiab] OR "short course"[tiab]) AND (antibiotic*[tiab] OR antimicrobial*[tiab])) '
+            'OR "Deprescriptions"[Mesh] OR deprescribing[tiab] OR "Inappropriate Prescribing"[Mesh] OR "Beers criteria"[tiab] OR STOPP[tiab]) '
+            'AND ("Randomized Controlled Trial"[pt] OR "Clinical Trial"[pt] OR "Systematic Review"[pt] '
+            'OR "Meta-Analysis"[pt] OR "Practice Guideline"[pt] OR randomized[tiab] OR meta-analysis[tiab]) '
+            'NOT ("Animals"[Mesh] NOT "Humans"[Mesh])'
         )
     }
 ]
 
-# Dynamic Multi-Bout Showdown Registry (Natural Clinical Thai & Bilingual)
+# Dynamic Multi-Bout Showdown Registry (7-Track Fallback Gold Standards when Gemini API is unavailable)
 DEFAULT_SHOWDOWN_BOUTS = [
     {
         "bout_id": "asthma_copd",
         "track_id": "asthma_copd",
         "tab_label": "🫁 Inhaler: Triple vs Dual",
         "headline": "🫁 ศึกมวยคู่เอก: Single-Inhaler Triple Therapy vs Dual Bronchodilators ในผู้ป่วย COPD กำเริบบ่อย",
-        "red_name": "Single Inhaler Triple (Trelegy)",
-        "red_sub": "FF/UMEC/VI พ่นวันละ 1 ครั้ง",
-        "blue_name": "Dual Bronchodilators (LAMA+LABA)",
-        "blue_sub": "สูตรคุมอาการ 2 ตัวยาเดิม",
+        "red_name": "Single Inhaler Triple",
+        "red_sub": "ICS/LAMA/LABA พ่นวันละ 1 ครั้ง",
+        "blue_name": "Dual Bronchodilators",
+        "blue_sub": "LAMA+LABA สูตร 2 ตัวยา",
         "rounds": [
-            {"title": "🥊 ยก 1: ลดอัตรา Acute Exacerbation", "verdict": "Triple ชนะขาด (Exacerbation ลดลง 25%)", "red_pct": 85, "blue_pct": 40},
-            {"title": "🥊 ยก 2: ความร่วมมือในการพ่นยา (Adherence)", "verdict": "Single Inhaler วันละครั้ง ชนะใส (Adherence สูงกว่า)", "red_pct": 90, "blue_pct": 50},
-            {"title": "🥊 ยก 3: ความเสี่ยงการเกิด Pneumonia", "verdict": "Dual นำเล็กน้อย (Pneumonia Risk ต่ำกว่า)", "red_pct": 45, "blue_pct": 75}
+            {"title": "🥊 ยก 1: ลดอัตรา Acute Exacerbation", "verdict": "Triple ชนะขาด (ลดกำเริบลง ~25%)", "red_pct": 85, "blue_pct": 40},
+            {"title": "🥊 ยก 2: Adherence ในการพ่นยา", "verdict": "กระบอกเดียววันละครั้ง พ่นครบกว่า", "red_pct": 88, "blue_pct": 48},
+            {"title": "🥊 ยก 3: ความเสี่ยงปอดอักเสบ (Pneumonia Risk)", "verdict": "Dual นำเล็กน้อย (ไม่มี ICS)", "red_pct": 45, "blue_pct": 75}
         ],
-        "verdict_text": "ผู้ป่วย COPD กลุ่ม High-Risk ที่มีประวัติ Acute Exacerbation จนต้อง Admit สูตร Triple คุ้มค่าสูงสุดในการตัดวงจร Re-admission ของ รพ.เสิงสาง!",
-        "punchline": "Triple Therapy ลด Exacerbation ขาดลอย คุ้มค่าสูงสุดตัดวงจร Re-admission รพ.เสิงสาง"
+        "verdict_text": "ผู้ป่วย COPD กลุ่ม High-Risk ที่มีประวัติกำเริบจน Admit สูตร Triple คุ้มค่าสูงสุดในการตัดวงจร Re-admission ของ รพ.เสิงสาง!",
+        "punchline": "Triple Therapy ลด Exacerbation ขาดลอยในกลุ่มเสี่ยงสูง ตัดวงจร Re-admission"
     },
     {
         "bout_id": "smoking_cessation",
         "track_id": "smoking_cessation",
         "tab_label": "🚭 คลินิกฟ้าใส: Smoking Cessation",
         "headline": "🚭 ศึกมวยคู่เอก: Pharmacotherapy ช่วยเลิกบุหรี่และคุมน้ำหนักตัว (คลินิกฟ้าใส รพ.เสิงสาง)",
-        "red_name": "สูตรผสม BUP + ZON",
-        "red_sub": "Bupropion + Zonisamide",
-        "blue_name": "สูตรเดี่ยว BUP + ชาหญ้าดอกขาว",
-        "blue_sub": "Bupropion + ชาสมุนไพรไทย",
+        "red_name": "Varenicline / Cytisine",
+        "red_sub": "Partial Nicotinic Agonist",
+        "blue_name": "Bupropion + ชาหญ้าดอกขาว",
+        "blue_sub": "สูตรพร้อมใช้ในคลัง รพ.เสิงสาง",
         "rounds": [
-            {"title": "🥊 ยก 1: อัตราการลดควันบุหรี่ในลมหายใจ (Exhaled CO Drop)", "verdict": "สูตรผสมชนะ (+25%)", "red_pct": 75, "blue_pct": 50},
-            {"title": "🥊 ยก 2: การคุมน้ำหนักตัวไม่ให้พุ่ง (Weight Gain Control)", "verdict": "สูตรผสมชนะน็อค! (น้ำหนักไม่เด้ง)", "red_pct": 90, "blue_pct": 30},
-            {"title": "🥊 ยก 3: ความพร้อมใช้งานใน รพ.เสิงสาง", "verdict": "สูตรเดี่ยว BUP + ชาหญ้าดอกขาว มีพร้อมในคลังยา", "red_pct": 45, "blue_pct": 85}
+            {"title": "🥊 ยก 1: อัตราเลิกบุหรี่ต่อเนื่อง (Continuous Abstinence)", "verdict": "กลุ่ม Partial Agonist นำเล็กน้อย", "red_pct": 84, "blue_pct": 68},
+            {"title": "🥊 ยก 2: คุมน้ำหนักตัว & ความอยากบุหรี่", "verdict": "Bupropion เด่นเรื่องคุมน้ำหนักไม่ให้พุ่ง", "red_pct": 55, "blue_pct": 82},
+            {"title": "🥊 ยก 3: ความพร้อมเบิกจ่ายใน รพ.ชุมชน", "verdict": "Bupropion + หญ้าดอกขาว พร้อมจ่ายทันที!", "red_pct": 40, "blue_pct": 90}
         ],
-        "verdict_text": "สูตรผสมเด่นเรื่องคุมน้ำหนักตัวไม่ให้พุ่ง แต่หน้างานคลินิกฟ้าใส รพ.เสิงสาง ใช้ Bupropion เดี่ยว + ชาหญ้าดอกขาว เบิกจ่ายได้ทันทีและได้ผลดีเยี่ยม!",
-        "punchline": "คลินิกฟ้าใส รพ.เสิงสาง ชู Bupropion + ชาหญ้าดอกขาว พร้อมใช้งานจริงทันที"
+        "verdict_text": "หน้างานคลินิกฟ้าใส รพ.เสิงสาง ใช้ Bupropion + ชาหญ้าดอกขาว พร้อมคัดกรองประวัติชักและปรับพฤติกรรม คุ้มค่าและเบิกจ่ายได้จริง!",
+        "punchline": "คลินิกฟ้าใส รพ.เสิงสาง ชู Bupropion + หญ้าดอกขาว คุมอยากยาและน้ำหนักดีเยี่ยม"
     },
     {
-        "bout_id": "thai_herbs",
-        "track_id": "thai_herbs",
-        "tab_label": "🌿 สมุนไพรไทย: ฟ้าทะลายโจร",
-        "headline": "🌿 ศึกมวยคู่เอก: สารสกัดฟ้าทะลายโจร (Andrographis) vs ยาบรรเทาอาการมาตรฐาน ในหวัด/เจ็บคอ (URTI)",
-        "red_name": "ฟ้าทะลายโจร (Andrographolide)",
-        "red_sub": "สารสกัดมาตรฐาน 60–120 mg/day",
-        "blue_name": "Symptomatic Treatment แผนปัจจุบัน",
-        "blue_sub": "ยาแก้ไอ / ลดน้ำมูกมาตรฐาน",
+        "bout_id": "schizophrenia_psych",
+        "track_id": "schizophrenia_psych",
+        "tab_label": "🧠 จิตเภท: LAI vs Oral",
+        "headline": "🧠 ศึกมวยคู่เอก: Long-Acting Injectable (LAI) Antipsychotics vs ยากินรายวัน ในผู้ป่วยจิตเภท",
+        "red_name": "LAI Antipsychotic",
+        "red_sub": "ยาฉีดออกฤทธิ์เนิ่น 1–3 เดือน",
+        "blue_name": "Oral Antipsychotics",
+        "blue_sub": "ยากิน Risperidone / Olanzapine รายวัน",
         "rounds": [
-            {"title": "🥊 ยก 1: ระยะเวลาบรรเทาอาการไอและเจ็บคอ (Symptom Relief)", "verdict": "ฟ้าทะลายโจรชนะ (อาการทุเลาไวกว่า 1–2 วัน)", "red_pct": 82, "blue_pct": 55},
-            {"title": "🥊 ยก 2: หนุนตัวชี้วัด RDU ตัดการใช้ Antibiotics เกินจำเป็น", "verdict": "ฟ้าทะลายโจรชนะขาดลอย! (Zero Antibiotics)", "red_pct": 95, "blue_pct": 35},
-            {"title": "🥊 ยก 3: Safety Profile เมื่อใช้ระยะสั้น ≤ 5 วัน", "verdict": "เสมอกัน (ไม่มีผลต่อตับ/ไต)", "red_pct": 70, "blue_pct": 70}
+            {"title": "🥊 ยก 1: ป้องกัน Relapse & นอน รพ. ซ้ำ", "verdict": "LAI ชนะขาด! (ลด Relapse 30–40%)", "red_pct": 88, "blue_pct": 42},
+            {"title": "🥊 ยก 2: Medication Adherence ในระยะยาว", "verdict": "LAI ชนะใส ตัดปัญหาผู้ป่วยลืมกินยา", "red_pct": 92, "blue_pct": 38},
+            {"title": "🥊 ยก 3: ความยืดหยุ่นปรับขนาดยา & ราคายา", "verdict": "ยากินปรับขนาดง่ายและต้นทุนต่อเม็ดถูกกว่า", "red_pct": 45, "blue_pct": 82}
         ],
-        "verdict_text": "ฟ้าทะลายโจรบรรเทาไอเจ็บคอได้เร็ว หนุนเกณฑ์ RDU ขั้นสูงสุดของ รพ.เสิงสาง ตัดการสั่ง Antibiotics เกินจำเป็นในหวัดได้อย่างเด็ดขาด!",
-        "punchline": "ฟ้าทะลายโจรลดไอเจ็บคอเร็วกว่า หนุนธง RDU ตัด Antibiotics ในหวัดพร่ำเพรื่อ"
+        "verdict_text": "ผู้ป่วยจิตเภทที่มีประวัติขาดยาหรือ Re-admission บ่อย การใช้ยาฉีดออกฤทธิ์เนิ่น (LAI) หรือติดตาม Clozapine ANC อย่างเป็นระบบช่วยลดค่าใช้จ่ายแอดมิดได้มหาศาล!",
+        "punchline": "LAI Antipsychotics ลด Relapse & Re-admission ชัดเจน ตัดปัญหาขาดยาเรื้อรัง"
     },
     {
-        "bout_id": "cardio_renal",
-        "track_id": "cardio_renal",
-        "tab_label": "🫀 Cardio-Renal: SGLT2i",
-        "headline": "🫀 ศึกมวยคู่เอก: Dapagliflozin ในหัตถการหัวใจ TAVR / โรคไตเรื้อรัง (DAPA-TAVI & DAPA-CKD)",
-        "red_name": "Dapagliflozin 10 mg",
-        "red_sub": "SGLT2i (บัญชียา รพ.เสิงสาง)",
-        "blue_name": "Standard Care เดี่ยว",
-        "blue_sub": "การรักษามาตรฐานเดิม",
+        "bout_id": "trending_drug_trials",
+        "track_id": "trending_drug_trials",
+        "tab_label": "🔥 Hot Drug Trials",
+        "headline": "🔥 ศึกมวยคู่เอก: ยากลุ่ม Organ-Protective (SGLT2i / GLP-1RA) vs Standard Care เดิม",
+        "red_name": "SGLT2i / GLP-1RA",
+        "red_sub": "Cardio-Renal-Metabolic Protection",
+        "blue_name": "Standard Care เดิม",
+        "blue_sub": "คุมน้ำตาล/ความดันแบบเดิม",
         "rounds": [
-            {"title": "🥊 ยก 1: ลด Mortality & Worsening Heart Failure (DM & Non-DM)", "verdict": "Dapa ชนะขาด (ได้ผลเท่ากันทั้งกลุ่มเบาหวานและไม่เป็นเบาหวาน)", "red_pct": 82, "blue_pct": 38},
-            {"title": "🥊 ยก 2: ชะลอ eGFR Decline (Renal Protection)", "verdict": "Dapa ชนะขาดลอย (ชะลอการเสื่อมของไต)", "red_pct": 85, "blue_pct": 40},
-            {"title": "🥊 ยก 3: ความคุ้มค่าด้านงบประมาณสาธารณสุข (BI-HQ ROI)", "verdict": "ประหยัดงบค่ารักษา Re-admission ระยะยาวชัดเจน", "red_pct": 88, "blue_pct": 30}
+            {"title": "🥊 ยก 1: ลด Mortality & Heart Failure Admission", "verdict": "Organ-Protective ชนะขาด (DM & Non-DM)", "red_pct": 86, "blue_pct": 38},
+            {"title": "🥊 ยก 2: ชะลอ eGFR Decline ป้องกันฟอกไต", "verdict": "ลดความเสี่ยงไตวายระยะสุดท้ายชัดเจน", "red_pct": 85, "blue_pct": 40},
+            {"title": "🥊 ยก 3: ความคุ้มค่าต่อโรงพยาบาล (BI-HQ ROI)", "verdict": "Dapagliflozin ในบัญชีช่วยเซฟงบแอดมิดระยะยาว", "red_pct": 88, "blue_pct": 35}
         ],
-        "verdict_text": "Dapagliflozin ป้องกัน Heart Failure กำเริบและชะลอไตเสื่อมได้ทั้งคนที่เป็นและไม่เป็นเบาหวาน คุ้มค่าสูงมากในการลด Re-admission รพ.เสิงสาง!",
-        "punchline": "Dapagliflozin ชนะขาดทั้งกลุ่ม DM และ Non-DM คุ้มค่าลด Re-admission รพ.เสิงสาง"
+        "verdict_text": "หลักฐานจาก Landmark Trials ยืนยันการเลือกยาที่มีผลป้องกันอวัยวะ (เช่น Dapagliflozin ในคลังยา รพ.เสิงสาง) ช่วยลดการนอน รพ. ซ้ำได้จริง!",
+        "punchline": "SGLT2i ชนะขาดทั้งลด HF Admission และชะลอไตเสื่อม คุ้มค่า High ROI"
     },
     {
-        "bout_id": "anticoagulation",
-        "track_id": "anticoagulation",
-        "tab_label": "🩸 Anticoagulants: VTE Prevention",
-        "headline": "🩸 ศึกมวยคู่เอก: ป้องกันลิ่มเลือดอุดตัน VTE หลังผ่าตัดเปลี่ยนข้อ (PEPPER Trial ใน NEJM, N=18,883)",
-        "red_name": "Aspirin 81 mg BID",
-        "red_sub": "Antiplatelet ราคาประหยัด",
-        "blue_name": "Warfarin / Rivaroxaban",
-        "blue_sub": "Anticoagulants มาตรฐาน",
+        "bout_id": "clinical_pharmacy_practice",
+        "track_id": "clinical_pharmacy_practice",
+        "tab_label": "💊 Clinical Pharmacy",
+        "headline": "💊 ศึกมวยคู่เอก: Pharmacist-Led MTM & Discharge Counseling vs การจ่ายยาปกติ",
+        "red_name": "Pharmacist-Led MTM",
+        "red_sub": "Med Rec + Counseling + Tele-follow-up",
+        "blue_name": "Usual Dispensing",
+        "blue_sub": "จ่ายยาตามใบสั่งมาตรฐานเดิม",
         "rounds": [
-            {"title": "🥊 ยก 1: ประสิทธิผลป้องกัน VTE & Mortality", "verdict": "เสมอกัน (Non-inferior ชัดเจน)", "red_pct": 50, "blue_pct": 50},
-            {"title": "🥊 ยก 2: ความปลอดภัยด้าน Major Bleeding", "verdict": "Aspirin ปลอดภัยกว่าชัดเจน (เลือดออกน้อยกว่า)", "red_pct": 65, "blue_pct": 45},
-            {"title": "🥊 ยก 3: ความคุ้มค่า & ลดภาระการตรวจติดตาม INR", "verdict": "Aspirin ชนะน็อค! (ไม่ต้องเจาะ Lab ติดตาม)", "red_pct": 92, "blue_pct": 25}
+            {"title": "🥊 ยก 1: เพิ่ม Medication Adherence ครบ 80%+", "verdict": "ทีมเภสัชกรติดตามช่วยเพิ่ม Adherence ชัดเจน", "red_pct": 85, "blue_pct": 52},
+            {"title": "🥊 ยก 2: ดักจับ DRPs / Medication Errors", "verdict": "ชนะน็อค! ดักจับปัญหายาซ้ำซ้อน/ขนาดยาผิด", "red_pct": 92, "blue_pct": 30},
+            {"title": "🥊 ยก 3: ลด 30-Day Hospital Readmission", "verdict": "Med Rec ก่อนกลับบ้านลดแอดมิดซ้ำได้จริง", "red_pct": 80, "blue_pct": 45}
         ],
-        "verdict_text": "ในผู้ป่วยผ่าตัดเปลี่ยนข้อเข่า/ข้อสะโพกที่มีความเสี่ยง VTE ต่ำ Aspirin มีประสิทธิผลไม่ด้อยกว่า เลือดออกน้อยกว่า และลดภาระงานคลินิกวาร์ฟารินของ รพ.เสิงสาง ได้มหาศาล!",
-        "punchline": "Aspirin ได้ผล Non-inferior เลือดออกน้อยกว่า ไม่ต้องเจาะ INR ลดภาระคลินิกวาร์ฟาริน"
+        "verdict_text": "บทบาทเภสัชกรคลินิกในการทำ Med Rec, สอนเทคนิคพ่นยา และติดตามอาการผ่านคลินิกเฉพาะทาง ช่วยลดความคลาดเคลื่อนทางยาและสร้างคุณค่าชัดเจน!",
+        "punchline": "Pharmacist-Led MTM & Med Rec ดักจับ DRPs ขาดลอย ลดแอดมิดซ้ำใน 30 วัน"
     },
     {
-        "bout_id": "ams_rdu",
-        "track_id": "ams_rdu",
-        "tab_label": "🦠 Short-Course Antibiotics (AMS)",
-        "headline": "🦠 ศึกมวยคู่เอก: Antibiotics สูตรสั้น vs สูตรยาว ในปอดอักเสบเด็ก (Pediatric Non-Severe CAP)",
-        "red_name": "Short-Course Amoxicillin (3–5 วัน)",
-        "red_sub": "สูตรยาสั้นตามหลัก RDU & AMS",
-        "blue_name": "Standard-Course (7–10 วัน)",
-        "blue_sub": "สูตรมาตรฐานเดิม",
+        "bout_id": "drug_safety_adr",
+        "track_id": "drug_safety_adr",
+        "tab_label": "⚠️ Drug Safety & HAD",
+        "headline": "⚠️ ศึกมวยคู่เอก: Proactive HAD Monitoring & Safer DOACs vs การติดตามแบบตั้งรับ",
+        "red_name": "Proactive Safety Alert",
+        "red_sub": "คัดกรอง CrCl/INR + เลือกยาเลือดออกต่ำ",
+        "blue_name": "Reactive Monitoring",
+        "blue_sub": "รอติดตามเมื่อเกิดอาการไม่พึงประสงค์",
         "rounds": [
-            {"title": "🥊 ยก 1: อัตราการรักษาหายทางคลินิก (Clinical Cure Rate)", "verdict": "เสมอกัน 100% (Non-inferior สมบูรณ์แบบ)", "red_pct": 50, "blue_pct": 50},
-            {"title": "🥊 ยก 2: Medication Adherence (ความร่วมมือในการกินยาครบโดส)", "verdict": "สูตรสั้นชนะขาด (กินง่าย คอร์สสั้น ผู้ปกครองป้อนครบ)", "red_pct": 85, "blue_pct": 45},
-            {"title": "🥊 ยก 3: ลดผลข้างเคียงท้องเสีย & ชะลอเชื้อดื้อยา (AMR)", "verdict": "สูตรสั้นชนะน็อคตามเกณฑ์ AMS!", "red_pct": 88, "blue_pct": 30}
+            {"title": "🥊 ยก 1: ป้องกัน Major & GI Bleeding", "verdict": "คัดกรองความเสี่ยงล่วงหน้าลด Bleeding ชัดเจน", "red_pct": 86, "blue_pct": 38},
+            {"title": "🥊 ยก 2: ดักจับ Drug-Drug Interactions (CYP/QTc)", "verdict": "ป้องกันอันตรกิริยา Warfarin/ยาจิตเวชได้ทันท่วงที", "red_pct": 90, "blue_pct": 32},
+            {"title": "🥊 ยก 3: ลดต้นทุนรักษา ADE & ค่านอน รพ.", "verdict": "คุ้มค่ากว่ามากเมื่อเทียบกับค่าแก้ภาวะเลือดออก", "red_pct": 88, "blue_pct": 35}
         ],
-        "verdict_text": "ปอดอักเสบเด็กชนิดไม่รุนแรง (Non-severe CAP) จ่าย Amoxicillin สูตรสั้น 3–5 วัน หายเท่ากัน Adherence ดีกว่า ลดเชื้อดื้อยา และประหยัดงบค่ายา รพ.เสิงสาง!",
-        "punchline": "Short-Course Amox 3–5 วัน หายเท่ากัน Adherence สูง ลดเชื้อดื้อยา ประหยัดงบ รพ."
+        "verdict_text": "การประเมิน CrCl ก่อนจ่าย DOACs, คุม Target INR ในคลินิกวาร์ฟาริน และคัดกรอง QTc/ANC ในยาจิตเวช คือกุญแจหลักของความปลอดภัยด้านยา รพ.เสิงสาง!",
+        "punchline": "Proactive HAD & ADR Screening ลด Major Bleeding และดักจับ DDI ก่อนเกิดอันตราย"
     },
     {
-        "bout_id": "deprescribing",
-        "track_id": "deprescribing",
-        "tab_label": "👴 Deprescribing: Tapering ยานอนหลับ",
-        "headline": "👴 ศึกมวยคู่เอก: Deprescribing หยุดยานอนหลับ Benzodiazepines vs กินต่อเนื่องในผู้สูงอายุที่มี Polypharmacy",
-        "red_name": "Pharmacist-Led Deprescribing",
-        "red_sub": "ค่อยๆ ปรับลดขนาดยา (Stepwise Tapering) + Sleep Hygiene",
-        "blue_name": "Usual Care (Status Quo)",
-        "blue_sub": "รับประทานยาเดิมต่อเนื่อง",
+        "bout_id": "ams_deprescribing",
+        "track_id": "ams_deprescribing",
+        "tab_label": "🛡️ AMS & Deprescribing",
+        "headline": "🛡️ ศึกมวยคู่เอก: Short-Course Antibiotics & Stepwise Deprescribing vs สูตรยาว/ใช้ยาเกินจำเป็น",
+        "red_name": "Short-Course & Tapering",
+        "red_sub": "RDU 3–5 วัน & ถอนยาส่วนเกินตามเกณฑ์",
+        "blue_name": "Long-Course / Polypharmacy",
+        "blue_sub": "7–10 วัน & กินยาเดิมสะสมต่อเนื่อง",
         "rounds": [
-            {"title": "🥊 ยก 1: ลดอุบัติการณ์หกล้มและกระดูกหัก (Fall & Fracture Risk)", "verdict": "กลุ่ม Deprescribing ชนะขาด (ลดการหกล้มลง 40%)", "red_pct": 85, "blue_pct": 30},
-            {"title": "🥊 ยก 2: Cognitive Function & ความตื่นตัวระหว่างวัน", "verdict": "สมองแจ่มใส ไม่มึนงงเวลากลางวัน", "red_pct": 80, "blue_pct": 40},
-            {"title": "🥊 ยก 3: ป้องกัน Rebound Insomnia / Withdrawal Symptoms", "verdict": "Stepwise Tapering ปลอดภัย แทบไม่มีอาการถอนยา", "red_pct": 75, "blue_pct": 50}
+            {"title": "🥊 ยก 1: ประสิทธิผลทางคลินิก (Clinical Cure)", "verdict": "เสมอกัน! (Non-inferior สมบูรณ์แบบ)", "red_pct": 50, "blue_pct": 50},
+            {"title": "🥊 ยก 2: ลดเชื้อดื้อยา (AMR) & การหกล้มผู้สูงอายุ", "verdict": "สูตรสั้น + Deprescribing ชนะน็อค!", "red_pct": 88, "blue_pct": 32},
+            {"title": "🥊 ยก 3: ประหยัดงบค่ายาส่วนเกิน รพ.", "verdict": "ลดมูลค่ายาส่วนเกินได้ถึง 30–40%", "red_pct": 90, "blue_pct": 30}
         ],
-        "verdict_text": "เภสัชกรร่วมกับแพทย์ทำ Stepwise Tapering ยานอนหลับในผู้สูงอายุ ลดความเสี่ยงหกล้มสะโพกหักได้มหาศาล เซฟค่าใช้จ่ายผ่าตัดให้ รพ.เสิงสาง ได้หลายแสนบาท!",
-        "punchline": "Pharmacist Tapering ยานอนหลับ ลดหกล้ม 40% คุ้มครองผู้สูงอายุและเซฟค่ารักษา"
+        "verdict_text": "จ่ายยาปฏิชีวนะสูตรสั้นใน Non-severe CAP/UTI และทำ Stepwise Deprescribing ยานอนหลับ/PPI ในผู้สูงอายุ ปลอดภัยเท่าเดิม ประหยัดงบและลดเชื้อดื้อยา!",
+        "punchline": "Short-Course AMS & Deprescribing หายเท่ากัน ลดเชื้อดื้อยา-หกล้ม-ค่ายาส่วนเกิน"
     }
 ]
 
@@ -447,12 +465,14 @@ def extract_evidence_badge(title, abstract_text, extracted_n=None):
 
 def compute_dynamic_evidence_math(showdown_bouts, articles_by_track):
     """
-    Computes dynamic evidence math for Showdown bouts based on real trial data & meta-analyses
-    isolated by track_id, with a fail-safe fallback to pre-seeded gold standards.
+    Computes dynamic evidence math for fallback Showdown bouts based on real trial data & meta-analyses
+    isolated by track_id, while preserving Gemini-generated dynamic rounds when already populated.
     """
     updated_bouts = copy.deepcopy(showdown_bouts)
 
     for bout in updated_bouts:
+        if bout.get("is_ai_generated"):
+            continue
         tid = bout.get("track_id")
         articles = articles_by_track.get(tid, [])
         if not articles:
@@ -468,13 +488,11 @@ def compute_dynamic_evidence_math(showdown_bouts, articles_by_track):
                 title = rnd.get("title", "").lower()
                 verdict = rnd.get("verdict", "").lower()
 
-                # Rule 0: Non-inferiority / Equivalence
                 if "เสมอกัน" in verdict or "non-inferior" in verdict:
                     rnd["red_pct"] = 50
                     rnd["blue_pct"] = 50
                     continue
 
-                # Isolated by track_id
                 if tid == "asthma_copd":
                     if "exacerbation" in title or "กำเริบ" in title:
                         m = re.search(r'(?:ลดลง|drop|reduction)\s*([0-9]+(?:\.[0-9]+)?)\s*%', combined_text + " " + verdict, re.I)
@@ -483,117 +501,107 @@ def compute_dynamic_evidence_math(showdown_bouts, articles_by_track):
                             rnd["red_pct"] = min(95, max(50, round(50 + drop * 1.4)))
                             rnd["blue_pct"] = min(50, max(20, round(50 - drop * 0.4)))
                             rnd["evidence_math"] = f"Exacerbation Reduction {drop}%"
-                    elif "adherence" in title or "พ่นยา" in title:
-                        rnd["red_pct"] = 88
-                        rnd["blue_pct"] = 48
-                        rnd["evidence_math"] = "Single Inhaler vs Multi-Device Adherence"
-                    elif "pneumonia" in title:
-                        rnd["red_pct"] = 45
-                        rnd["blue_pct"] = 75
-                        rnd["evidence_math"] = "ICS Pneumonia Risk Profile"
-
-                elif tid == "smoking_cessation":
-                    if "exhaled co" in title or "ควันบุหรี่" in title or "reduction" in title:
-                        m = re.search(r'([0-9]+(?:\.[0-9]+)?)\s*%\s*(?:และ|\/|\&|,)\s*([0-9]+(?:\.[0-9]+)?)\s*%\s*vs\s*(?:placebo\s*)?([0-9]+(?:\.[0-9]+)?)\s*%', combined_text, re.I)
+                elif tid == "schizophrenia_psych":
+                    if "relapse" in title:
+                        m = re.search(r'(?:ลด|reduction|reduce)[^\d%]*([0-9]+(?:\.[0-9]+)?)\s*%', combined_text, re.I)
                         if m:
-                            p_red = float(m.group(1))
-                            p_blue = float(m.group(3))
-                            rnd["red_pct"] = min(95, max(30, round(p_red * 2.8)))
-                            rnd["blue_pct"] = min(95, max(20, round(p_blue * 3.0)))
-                            rnd["evidence_math"] = f"Cessation mITT {p_red}% vs {p_blue}%"
-                        else:
-                            rnd["red_pct"] = 75
-                            rnd["blue_pct"] = 50
-                    elif "weight" in title or "น้ำหนัก" in title:
-                        rnd["red_pct"] = 90
-                        rnd["blue_pct"] = 30
-                        rnd["evidence_math"] = "Zonisamide Weight Gain Mitigation"
-                    elif "พร้อมใช้งาน" in title or "คลังยา" in title:
-                        rnd["red_pct"] = 45
-                        rnd["blue_pct"] = 85
-                        rnd["evidence_math"] = "Soeng Sang Formulary Availability"
-
-                elif tid == "thai_herbs":
-                    if "ไอ" in title or "เจ็บคอ" in title or "symptom" in title:
-                        rnd["red_pct"] = 82
-                        rnd["blue_pct"] = 55
-                        rnd["evidence_math"] = "Clinical Symptom Relief 1-2 Days Faster"
-                    elif "rdu" in title or "antibiotic" in title:
-                        rnd["red_pct"] = 95
-                        rnd["blue_pct"] = 35
-                        rnd["evidence_math"] = "Zero Antibiotics Protocol in Viral URTI"
-                    elif "safety" in title or "ปลอดภัย" in title:
-                        rnd["red_pct"] = 50
-                        rnd["blue_pct"] = 50
-                        rnd["evidence_math"] = "Short-course Hepato/Renal Equivalence"
-
-                elif tid == "cardio_renal":
-                    if "mortality" in title or "heart failure" in title:
-                        rnd["red_pct"] = 84
-                        rnd["blue_pct"] = 38
-                        rnd["evidence_math"] = "DAPA-TAVI & SGLT2i Meta-analysis (N=13,886)"
-                    elif "egfr" in title or "renal" in title or "ไต" in title:
-                        rnd["red_pct"] = 86
-                        rnd["blue_pct"] = 40
-                        rnd["evidence_math"] = "SGLT2i eGFR Decline Protection"
-                    elif "งบประมาณ" in title or "roi" in title:
-                        rnd["red_pct"] = 88
-                        rnd["blue_pct"] = 30
-                        rnd["evidence_math"] = "High ROI: Reduced HF Re-admission"
-
-                elif tid == "anticoagulation":
-                    if "vte" in title or "mortality" in title:
-                        rnd["red_pct"] = 50
-                        rnd["blue_pct"] = 50
-                        rnd["evidence_math"] = "Non-inferior VTE Prevention (PEPPER RCT N=18,883)"
-                    elif "bleeding" in title or "เลือดออก" in title:
-                        rnd["red_pct"] = 65
-                        rnd["blue_pct"] = 42
-                        rnd["evidence_math"] = "Significant Lower Major Bleeding (Aspirin)"
-                    elif "inr" in title or "คุ้มค่า" in title:
-                        rnd["red_pct"] = 92
-                        rnd["blue_pct"] = 25
-                        rnd["evidence_math"] = "Zero Lab INR Monitoring Burden"
-
-                elif tid == "ams_rdu":
-                    if "cure" in title or "หาย" in title:
-                        rnd["red_pct"] = 50
-                        rnd["blue_pct"] = 50
-                        rnd["evidence_math"] = "Clinical Cure Equivalence (N=8,970 Meta-analysis)"
-                    elif "adherence" in title or "ความร่วมมือ" in title:
-                        rnd["red_pct"] = 86
-                        rnd["blue_pct"] = 44
-                        rnd["evidence_math"] = "Higher Course Completion Rate in Short-Course"
-                    elif "ดื้อยา" in title or "amr" in title or "ผลข้างเคียง" in title:
-                        rnd["red_pct"] = 88
-                        rnd["blue_pct"] = 32
-                        rnd["evidence_math"] = "Reduced Diarrhea & AMR Pressure"
-
-                elif tid == "deprescribing":
-                    if "หกล้ม" in title or "fall" in title or "fracture" in title:
+                            drop = min(60.0, float(m.group(1)))
+                            rnd["red_pct"] = min(95, max(55, round(55 + drop * 0.8)))
+                            rnd["blue_pct"] = min(50, max(25, round(50 - drop * 0.3)))
+                            rnd["evidence_math"] = f"Relapse Risk Reduction {drop}%"
+                elif tid == "ams_deprescribing":
+                    if "ลด" in title or "amr" in title or "หกล้ม" in title:
                         m = re.search(r'ลด[^\d%]*([0-9]+(?:\.[0-9]+)?)\s*%', combined_text)
                         if m:
-                            drop = float(m.group(1))
-                            rnd["red_pct"] = min(95, max(50, round(50 + drop * 0.8)))
+                            drop = min(60.0, float(m.group(1)))
+                            rnd["red_pct"] = min(95, max(55, round(50 + drop * 0.8)))
                             rnd["blue_pct"] = min(50, max(20, round(50 - drop * 0.4)))
-                            rnd["evidence_math"] = f"PIMs/Fall Risk Reduction {drop}%"
-                        else:
-                            rnd["red_pct"] = 85
-                            rnd["blue_pct"] = 30
-                    elif "cognitive" in title or "ตื่นตัว" in title:
-                        rnd["red_pct"] = 80
-                        rnd["blue_pct"] = 40
-                        rnd["evidence_math"] = "Improved Daytime Vigilance & Cognition"
-                    elif "rebound" in title or "ถอนยา" in title:
-                        rnd["red_pct"] = 75
-                        rnd["blue_pct"] = 50
-                        rnd["evidence_math"] = "Safe Stepwise Tapering Profile"
-
+                            rnd["evidence_math"] = f"Risk/Waste Reduction {drop}%"
         except Exception as e:
-            # Unbreakable fallback: keeps pre-seeded values cleanly
             print(f"[WARN] Math extraction fallback for {tid}: {e}")
 
     return updated_bouts
+
+
+TIER1_JOURNAL_PATTERNS = [
+    "new england journal of medicine", "n engl j med", "nejm",
+    "the lancet", "lancet", "jama", "bmj", "british medical journal",
+    "nature medicine", "nat med", "annals of internal medicine", "ann intern med",
+    "circulation", "journal of the american college of cardiology", "j am coll cardiol",
+    "american journal of respiratory and critical care medicine", "am j respir crit care med"
+]
+
+TIER2_JOURNAL_PATTERNS = [
+    "chest", "thorax", "european respiratory journal", "eur respir j",
+    "american journal of psychiatry", "am j psychiatry", "schizophrenia bulletin",
+    "world psychiatry", "biological psychiatry", "pharmacotherapy", "drugs",
+    "clinical pharmacology", "british journal of clinical pharmacology", "drug safety",
+    "bmj quality", "american journal of health-system pharmacy", "ajhp",
+    "annals of pharmacotherapy", "diabetes care", "kidney international",
+    "journal of allergy and clinical immunology", "nicotine & tobacco research",
+    "addiction", "journal of internal medicine", "age and ageing"
+]
+
+
+def score_article_impact(article, matched_window_days):
+    """
+    Computes an Impact & Freshness Score (0-100) to prioritize popular, high-impact,
+    fresh, and clinically actionable pharmacy & pharmacotherapy papers on PubMed.
+    """
+    score = 0
+    journal_l = (article.get("journal") or "").lower().strip()
+    text_l = f"{article.get('title', '')} {article.get('abstract', '')}".lower()
+
+    # 1. Journal Tier (up to 35 pts)
+    if any(p == journal_l or p in journal_l for p in TIER1_JOURNAL_PATTERNS):
+        score += 35
+    elif any(p in journal_l for p in TIER2_JOURNAL_PATTERNS):
+        score += 25
+    elif journal_l and journal_l != "unknown journal":
+        score += 15
+    else:
+        score += 8
+
+    # 2. Study Design Strength (up to 25 pts)
+    if "network meta-analysis" in text_l or "meta-analysis" in text_l or "meta analysis" in text_l:
+        score += 25
+    elif "guideline" in text_l or "systematic review" in text_l or "consensus" in text_l:
+        score += 22
+    elif "randomized" in text_l or "randomised" in text_l or re.search(r"\brct\b", text_l) or "phase 3" in text_l:
+        score += 20
+    else:
+        score += 10
+
+    # 3. Sample Size Power (up to 15 pts)
+    n_val = article.get("extracted_n") or 0
+    if n_val >= 5000:
+        score += 15
+    elif n_val >= 1000:
+        score += 12
+    elif n_val >= 300:
+        score += 9
+    elif n_val >= 100:
+        score += 6
+    elif n_val >= 30:
+        score += 3
+
+    # 4. Freshness Bonus (up to 15 pts)
+    if matched_window_days <= 7:
+        score += 15
+    elif matched_window_days <= 30:
+        score += 10
+    else:
+        score += 5
+
+    # 5. Free PMC Full-Text Bonus (+10 pts)
+    if article.get("has_free_fulltext"):
+        score += 10
+
+    score = max(0, min(100, int(score)))
+    article["impact_score"] = score
+    article["discovery_window_days"] = matched_window_days
+    article["impact_badge"] = f"🔥 Impact {score}/100" if score >= 70 else f"📊 Score {score}/100"
+    return score
 
 
 # Fix #6 & #7: Rx-Sentinel HQ + The Economic BI-HQ Deterministic Enrichment
@@ -610,15 +618,19 @@ def enrich_article_metadata(article, track_id):
     # 1. Soeng Sang Hospital Formulary Status Badge
     in_formulary_keywords = [
         "dapagliflozin", "warfarin", "aspirin", "bupropion", "nicotine",
-        "andrographis", "andrographolide", "curcuma", "curcumin", "vernonia", "phyllanthus",
-        "amoxicillin", "rifampicin", "isoniazid", "budesonide", "salbutamol", "ipratropium", "theophylline"
+        "amoxicillin", "rifampicin", "isoniazid", "budesonide", "salbutamol", "ipratropium", "theophylline",
+        "risperidone", "haloperidol", "chlorpromazine", "fluphenazine", "clozapine", "olanzapine",
+        "lithium", "valproate", "sertraline", "fluoxetine", "amitriptyline", "lorazepam", "diazepam",
+        "metformin", "amlodipine", "enalapril", "losartan", "simvastatin", "atorvastatin", "omeprazole"
     ]
     j2_restricted_keywords = [
-        "rivaroxaban", "apixaban", "enoxaparin", "mepolizumab", "benralizumab", "omalizumab", "empagliflozin"
+        "rivaroxaban", "apixaban", "enoxaparin", "mepolizumab", "benralizumab", "omalizumab",
+        "empagliflozin", "aripiprazole", "quetiapine", "paliperidone"
     ]
     ptc_candidate_keywords = [
         "tezepelumab", "dupilumab", "ensifentrine", "itepekimab", "finerenone",
-        "semaglutide", "tirzepatide", "varenicline", "cytisine", "zonisamide", "edoxaban", "dabigatran"
+        "semaglutide", "tirzepatide", "varenicline", "cytisine", "cytisinicline", "zonisamide",
+        "edoxaban", "dabigatran", "xanomeline", "cobenfy", "cariprazine", "brexpiprazole", "lumateperone"
     ]
 
     if any(k in text_lower for k in ptc_candidate_keywords):
@@ -635,36 +647,36 @@ def enrich_article_metadata(article, track_id):
         formulary_tier = "CLINICAL_PROTOCOL"
 
     # 2. Rx-Sentinel HQ Clinical & ADR/Renal/CYP450 Alert
-    if track_id == "cardio_renal" or "dapagliflozin" in text_lower or "sglt2" in text_lower:
-        rx_alert = "ตรวจ eGFR ก่อนเริ่มยา (Dapagliflozin ห้ามเริ่มหาก eGFR < 25 mL/min) • เฝ้าระวัง Euglycemic DKA และการติดเชื้อทางเดินปัสสาวะ"
-    elif track_id == "anticoagulation" or "warfarin" in text_lower or "apixaban" in text_lower or "rivaroxaban" in text_lower:
-        rx_alert = "ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และระวังอันตรกิริยากับยาฆ่าเชื้อ/สมุนไพร"
-    elif track_id == "thai_herbs":
-        rx_alert = "CYP450 Herb-Drug Alert: ฟ้าทะลายโจรและขมิ้นชันยับยั้ง CYP2C9/CYP3A4 ห้ามจ่ายร่วมกับ Warfarin หรือยากดภูมิคุ้มกัน (เสี่ยงเลือดออกง่าย)"
-    elif track_id == "smoking_cessation":
-        rx_alert = "คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว"
+    if track_id == "schizophrenia_psych" or any(k in text_lower for k in ["clozapine", "risperidone", "olanzapine", "antipsychotic", "schizophrenia"]):
+        rx_alert = "Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome"
     elif track_id == "asthma_copd":
         rx_alert = "ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์"
-    elif track_id == "ams_rdu":
-        rx_alert = "เกณฑ์ Short-Course RDU ใช้เฉพาะผู้ป่วย Non-severe ที่ภูมิคุ้มกันปกติ • ประเมินอาการไข้ลดลงครบ 48 ชม. ก่อนหยุดยา"
+    elif track_id == "smoking_cessation":
+        rx_alert = "คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว"
+    elif track_id == "drug_safety_adr" or any(k in text_lower for k in ["warfarin", "apixaban", "rivaroxaban", "bleeding"]):
+        rx_alert = "ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช"
+    elif track_id == "clinical_pharmacy_practice":
+        rx_alert = "เชื่อมข้อมูล Medication Reconciliation ตั้งแต่แรกรับถึงจำหน่าย (Discharge Counseling) พร้อมตรวจสอบ DRPs และ Adherence ซ้ำทุกนัด"
+    elif track_id == "ams_deprescribing":
+        rx_alert = "ใช้ Short-Course AMS เฉพาะเคส Non-severe ที่อาการดีขึ้นครบ 48 ชม. • การหยุด BZD/PPI ในผู้สูงอายุต้องทำ Stepwise Tapering เสมอ"
     else:
-        rx_alert = "การหยุดยาในผู้สูงอายุ (Deprescribing) โดยเฉพาะกลุ่ม BZD, Beta-blocker และ PPI ต้องทำ Tapering ค่อยๆ ลดขนาดยาเพื่อป้องกันอาการถอนยา"
+        rx_alert = "ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง"
 
     # 3. The Economic / BI-HQ Cost-Effectiveness & Budget Impact Note
-    if track_id == "cardio_renal":
-        bi_note = "คุ้มค่าสูง (High ROI): ลดค่าใช้จ่ายการนอน รพ.ซ้ำจากภาวะหัวใจล้มเหลว (HF Readmission) และชะลอการฟอกไตในระยะยาว"
-    elif track_id == "anticoagulation":
-        bi_note = "ลดต้นทุนแฝง รพ.: การใช้ Aspirin ในกลุ่มเสี่ยงต่ำหลังผ่าตัดข้อ หรือเลือก DOAC ในกลุ่มเสี่ยงเลือดออกทางเดินอาหาร ช่วยลดภาระการเจาะ Lab INR และค่านอน รพ.จาก GI Bleed"
-    elif track_id == "ams_rdu":
-        bi_note = "ประหยัดงบค่ายาโดยตรง 40–50% ต่อคอร์ส ลดโอกาสเกิดเชื้อดื้อยาที่ต้องใช้ยาฉีดราคาแพง (Carbapenems/Vancomycin)"
-    elif track_id == "deprescribing":
-        bi_note = "ลดมูลค่าค่ายาส่วนเกิน (Polypharmacy Waste) ในคลินิกผู้สูงอายุและป้องกันค่าใช้จ่ายจากการรักษาอาการไม่พึงประสงค์จากการใช้ยา (ADE)"
+    if track_id == "schizophrenia_psych":
+        bi_note = "ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน"
     elif track_id == "asthma_copd":
-        bi_note = "ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการส่งตัวผ่าตัดซ้ำหรือลดการแอดมิด ICU ได้ชัดเจน"
-    elif track_id == "thai_herbs":
-        bi_note = "ส่งเสริมการใช้ยาสมุนไพรในบัญชียาหลักแห่งชาติ ทดแทนยานำเข้าและสร้างความมั่นคงทางยาของ รพ.ชุมชน"
+        bi_note = "ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการแอดมิดหรือลด Oral Steroid ได้ชัดเจน"
+    elif track_id == "smoking_cessation":
+        bi_note = "การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหัวใจและ COPD กำเริบ"
+    elif track_id == "drug_safety_adr":
+        bi_note = "การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล"
+    elif track_id == "clinical_pharmacy_practice":
+        bi_note = "บริการ MTM และ Med Rec โดยเภสัชกรช่วยลดมูลค่าค่ายาสูญเปล่าและลด 30-day Readmission สร้าง High ROI ให้ทีมสหวิชาชีพ"
+    elif track_id == "ams_deprescribing":
+        bi_note = "ประหยัดงบยาปฏิชีวนะ 40–50% ต่อคอร์ส ลดเชื้อดื้อยาแพง และลด Polypharmacy Waste ในคลินิกผู้สูงอายุ"
     else:
-        bi_note = "การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหลอดเลือดหัวใจและ COPD กำเริบ"
+        bi_note = "ประเมิน Cost-Effectiveness & 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC"
 
     article["formulary_badge"] = formulary_badge
     article["formulary_tier"] = formulary_tier
@@ -673,7 +685,7 @@ def enrich_article_metadata(article, track_id):
     return article
 
 
-def search_pubmed_pmids(term, reldate=14, retmax=10):
+def search_pubmed_pmids(term, reldate=14, retmax=15, sort_mode="relevance"):
     params = {
         "db": "pubmed",
         "term": term,
@@ -681,7 +693,7 @@ def search_pubmed_pmids(term, reldate=14, retmax=10):
         "datetype": "edat",
         "retmax": retmax,
         "retmode": "json",
-        "sort": "pub_date"
+        "sort": sort_mode
     }
     url = f"{NCBI_ESEARCH}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -690,8 +702,71 @@ def search_pubmed_pmids(term, reldate=14, retmax=10):
             data = json.loads(resp.read().decode("utf-8"))
             return data.get("esearchresult", {}).get("idlist", [])
     except Exception as e:
-        print(f"[WARN] PubMed search failed for query: {e}")
+        print(f"[WARN] PubMed search failed for query ({sort_mode}, {reldate}d): {e}")
         return []
+
+
+def collect_unseen_articles_for_track(track, seen_set, used_in_run_pmids):
+    """
+    Strict Zero-Repeat adaptive collector:
+    Expands window (7 -> 30 -> 90 days), blends Best Match (relevance) + Latest (pub_date),
+    excludes any PMID already in seen_set or used_in_run_pmids BEFORE XML fetch,
+    scores by Impact & Freshness (0-100), and returns top unseen articles.
+    """
+    tid = track["id"]
+    max_results = track["max_results"]
+    ladder = track.get("window_ladder", [7, 30, 90])
+
+    candidates_by_pmid = {}
+    tried_fetch_pmids = set()
+
+    for window_days in ladder:
+        rel_pmids = search_pubmed_pmids(track["query"], reldate=window_days, retmax=18, sort_mode="relevance")
+        time.sleep(0.4)
+        pub_pmids = search_pubmed_pmids(track["query"], reldate=window_days, retmax=12, sort_mode="pub_date")
+        time.sleep(0.4)
+
+        merged_pmids = list(dict.fromkeys(rel_pmids + pub_pmids))
+        unseen_pmids = [
+            p for p in merged_pmids
+            if p not in seen_set and p not in used_in_run_pmids and p not in tried_fetch_pmids
+        ]
+        print(f"  [WINDOW {window_days}d] Found {len(merged_pmids)} total -> {len(unseen_pmids)} unseen candidate PMID(s)")
+
+        if not unseen_pmids:
+            continue
+
+        batch_to_fetch = unseen_pmids[:12]
+        tried_fetch_pmids.update(batch_to_fetch)
+        fetched_articles = fetch_pubmed_articles(batch_to_fetch, tid)
+        time.sleep(0.4)
+
+        for fa in fetched_articles:
+            if fa["pmid"] in candidates_by_pmid:
+                continue
+            score_article_impact(fa, window_days)
+            candidates_by_pmid[fa["pmid"]] = fa
+
+        if len(candidates_by_pmid) >= max_results * 2:
+            break
+
+    if not candidates_by_pmid:
+        return [], ladder[-1]
+
+    ranked = sorted(
+        candidates_by_pmid.values(),
+        key=lambda a: (
+            -a.get("impact_score", 0),
+            -int(bool(a.get("has_free_fulltext"))),
+            -(a.get("extracted_n") or 0)
+        )
+    )
+    selected = ranked[:max_results]
+    for a in selected:
+        used_in_run_pmids.add(a["pmid"])
+
+    max_window_used = max((a.get("discovery_window_days", ladder[0]) for a in selected), default=ladder[-1])
+    return selected, max_window_used
 
 
 def fetch_pubmed_articles(pmids, track_id):
@@ -792,11 +867,11 @@ def parse_existing_markdown_summaries(reports_dir):
     """Extracts previously generated Thai summaries per PMID from existing reports so cached articles retain their Thai clinical pearls."""
     summaries_by_pmid = {}
     if os.path.isdir(reports_dir):
-        report_files = sorted(glob.glob(os.path.join(reports_dir, "*_respiratory_sentinel.md")))
+        report_files = sorted(glob.glob(os.path.join(reports_dir, "*_sentinel.md")))
     elif os.path.isfile(reports_dir):
         report_files = [reports_dir]
     else:
-        report_files = sorted(glob.glob(os.path.join(REPORTS_DIR, "*_respiratory_sentinel.md")))
+        report_files = sorted(glob.glob(os.path.join(REPORTS_DIR, "*_sentinel.md")))
 
     for md_path in report_files:
         try:
@@ -825,9 +900,79 @@ def parse_existing_markdown_summaries(reports_dir):
     return summaries_by_pmid
 
 
+GEMINI_MODELS_PRIORITY = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-flash-latest"
+]
+
+CORE_TRACK_IDS = ["asthma_copd", "smoking_cessation", "schizophrenia_psych"]
+BROAD_TRACK_IDS = [
+    "trending_drug_trials",
+    "clinical_pharmacy_practice",
+    "drug_safety_adr",
+    "ams_deprescribing"
+]
+
+
+def _parse_lenient_json(raw_text):
+    """Strips markdown fences and repairs minor trailing commas before json.loads."""
+    cleaned = (raw_text or "").strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        no_trailing = re.sub(r",\s*([}\]])", r"\1", cleaned)
+        return json.loads(no_trailing)
+
+
+def _call_gemini_json(prompt, task_label="synthesis"):
+    """Calls Gemini JSON endpoint following 1945ae3 model priority, thinkingLevel=LOW for non-lite fallbacks, and token logging."""
+    load_dotenv_if_exists()
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        print(f"[INFO] GEMINI_API_KEY missing; using deterministic fallback for {task_label}.")
+        return None
+
+    for model_name in GEMINI_MODELS_PRIORITY:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+            gen_cfg = {
+                "temperature": 0.2,
+                "maxOutputTokens": 4096,
+                "responseMimeType": "application/json",
+            }
+            if "lite" not in model_name:
+                gen_cfg["thinkingConfig"] = {"thinkingLevel": "LOW"}
+            req_body = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": gen_cfg,
+            }
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(req_body).encode("utf-8"),
+                headers={"Content-Type": "application/json"}
+            )
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                res_data = json.loads(resp.read().decode("utf-8"))
+                um = res_data.get("usageMetadata", {})
+                print(
+                    f"[INFO] Gemini [{task_label}] model={model_name} | "
+                    f"prompt={um.get('promptTokenCount', 0)} out={um.get('candidatesTokenCount', 0)} "
+                    f"think={um.get('thoughtsTokenCount', 0)}"
+                )
+                raw_text = res_data["candidates"][0]["content"]["parts"][0]["text"]
+                return _parse_lenient_json(raw_text)
+        except Exception as e:
+            print(f"[WARN] Gemini [{task_label}] with {model_name} failed: {e}")
+    return None
+
+
 def enrich_articles_with_gemini(articles_by_track, report_date, existing_summaries):
-    """Uses Gemini (if GEMINI_API_KEY is available) or existing/deterministic clinical synthesis to populate Thai Quick-Scan fields."""
-    # First apply any existing known Thai summaries for cached PMIDs
+    """Uses Gemini (if GEMINI_API_KEY is available) or deterministic clinical synthesis to populate Thai Quick-Scan fields."""
     needs_ai_pmids = []
     for tid, articles in articles_by_track.items():
         for a in articles:
@@ -839,28 +984,28 @@ def enrich_articles_with_gemini(articles_by_track, report_date, existing_summari
             elif not a.get("thai_takeaway"):
                 needs_ai_pmids.append(a)
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if api_key and needs_ai_pmids:
-        payload_items = []
-        for a in needs_ai_pmids:
-            payload_items.append({
+    if needs_ai_pmids:
+        payload_items = [
+            {
                 "pmid": a["pmid"],
                 "track_id": a["track_id"],
                 "title": a["title"],
                 "journal": a["journal"],
                 "extracted_n": a.get("extracted_n"),
-                # Fix #1: Up to 3,000 characters preserved!
+                "evidence_badge": a.get("evidence_badge"),
                 "abstract": smart_truncate_abstract(a["abstract"], 3000)
-            })
+            }
+            for a in needs_ai_pmids
+        ]
 
         prompt = f"""คุณคือผู้เชี่ยวชาญด้านเภสัชบำบัดทางคลินิก (Clinical Pharmacy Specialist) ร่วมกับ ภก.รัฐนนท์ แสงไทยทวีพร (ประธานทีม IM โรงพยาบาลเสิงสาง)
-กรุณาสรุปข้อมูลงานวิจัยต่อไปนี้เป็น JSON Object โดยใช้รหัส PMID เป็น Key:
+กรุณาสรุปข้อมูลงานวิจัยต่อไปนี้เป็น JSON Object โดยใช้รหัส PMID เป็น Key (ภาษาไทยเป็นธรรมชาติ ทับศัพท์คำคลินิกมาตรฐานได้ เช่น Adherence, Tapering, Relapse, Exacerbation, Non-inferior):
 {json.dumps(payload_items, ensure_ascii=False, indent=2)}
 
 ตอบกลับเป็น JSON เท่านั้น ตามโครงสร้างนี้:
 {{
   "<pmid>": {{
-    "thai_takeaway": "สรุปใจความสำคัญที่สุด 1 บรรทัด ภาษาไทยเข้าใจง่าย อ่านจบใน 5 วินาที",
+    "thai_takeaway": "สรุปใจความสำคัญที่สุด 1 บรรทัด ภาษาไทยเข้าใจง่าย สนุกกระชับ อ่านจบใน 5 วินาที",
     "key_metrics": [
       "ตัวเลขสถิติสำคัญข้อ 1 (เช่น N=..., HR/OR/RR, p-value, ประสิทธิผล)",
       "ตัวเลขสถิติสำคัญข้อ 2 (ความปลอดภัย หรือผลลัพธ์รอง)"
@@ -868,52 +1013,19 @@ def enrich_articles_with_gemini(articles_by_track, report_date, existing_summari
     "soeng_sang_action": "ข้อเสนอแนะเชิงปฏิบัติการสำหรับเภสัชกรและแพทย์ รพ.เสิงสาง 1 บรรทัดคมๆ"
   }}
 }}"""
-
-        # Prioritizes cost-efficient GA Flash-Lite for clinical JSON extraction, with non-deprecated Flash fallbacks
-        models_to_try = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-flash-latest"]
-        for model_name in models_to_try:
-            try:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
-                gen_cfg = {
-                    "temperature": 0.2,
-                    "responseMimeType": "application/json",
-                }
-                if "lite" not in model_name:
-                    gen_cfg["thinkingConfig"] = {"thinkingLevel": "LOW"}
-                req_body = {
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": gen_cfg,
-                }
-                req = urllib.request.Request(
-                    url,
-                    data=json.dumps(req_body).encode("utf-8"),
-                    headers={"Content-Type": "application/json"}
-                )
-                with urllib.request.urlopen(req, timeout=90) as resp:
-                    res_data = json.loads(resp.read().decode("utf-8"))
-                    um = res_data.get("usageMetadata", {})
-                    print(
-                        f"[INFO] Gemini model={model_name} | "
-                        f"prompt={um.get('promptTokenCount', 0)} out={um.get('candidatesTokenCount', 0)} "
-                        f"think={um.get('thoughtsTokenCount', 0)}"
-                    )
-                    raw_text = res_data["candidates"][0]["content"]["parts"][0]["text"]
-                    parsed_ai = json.loads(raw_text)
-                    for a in needs_ai_pmids:
-                        if a["pmid"] in parsed_ai:
-                            info = parsed_ai[a["pmid"]]
-                            a["thai_takeaway"] = info.get("thai_takeaway", "")
-                            a["key_metrics"] = info.get("key_metrics", [])
-                            a["soeng_sang_action"] = info.get("soeng_sang_action", "")
-                    break
-            except Exception as e:
-                print(f"[WARN] Gemini JSON synthesis with {model_name} failed: {e}")
+        parsed_ai = _call_gemini_json(prompt, task_label="article-summary")
+        if isinstance(parsed_ai, dict):
+            for a in needs_ai_pmids:
+                info = parsed_ai.get(a["pmid"])
+                if isinstance(info, dict):
+                    a["thai_takeaway"] = info.get("thai_takeaway", "")
+                    a["key_metrics"] = info.get("key_metrics", [])
+                    a["soeng_sang_action"] = info.get("soeng_sang_action", "")
 
     # Deterministic fallback for any article still missing Thai summary fields
     for tid, articles in articles_by_track.items():
         for a in articles:
             if not a.get("thai_takeaway"):
-                # Extract CONCLUSIONS sentence from abstract if present
                 ab = a.get("abstract", "")
                 m_conc = re.search(r'(?:CONCLUSIONS?|INTERPRETATION|SUMMARY|FINDINGS):\s*([^\n]+)', ab, re.IGNORECASE)
                 conc_text = m_conc.group(1).strip() if m_conc else ab[:220].strip()
@@ -928,11 +1040,283 @@ def enrich_articles_with_gemini(articles_by_track, report_date, existing_summari
                 a["soeng_sang_action"] = a.get("rx_sentinel_alert", "ประยุกต์ใช้ในการติดตามความปลอดภัยและประสิทธิภาพการใช้ยาในผู้ป่วย รพ.เสิงสาง")
 
 
+def select_weekly_bout_candidates(articles_by_track, fallback_bouts):
+    """
+    Implements User's 3-Main-Event Priority + Backfill Rule:
+    - First 3 slots (Main Events): Prioritize the 3 Core Clinic tracks (asthma_copd, smoking_cessation, schizophrenia_psych)
+      that have brand-new unseen articles this week. If any Core track has 0 new articles, backfill the remaining
+      Main Event slot(s) from the highest-impact Broad tracks.
+    - Slots 4-7: Remaining Broad tracks (plus extra high-impact unseen articles from Broad tracks if any Core track was empty)
+      so there are always 7 distinct bouts per week without repeating papers.
+    """
+    fallback_by_track = {b["track_id"]: copy.deepcopy(b) for b in fallback_bouts}
+    track_icons = {t["id"]: t["icon"] for t in TRACK_CONFIGS}
+    slots = []
+    used_pmids = set()
+
+    # Track the #1 article of each broad track first, sorted by impact_score descending
+    broad_ranked_primary = []
+    for tid in BROAD_TRACK_IDS:
+        arts = articles_by_track.get(tid, [])
+        if arts:
+            broad_ranked_primary.append((tid, arts[0]))
+    broad_ranked_primary.sort(key=lambda x: -x[1].get("impact_score", 0))
+
+    # 1) Fill up to 3 Main Event slots: Core Clinics first
+    used_broad_for_main = set()
+    for tid in CORE_TRACK_IDS:
+        arts = articles_by_track.get(tid, [])
+        if arts:
+            art = arts[0]
+            used_pmids.add(art["pmid"])
+            slots.append({
+                "slot_key": f"slot_{len(slots) + 1}_{tid}",
+                "bout_id": tid,
+                "track_id": tid,
+                "icon": track_icons.get(tid, "🥊"),
+                "is_main_event": True,
+                "article": art,
+                "fallback": fallback_by_track.get(tid)
+            })
+
+    for tid, art in broad_ranked_primary:
+        if len(slots) >= 3:
+            break
+        if art["pmid"] in used_pmids:
+            continue
+        used_pmids.add(art["pmid"])
+        used_broad_for_main.add(tid)
+        slots.append({
+            "slot_key": f"slot_{len(slots) + 1}_{tid}",
+            "bout_id": tid,
+            "track_id": tid,
+            "icon": track_icons.get(tid, "🔥"),
+            "is_main_event": True,
+            "article": art,
+            "fallback": fallback_by_track.get(tid)
+        })
+
+    # 2) Fill remaining up to 7 slots from unused Broad track primaries, then extra unseen Broad articles
+    for tid, art in broad_ranked_primary:
+        if len(slots) >= 7:
+            break
+        if tid in used_broad_for_main or art["pmid"] in used_pmids:
+            continue
+        used_pmids.add(art["pmid"])
+        slots.append({
+            "slot_key": f"slot_{len(slots) + 1}_{tid}",
+            "bout_id": tid,
+            "track_id": tid,
+            "icon": track_icons.get(tid, "💊"),
+            "is_main_event": False,
+            "article": art,
+            "fallback": fallback_by_track.get(tid)
+        })
+
+    # Extra high-impact unseen papers from Broad tracks to keep total at 7 if any Core track had 0 new articles
+    extra_broad_pool = []
+    for tid in BROAD_TRACK_IDS:
+        for art in articles_by_track.get(tid, [])[1:]:
+            if art["pmid"] not in used_pmids:
+                extra_broad_pool.append((tid, art))
+    extra_broad_pool.sort(key=lambda x: -x[1].get("impact_score", 0))
+
+    for tid, art in extra_broad_pool:
+        if len(slots) >= 7:
+            break
+        used_pmids.add(art["pmid"])
+        slots.append({
+            "slot_key": f"slot_{len(slots) + 1}_{tid}_{art['pmid']}",
+            "bout_id": f"{tid}_{art['pmid']}",
+            "track_id": tid,
+            "icon": track_icons.get(tid, "🔥"),
+            "is_main_event": False,
+            "article": art,
+            "fallback": fallback_by_track.get(tid)
+        })
+
+    # Final safety net: if total < 7 due to empty PubMed windows, backfill remaining slots with fallback bouts
+    existing_bout_tids = {s["track_id"] for s in slots}
+    for tid in CORE_TRACK_IDS + BROAD_TRACK_IDS:
+        if len(slots) >= 7:
+            break
+        if tid not in existing_bout_tids and tid in fallback_by_track:
+            slots.append({
+                "slot_key": f"slot_{len(slots) + 1}_{tid}_fallback",
+                "bout_id": tid,
+                "track_id": tid,
+                "icon": track_icons.get(tid, "🥊"),
+                "is_main_event": len(slots) < 3,
+                "article": None,
+                "fallback": fallback_by_track[tid]
+            })
+            existing_bout_tids.add(tid)
+
+    return slots[:7]
+
+
+def _clamp_pct(val, default_val=50):
+    try:
+        return max(15, min(95, int(round(float(val)))))
+    except Exception:
+        return default_val
+
+
+def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bouts):
+    """
+    Generates 7 fresh Showdown Bouts per week grounded in this week's newly fetched articles,
+    prioritizing the 3 Core Clinics for Main Events and backfilling cleanly from Broad tracks.
+    """
+    slots = select_weekly_bout_candidates(articles_by_track, fallback_bouts)
+    ai_input = []
+    for rank, s in enumerate(slots, 1):
+        art = s.get("article")
+        if not art:
+            continue
+        ai_input.append({
+            "slot_key": s["slot_key"],
+            "bout_rank": rank,
+            "is_main_event": s["is_main_event"],
+            "track_id": s["track_id"],
+            "pmid": art["pmid"],
+            "title": art["title"],
+            "journal": art["journal"],
+            "evidence_badge": art.get("evidence_badge", ""),
+            "impact_score": art.get("impact_score", 0),
+            "thai_takeaway": art.get("thai_takeaway", ""),
+            "key_metrics": art.get("key_metrics", []),
+            "abstract_excerpt": smart_truncate_abstract(art.get("abstract", ""), 1400)
+        })
+
+    parsed_bouts = {}
+    if ai_input:
+        # Process in 2 focused batches (Main Events 1-3, then Broad 4-7) for crisp, error-free JSON output
+        batches = [("main-events", ai_input[:3]), ("broad-highlights", ai_input[3:])]
+        for batch_name, batch_items in batches:
+            if not batch_items:
+                continue
+            compact_items = [
+                {
+                    "slot_key": item["slot_key"],
+                    "title": item["title"],
+                    "journal": item["journal"],
+                    "evidence_badge": item["evidence_badge"],
+                    "thai_takeaway": item["thai_takeaway"],
+                    "key_metrics": item["key_metrics"],
+                    "abstract_excerpt": smart_truncate_abstract(item["abstract_excerpt"], 550)
+                }
+                for item in batch_items
+            ]
+            prompt = f"""คุณคือโปรโมเตอร์เวทีมวยคลินิกและผู้เชี่ยวชาญเภสัชบำบัด รพ.เสิงสาง ({report_date})
+แปลงงานวิจัยชุดนี้เป็น JSON Object ศึกดวล 3 ยกโดยใช้ slot_key เป็น key:
+กติกาสำคัญ:
+- อ้างอิงข้อเท็จจริงและตัวเลขจากงานวิจัยนั้นๆ จริงเท่านั้น
+- ข้อความทุกช่องกระชับ สนุก ทับศัพท์แพทย์ได้ตามธรรมชาติ
+- ห้ามใส่เครื่องหมาย double quote (") ซ้อนในข้อความ String เด็ดขาด (ให้ใช้ '...' หรือไม่ใส่เครื่องหมายคำพูด)
+- ทุกคู่ต้องมี rounds ครบ 3 ยก และ red_pct / blue_pct เป็นจำนวนเต็ม 15-95
+
+ข้อมูลงานวิจัย:
+{json.dumps(compact_items, ensure_ascii=False, indent=2)}
+
+รูปแบบ JSON Output:
+{{
+  "<slot_key>": {{
+    "tab_label": "ไอคอน + ชื่อคู่ดวลสั้นๆ ไม่เกิน 26 ตัวอักษร",
+    "headline": "พาดหัวศึกดวล 1 บรรทัด",
+    "red_name": "ชื่อมุมแดงสั้นๆ",
+    "red_sub": "คำขยายมุมแดง",
+    "blue_name": "ชื่อมุมน้ำเงินสั้นๆ",
+    "blue_sub": "คำขยายมุมน้ำเงิน",
+    "rounds": [
+      {{"title": "🥊 ยก 1: ...", "verdict": "ผลตัดสินสั้นๆ", "evidence_math": "สถิติสั้นๆ", "red_pct": 85, "blue_pct": 45}},
+      {{"title": "🥊 ยก 2: ...", "verdict": "ผลตัดสินสั้นๆ", "evidence_math": "สถิติสั้นๆ", "red_pct": 80, "blue_pct": 50}},
+      {{"title": "🥊 ยก 3: ...", "verdict": "ผลตัดสินสั้นๆ", "evidence_math": "ความคุ้มค่า/ความปลอดภัย", "red_pct": 75, "blue_pct": 55}}
+    ],
+    "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง 1 ประโยค",
+    "punchline": "หมัดเด็ดสรุปสั้นสำหรับ Telegram ไม่เกิน 75 ตัวอักษร"
+  }}
+}}"""
+            res = _call_gemini_json(prompt, task_label=f"dynamic-showdown-{batch_name}")
+            if isinstance(res, dict):
+                parsed_bouts.update(res)
+
+    final_bouts = []
+    for rank, s in enumerate(slots, 1):
+        sk = s["slot_key"]
+        tid = s["track_id"]
+        art = s.get("article")
+        fb = copy.deepcopy(s.get("fallback") or fallback_bouts[0])
+        is_main = bool(s["is_main_event"] and rank <= 3)
+        main_badge = f"⭐ คู่เอก #{rank}" if is_main else f"🥊 ไฮไลต์ #{rank}"
+
+        cand = parsed_bouts.get(sk)
+        valid_rounds = []
+        if isinstance(cand, dict) and isinstance(cand.get("rounds"), list) and len(cand["rounds"]) >= 3:
+            for r in cand["rounds"][:3]:
+                if isinstance(r, dict) and r.get("title") and r.get("verdict"):
+                    valid_rounds.append({
+                        "title": str(r["title"]).strip(),
+                        "verdict": str(r["verdict"]).strip(),
+                        "evidence_math": str(r.get("evidence_math", "")).strip(),
+                        "red_pct": _clamp_pct(r.get("red_pct"), 60),
+                        "blue_pct": _clamp_pct(r.get("blue_pct"), 45)
+                    })
+
+        required_fields_ok = (
+            isinstance(cand, dict)
+            and len(valid_rounds) == 3
+            and all(str(cand.get(k, "")).strip() for k in ["tab_label", "headline", "red_name", "blue_name", "verdict_text", "punchline"])
+        )
+
+        if required_fields_ok:
+            bout_obj = {
+                "bout_id": s["bout_id"],
+                "track_id": tid,
+                "bout_rank": rank,
+                "is_main_event": is_main,
+                "main_event_badge": main_badge,
+                "is_ai_generated": True,
+                "source_pmid": art["pmid"] if art else "",
+                "source_url": art["url"] if art else "",
+                "tab_label": str(cand["tab_label"]).strip(),
+                "headline": str(cand["headline"]).strip(),
+                "red_name": str(cand["red_name"]).strip(),
+                "red_sub": str(cand.get("red_sub", "")).strip(),
+                "blue_name": str(cand["blue_name"]).strip(),
+                "blue_sub": str(cand.get("blue_sub", "")).strip(),
+                "rounds": valid_rounds,
+                "verdict_text": str(cand["verdict_text"]).strip(),
+                "punchline": str(cand["punchline"]).strip()
+            }
+        else:
+            # Deterministic fail-safe fallback grounded to the week's paper metadata if available
+            bout_obj = fb
+            bout_obj["bout_id"] = s["bout_id"]
+            bout_obj["track_id"] = tid
+            bout_obj["bout_rank"] = rank
+            bout_obj["is_main_event"] = is_main
+            bout_obj["main_event_badge"] = main_badge
+            bout_obj["is_ai_generated"] = False
+            bout_obj["source_pmid"] = art["pmid"] if art else ""
+            bout_obj["source_url"] = art["url"] if art else ""
+            if art:
+                short_title = art["title"][:78].rstrip(" .") + ("..." if len(art["title"]) > 78 else "")
+                bout_obj["headline"] = f"{s['icon']} อ้างอิงล่าสุด ({art['journal']} • PMID {art['pmid']}): {short_title}"
+                if art.get("thai_takeaway"):
+                    bout_obj["verdict_text"] = art["thai_takeaway"]
+                    tp = art["thai_takeaway"]
+                    bout_obj["punchline"] = tp[:80] + ("..." if len(tp) > 80 else "")
+
+        final_bouts.append(bout_obj)
+
+    return final_bouts
+
+
 def build_markdown_report(articles_by_track, report_date):
     lines = [
         f"# 🩺 สรุปรายงานวิจัยทางคลินิก 7 หมวดสำคัญ (Clinical Pharmacy Research Update)",
-        f"**ประจำวันที่:** {report_date} | **เวอร์ชันเครื่องยนต์:** `v2.2.0-HQ (5-Allied HQs Synchronized)`  ",
-        f"*ทีมสารสนเทศสมุนไพรและเภสัชบำบัด (IM Team) โรงพยาบาลเสิงสาง*\n",
+        f"**ประจำวันที่:** {report_date} | **เวอร์ชันเครื่องยนต์:** `v3.0.0-HQ (Zero-Repeat PubMed & Dynamic Arena)`  ",
+        f"*กลุ่มงานเภสัชกรรมและทีมสารสนเทศทางการแพทย์ (IM Team) โรงพยาบาลเสิงสาง*\n",
         "---\n"
     ]
 
@@ -944,18 +1328,19 @@ def build_markdown_report(articles_by_track, report_date):
 
         lines.append(f"### {idx}. {icon} {tname}\n")
         if not articles:
-            lines.append(f"- 🎯 **สถานะประจำรอบสัปดาห์:** ไม่พบเปเปอร์ใหม่ที่ผ่านเกณฑ์คัดกรอง $N \\ge 30$ ในรอบ {track['days']} วันที่ผ่านมา\n")
+            lines.append(f"- 🎯 **สถานะประจำสัปดาห์:** สัปดาห์นี้ไม่พบเปเปอร์ใหม่ที่ยังไม่เคยอ่าน (Strict Zero-Repeat) ในรอบ {track['days']} วันที่ผ่านมา\n")
             lines.append("---\n")
             continue
 
         for i, a in enumerate(articles, 1):
             free_badge = f" • 📖 [อ่านฟรี PMC Full-Text]({a['pmc_url']})" if a.get("has_free_fulltext") else ""
             badge_str = a.get("evidence_badge") or (f"👥 N={a['extracted_n']:,}" if a.get("extracted_n") else "📚 Systematic Review")
+            impact_str = f" • `{a['impact_badge']}`" if a.get("impact_badge") else ""
             n_badge = f" • `{badge_str}`"
             form_badge = a.get("formulary_badge", "")
 
             lines.append(f"#### {i}. {a['title']}")
-            lines.append(f"- **วารสาร & PMID:** {a['journal']} • [PMID: {a['pmid']}]({a['url']}){n_badge}{free_badge}")
+            lines.append(f"- **วารสาร & PMID:** {a['journal']} • [PMID: {a['pmid']}]({a['url']}){n_badge}{impact_str}{free_badge}")
             lines.append(f"- **สถานะบัญชียา รพ.เสิงสาง:** `{form_badge}`")
             lines.append(f"- 🎯 **ใจความสำคัญ 1 บรรทัด:** {a.get('thai_takeaway', '')}")
             lines.append(f"- 📊 **ตัวเลขผลลัพธ์สำคัญ:**")
@@ -997,7 +1382,7 @@ def update_readme_non_destructive(markdown_report):
 
 
 def generate_html_dashboard(markdown_content, report_date, articles_by_track, showdown_bouts):
-    """Fixes #3, #4, #6, #7: Renders deterministic data-track-id cards, multi-bout showdown arena, and Allied HQ badges."""
+    """Fixes #3, #4, #6, #7 + v3.0-HQ Impact Badges & Dynamic Weekly Showdown preserving v2.3 3-Mode UI."""
     total_articles = sum(len(v) for v in articles_by_track.values())
     free_pmc_count = sum(1 for arts in articles_by_track.values() for a in arts if a.get("has_free_fulltext"))
 
@@ -1012,7 +1397,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
         )
     pills_joined = "\n      ".join(pills_html)
 
-    # Build Quick-Scan Cards per track (Fix #3: wrapped in <section class="track-section" data-track-id="...">)
+    # Build Quick-Scan Cards per track (wrapped in <section class="track-section" data-track-id="...">)
     track_sections_html = []
     for idx, track in enumerate(TRACK_CONFIGS, 1):
         tid = track["id"]
@@ -1024,7 +1409,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
         if not articles:
             cards_html.append(f"""
             <div class="paper-card empty-card">
-              <div class="paper-takeaway">🎯 <strong>สถานะประจำรอบสัปดาห์:</strong> ไม่พบงานวิจัยใหม่ที่ผ่านเกณฑ์คัดกรอง N ≥ 30 ในรอบ {track['days']} วันที่ผ่านมา</div>
+              <div class="paper-takeaway">🎯 <strong>สถานะประจำสัปดาห์:</strong> สัปดาห์นี้ไม่พบเปเปอร์ใหม่ที่ยังไม่เคยอ่าน (Strict Zero-Repeat) ในรอบ {track['days']} วันที่ผ่านมา</div>
             </div>""")
         else:
             for i, a in enumerate(articles, 1):
@@ -1041,6 +1426,8 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
 
                 badge_text = html_lib.escape(a.get("evidence_badge") or (f"👥 N={a['extracted_n']:,}" if a.get("extracted_n") else "📚 Systematic Review"))
                 n_badge_html = f'<span class="meta-badge n-badge">{badge_text}</span>'
+                impact_badge_text = html_lib.escape(a.get("impact_badge", ""))
+                impact_badge_html = f'<span class="meta-badge impact-badge">{impact_badge_text}</span>' if impact_badge_text else ""
                 pmc_badge_html = (
                     f'<a href="{html_lib.escape(a["pmc_url"])}" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>'
                     if a.get("has_free_fulltext") else ""
@@ -1054,6 +1441,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
               <div class="paper-top-bar">
                 <span class="formulary-tag tier-{tier}">{form_badge}</span>
                 <div class="badge-group">
+                  {impact_badge_html}
                   {n_badge_html}
                   {pmc_badge_html}
                 </div>
@@ -1091,7 +1479,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
           <div class="track-header">
             <span class="track-icon">{icon}</span>
             <h2 class="track-title">{idx}. {tname}</h2>
-            <span class="track-window">ย้อนหลัง {track['days']} วัน</span>
+            <span class="track-window">สแกน {track['days']} วัน (Zero-Repeat)</span>
           </div>
           {"".join(cards_html)}
         </section>""")
@@ -1102,12 +1490,14 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
     champ_cards_html = []
     for b in showdown_bouts:
         btid = b.get("track_id", "")
+        bbout_id = b.get("bout_id", btid)
         punch = b.get("punchline") or b.get("verdict_text", "")
+        status_lbl = html_lib.escape(b.get("main_event_badge", "🥊 KO VERDICT"))
         champ_cards_html.append(f"""
-        <div class="champ-card" data-track-id="{btid}" onclick="handleChampCardClick('{btid}', event)">
+        <div class="champ-card" data-track-id="{btid}" data-bout-id="{html_lib.escape(bbout_id)}" onclick="handleChampCardClick('{html_lib.escape(bbout_id)}', event)">
           <div class="champ-header">
             <span class="champ-tag">{html_lib.escape(b.get('tab_label', ''))}</span>
-            <span class="champ-status">🥊 KO VERDICT</span>
+            <span class="champ-status">{status_lbl}</span>
           </div>
           <div class="champ-matchup">
             <div class="champ-fighter red">🔴 {html_lib.escape(b.get('red_name', ''))}</div>
@@ -1118,7 +1508,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
             🎯 <strong>หมัดเด็ดฟันธง:</strong> {html_lib.escape(punch)}
           </div>
           <div class="champ-footer">
-            <button class="champ-read-btn" onclick="goToFormalTrack('{btid}')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
+            <button type="button" class="champ-read-btn" onclick="goToFormalTrack('{btid}')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
           </div>
         </div>""")
     champ_deck_joined = "\n".join(champ_cards_html)
@@ -1144,7 +1534,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
       }}
     }} catch (e) {{}}
   </script>
-  <title>⚔️ Clinical Battle Arena (v2.3-HQ) | ภก.รัฐนนท์ แสงไทยทวีพร</title>
+  <title>⚔️ Clinical Battle Arena (v3.0-HQ) | ภก.รัฐนนท์ แสงไทยทวีพร</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800;900&family=Sarabun:wght@400;500;600;700&family=Bungee&display=swap" rel="stylesheet">
@@ -1922,6 +2312,11 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
       border: 1px solid var(--tone-emerald-border);
       color: var(--tone-emerald-ink);
     }}
+    .impact-badge {{
+      background: var(--tone-amber-bg);
+      border: 1px solid var(--tone-amber-border);
+      color: var(--tone-amber-ink);
+    }}
     .paper-title {{
       font-size: 0.96rem;
       font-weight: 700;
@@ -2236,9 +2631,9 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
   </nav>
 
   <header class="arena-header">
-    <div class="live-tag">🟢 7-TRACK CLINICAL SENTINEL • 5-ALLIED HQs LINKED</div>
+    <div class="live-tag">🟢 PUBMED SENTINEL v3.0-HQ • ZERO-REPEAT &amp; DYNAMIC ARENA</div>
     <h1 class="arena-title">⚔️ CLINICAL BATTLE ARENA</h1>
-    <div class="arena-subtitle">ระบบเฝ้าระวังหลักฐานเชิงประจักษ์ 7 สายงานคลินิก • กรองเฉพาะงานวิจัยคุณภาพ N ≥ 30 &amp; Free PMC • รพ.เสิงสาง</div>
+    <div class="arena-subtitle">ระบบเฝ้าระวังงานวิจัยยา PubMed รายสัปดาห์ (3 คลินิกหลัก + 4 หมวดเปิดกว้างเภสัชกรรมคลินิก &amp; ความปลอดภัย) • รพ.เสิงสาง</div>
     <div class="kpi-strip">
       <div class="kpi-chip">📅 อัปเดตล่าสุด: <strong>{report_date}</strong></div>
       <div class="kpi-chip">📚 เปเปอร์ผ่านเกณฑ์: <strong>{total_articles} เรื่อง</strong></div>
@@ -2453,7 +2848,24 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
         `<button type="button" class="bout-tab ${{idx === index ? 'active' : ''}}" onclick="renderBout(${{idx}})">${{item.tab_label}}</button>`
       ).join('');
 
-      document.getElementById('boutHeadline').textContent = b.headline;
+      const headlineEl = document.getElementById('boutHeadline');
+      headlineEl.textContent = '';
+      if (b.main_event_badge) {{
+        const mb = document.createElement('span');
+        mb.style.cssText = 'display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:var(--tone-amber-bg);border:1px solid var(--tone-amber-border);color:var(--tone-amber-ink);font-size:0.72rem;';
+        mb.textContent = b.main_event_badge;
+        headlineEl.appendChild(mb);
+      }}
+      headlineEl.appendChild(document.createTextNode(b.headline || ''));
+      if (b.source_pmid) {{
+        const pLink = document.createElement('a');
+        pLink.href = b.source_url || `https://pubmed.ncbi.nlm.nih.gov/${{b.source_pmid}}/`;
+        pLink.target = '_blank';
+        pLink.rel = 'noopener';
+        pLink.style.cssText = 'margin-left:8px;font-size:0.72rem;color:var(--accent);text-decoration:underline;';
+        pLink.textContent = `[PMID: ${{b.source_pmid}}]`;
+        headlineEl.appendChild(pLink);
+      }}
       document.getElementById('redName').textContent = b.red_name;
       document.getElementById('redSub').textContent = b.red_sub;
       document.getElementById('blueName').textContent = b.blue_name;
@@ -2529,9 +2941,9 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
       filterTrack(currentTrackFilter, null);
     }}
 
-    function handleChampCardClick(trackId, event) {{
+    function handleChampCardClick(boutOrTrackId, event) {{
       if (event.target.closest('.champ-read-btn')) return;
-      const matchIdx = boutsData.findIndex(b => b.track_id === trackId);
+      const matchIdx = boutsData.findIndex(b => b.bout_id === boutOrTrackId || b.track_id === boutOrTrackId);
       if (matchIdx !== -1) {{
         renderBout(matchIdx);
         document.getElementById('main-showdown').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
@@ -2734,28 +3146,29 @@ def send_telegram_notification(report_date, total_articles, free_pmc_count, show
         print("[INFO] Local environment detected. Telegram dispatch paused as requested. (Automated GitHub Actions will dispatch weekly on Mondays at 08:00 AM Bangkok Time).")
         return False
 
-    # Concise & punchy format per bout for mobile readability
+    # Concise & punchy format per bout for mobile readability (highlights 3 Main Events + 4 Broad Tracks)
     bouts_lines = []
     for idx, b in enumerate(showdown_bouts, 1):
         label = b.get("tab_label", f"คู่ที่ {idx}").strip()
+        prefix = "⭐" if b.get("is_main_event") else "•"
         punch = b.get("punchline") or b.get("verdict_text", "")
         if len(punch) > 85:
             punch = punch[:82] + "..."
-        bouts_lines.append(f"• {label}\n  ↳ <b>{html_lib.escape(punch)}</b>")
+        bouts_lines.append(f"{prefix} {label}\n  ↳ <b>{html_lib.escape(punch)}</b>")
 
     bouts_summary = "\n\n".join(bouts_lines)
 
     text = (
-        f"🥊 <b>PubMed Clinical Sentinel • Weekly Briefing</b>\n"
+        f"🥊 <b>PubMed Clinical Sentinel v3.0 • Weekly Briefing</b>\n"
         f"📅 <b>ประจำสัปดาห์ (วันจันทร์):</b> {report_date} (08:00 น.) | รพ.เสิงสาง (IM Team)\n\n"
-        f"📊 <b>Evidence Surveillance 7 สายงาน:</b>\n"
-        f"• วิจัยใหม่ผ่านเกณฑ์ (N ≥ 30): <b>{total_articles} เรื่อง</b>\n"
+        f"📊 <b>Zero-Repeat Evidence Surveillance (7 หมวด):</b>\n"
+        f"• งานวิจัยใหม่สด 100% (N ≥ 30): <b>{total_articles} เรื่อง</b>\n"
         f"• PMC Full-Text อ่านฟรี: <b>{free_pmc_count} เรื่อง</b>\n\n"
-        f"⚔️ <b>ไฮไลต์ศึกดวล 7 คู่เอกประจำสัปดาห์:</b>\n\n"
+        f"⚔️ <b>ศึกดวล 7 คู่ประจำสัปดาห์ (3 คู่เอกคลินิก + 4 หมวดเภสัชกรรม):</b>\n\n"
         f"{bouts_summary}\n\n"
         f"🌐 <b>เปิดอ่านหน้า Battle Arena & Clinical Dossier:</b>\n"
         f"{portal_url}\n\n"
-        f"🤖 <i>Automated Weekly Surveillance Engine • รพ.เสิงสาง</i>"
+        f"🤖 <i>Automated Weekly Surveillance Engine v3.0-HQ • รพ.เสิงสาง</i>"
     )
 
     # Hard-safety guard: Telegram limit is 4,096 chars; cap strictly at 3,500 chars
@@ -2803,264 +3216,53 @@ def send_telegram_notification(report_date, total_articles, free_pmc_count, show
 
 def main():
     report_date = datetime.date.today().strftime("%Y-%m-%d")
-    print(f"=== Starting PubMed Clinical Sentinel (7-Track v2.2.0-HQ): {report_date} ===")
+    print(f"=== Starting PubMed Clinical Sentinel (Zero-Repeat 7-Track v3.0.0-HQ): {report_date} ===")
 
     seen_data = load_json_file(SEEN_FILE, {"last_updated": None, "processed_pmids": []})
-    seen_set = set(seen_data.get("processed_pmids", []))
-    print(f"[INFO] Loaded {len(seen_set)} previously processed PMIDs.")
+    seen_set = set(str(p) for p in seen_data.get("processed_pmids", []) if p)
+    print(f"[INFO] Loaded {len(seen_set)} previously seen PMIDs (Strict Zero-Repeat enforced).")
 
-    cached_tracks = load_json_file(CACHE_FILE, {})
-    cached_by_pmid = {}
-    for arts in cached_tracks.values():
-        for a in arts:
-            if a.get("pmid"):
-                cached_by_pmid[a["pmid"]] = a
-
-    latest_report_path = os.path.join(REPORTS_DIR, f"{report_date}_respiratory_sentinel.md")
-    existing_summaries = {
-        "42993869": {
-            "thai_takeaway": "โปรแกรมดิจิทัลบำบัดร่วมกับการติดตามกระบอกพ่นยาช่วยเพิ่มความร่วมมือในการใช้ยาพ่นสูดในผู้ป่วย COPD ได้อย่างมีนัยสำคัญตลอด 24 สัปดาห์",
-            "key_metrics": [
-                "ความร่วมมือในการใช้ยาพ่นวัดผ่านระบบอิเล็กทรอนิกส์ (EIM): กลุ่มดิจิทัล 59.5% vs กลุ่มดูแลปกติ 33.1% (p = 0.009)",
-                "สัดส่วนผู้ป่วยที่เกิดการเปลี่ยนแปลง CAT score ในระดับที่มีความสำคัญทางคลินิก (MCID): OR 2.21 (95% CI 1.11-4.41, p = 0.02)"
-            ],
-            "soeng_sang_action": "พัฒนาระบบติดตามและแจ้งเตือนการใช้ยาพ่นผ่าน LINE OA เพื่อส่งเสริมความร่วมมือในการใช้ยาของผู้ป่วย COPD ในคลินิกโรคเรื้อรัง"
-        },
-        "42980725": {
-            "thai_takeaway": "หอบหืดในผู้สูงอายุพบสูงขึ้นแต่ยังได้รับการวินิจฉัยและการรักษาต่ำกว่าที่ควรเนื่องจากความซับซ้อนของโรคและข้อจำกัดด้านเทคนิคการพ่นยา",
-            "key_metrics": [
-                "Systematic Review พบปัญหา Underdiagnosis และ Undertreatment สูงมากในผู้สูงอายุที่มีโรคร่วมหลายโรค",
-                "ปัจจัยขัดขวางสำคัญ: ความรอบรู้ด้านสุขภาพต่ำ (Low health literacy), เทคนิคการพ่นยาไม่ถูกต้อง และอาการทับซ้อนกับภาวะหัวใจ/COPD"
-            ],
-            "soeng_sang_action": "จัดทำแนวทางการประเมินเทคนิคการพ่นยา (Inhaler Device Check) และพิจารณาใช้ Spacer ในผู้สูงอายุทุกรายที่คลินิกระบบทางเดินหายใจ"
-        },
-        "43007675": {
-            "thai_takeaway": "ไม่ควรใช้ยาพ่นสเตียรอยด์ (Mometasone) ระยะยาวในผู้ใหญ่ที่เป็น Sickle Cell Disease ที่มีอาการไอ/หวีดโดยไม่ได้เป็นหอบหืด เพราะทำให้ค่าการอักเสบแย่ลง",
-            "key_metrics": [
-                "ระดับ sVCAM-1 เพิ่มขึ้น 42% ในกลุ่ม Mometasone เทียบกับ Placebo (95% CI -11% ถึง 96%, p = 0.02)",
-                "ผลลัพธ์ทางคลินิกในกลุ่มที่ได้ยาพ่นสเตียรอยด์โดยไม่มีภาวะ Asthma มีแนวโน้มแย่กว่ากลุ่ม Placebo"
-            ],
-            "soeng_sang_action": "ทบทวนการสั่งใช้ ICS ในผู้ป่วยที่มีอาการทางระบบหายใจเรื้อรัง โดยต้องยืนยันการวินิจฉัยโรคหอบหืดที่ชัดเจนก่อนเริ่มยาพ่นสเตียรอยด์ระยะยาว"
-        },
-        "42849341": {
-            "thai_takeaway": "สูตรผสม Bupropion+Zonisamide ช่วยลดปริมาณควันบุหรี่ได้อย่างรวดเร็วและป้องกันน้ำหนักตัวพุ่งหลังหยุดสูบบุหรี่ได้ดีกว่าสูตรเดี่ยว",
-            "key_metrics": [
-                "อัตราการเลิกสูบบุหรี่ (mITT): BUP/ZON 26.7% และ BUP 25.0% vs Placebo 10.0%",
-                "กลุ่ม BUP/ZON มีระดับก๊าซคาร์บอนมอนอกไซด์ (eCO) ลดลงชัดเจนและป้องกันปัญหาน้ำหนักตัวเด้งหลังเลิกบุหรี่ได้สำเร็จ"
-            ],
-            "soeng_sang_action": "ในคลินิกฟ้าใส รพ.เสิงสาง ใช้ Bupropion ร่วมกับการให้คำปรึกษาควบคุมน้ำหนักและหญ้าดอกขาวในผู้ป่วยที่กังวลเรื่องอ้วนหลังเลิกบุหรี่"
-        },
-        "42740717": {
-            "thai_takeaway": "ความหลากหลายของยีนตับ CYP2B6 สัมพันธ์กับอัตราความสำเร็จในการใช้ยา Bupropion ช่วยเลิกบุหรี่",
-            "key_metrics": [
-                "Systematic Review 19 การศึกษา (N=2,590) พบยีน CYP2B6 rs2279343 AA สัมพันธ์กับการเลิกบุหรี่ด้วย Bupropion ที่สำเร็จสูงกว่า",
-                "การตอบสนองต่อยาจิตเวชและยาช่วยเลิกบุหรี่ขึ้นกับเอนไซม์ CYP2B6 และ CYP2C19 อย่างมีนัยสำคัญ"
-            ],
-            "soeng_sang_action": "ติดตามการตอบสนองทางคลินิกต่อ Bupropion ในคลินิกฟ้าใสอย่างใกล้ชิด หากไม่ตอบสนองภายใน 4–6 สัปดาห์ให้พิจารณาปรับแผนการรักษา"
-        },
-        "42632080": {
-            "thai_takeaway": "สารอนุพันธ์ขมิ้นชัน sAc15 ช่วยบรรเทาการบาดเจ็บของปอดอักเสบเฉียบพลัน (ALI) ผ่านการกระตุ้นกลไกต้านอนุมูลอิสระ PI3K/AKT/Nrf2 pathway",
-            "key_metrics": [
-                "sAc15 จับกับโปรตีน Nrf2 ด้วยค่า KD = 2.68 μM และลดอนุมูลอิสระ ROS ในเซลล์เยื่อบุถุงลมปอดได้ดีกว่า Curcumin ธรรมชาติ",
-                "ลดการตายของเซลล์ปอด (Anti-apoptosis) และยับยั้งการอักเสบที่กระตุ้นด้วยสารพิษ LPS ได้อย่างมีนัยสำคัญ"
-            ],
-            "soeng_sang_action": "ติดตามข้อมูลการพัฒนาสารสกัดขมิ้นชันดัดแปลงโครงสร้างในระดับคลินิกเพื่อต่อยอดการใช้สมุนไพรไทยในโรคระบบทางเดินหายใจ"
-        },
-        "42667699": {
-            "thai_takeaway": "การใช้เคอร์คูมิน (Curcumin จากขมิ้นชัน) ในรูปแบบนาโนแพลตฟอร์มส่งยาเข้าสู่เซลล์ถุงลมปอดโดยตรง ช่วยทำลายเซลล์เสื่อมสภาพและชะลอภาวะพังผืดในปอด",
-            "key_metrics": [
-                "นวัตกรรม CCMD@Lipo-Apt ปลดปล่อย Curcumin + Ca2+ กระตุ้น Calcium overload ในเซลล์ปอดที่เสื่อมสภาพอย่างจำเพาะเจาะจง",
-                "ลดการแสดงออกของยีนพังผืดและยับยั้ง SAEC II senescent cells ช่วยฟื้นฟูเนื้อเยื่อถุงลมปอดในภาวะ Pulmonary Fibrosis"
-            ],
-            "soeng_sang_action": "สารสกัดขมิ้นชันมีศักยภาพสูงในการต่อยอดสู่นวัตกรรมบำบัดโรคปอดเรื้อรัง ควบคู่กับการเฝ้าระวังอันตรกิริยาต่อตับและยาละลายลิ่มเลือด"
-        },
-        "43013818": {
-            "thai_takeaway": "เปรียบเทียบ 3 ยาหลักป้องกันลิ่มเลือดอุดตัน (VTE) หลังผ่าตัดเปลี่ยนข้อสะโพก/ข้อเข่า (PEPPER Trial, N=18,883): Warfarin/Rivaroxaban ลด VTE ได้ดีกว่าเล็กน้อย แต่ Aspirin มีความปลอดภัยด้านเลือดออกเหนือกว่าระดับมีนัยสำคัญ",
-            "key_metrics": [
-                "PEPPER RCT (N=18,883 ราย ใน NEJM) เปรียบเทียบ Aspirin 81 mg BID vs Warfarin (INR 2.0) vs Rivaroxaban 10 mg QD นาน 30 วัน",
-                "กลุ่ม Warfarin และ Rivaroxaban มีความเสี่ยงเลือดออกและการต้องผ่าตัดซ้ำสูงกว่ากลุ่ม Aspirin อย่างมีนัยสำคัญ"
-            ],
-            "soeng_sang_action": "ในผู้ป่วยหลังผ่าตัดเปลี่ยนข้อที่มีความเสี่ยง VTE ต่ำหรือเสี่ยงเลือดออกสูง Aspirin เป็นทางเลือกที่ปลอดภัยและช่วยลดภาระการเจาะวัด INR ของคลินิกวาร์ฟาริน"
-        },
-        "43004015": {
-            "thai_takeaway": "Apixaban มีประสิทธิผลป้องกันการกลับเป็นซ้ำของลิ่มเลือดอุดตัน (Acute VTE) เทียบเท่า Rivaroxaban แต่มีอัตราการเกิดเลือดออกทางเดินอาหารและ Major Bleeding ต่ำกว่า",
-            "key_metrics": [
-                "Systematic Review & Meta-analysis รวม 13 การศึกษา (ผู้ป่วย N=233,569 ราย) เปรียบเทียบ Apixaban กับ Rivaroxaban",
-                "Apixaban ลดความเสี่ยง Major Bleeding และ Gastrointestinal Bleeding ได้ดีกว่า Rivaroxaban อย่างมีนัยสำคัญ"
-            ],
-            "soeng_sang_action": "หากต้องเลือกใช้ยากลุ่ม DOACs ในผู้ป่วย Acute VTE ที่มีประวัติโรคกระเพาะหรือเสี่ยงเลือดออกทางเดินอาหาร ควรพิจารณา Apixaban เป็นลำดับแรก"
-        },
-        "42844453": {
-            "thai_takeaway": "ยาปฏิชีวนะสูตรสั้น (3–5 วัน) รักษาโรคปอดอักเสบชุมชนชนิดไม่รุนแรงในเด็ก (Pediatric Non-severe CAP) ได้ผลไม่ต่างจากสูตรยาว (7–10 วัน) พร้อมเพิ่มความร่วมมือในการกินยา",
-            "key_metrics": [
-                "Meta-analysis (N=8,970 ราย) ยืนยันอัตราการรักษาล้มเหลวหรือการกลับเป็นซ้ำไม่แตกต่างกันระหว่างยาสูตรสั้นและสูตรยาว",
-                "กลุ่มยาสูตรสั้นมีอัตราการกินยาไม่ครบ (Non-adherence) ต่ำกว่าอย่างชัดเจนและลดผลข้างเคียงจากยาปฏิชีวนะ"
-            ],
-            "soeng_sang_action": "สนับสนุนการจ่าย Amoxicillin สูตรสั้น 3–5 วัน ในเด็กปอดบวมชนิดไม่รุนแรงที่ รพ.เสิงสาง เพื่อลดเชื้อดื้อยาและช่วยให้ผู้ปกครองป้อนยาครบคอร์สได้ง่ายขึ้น"
-        },
-        "42816130": {
-            "thai_takeaway": "ยาป้องกันวัณโรคสูตรสั้นที่มี Rifamycin (เช่น 3HP, 3HR, 4R) ในเด็กและวัยรุ่น มีอัตราการกินยาครบคอร์สสูงกว่าและเกิดพิษต่อตับต่ำกว่าสูตร Isoniazid ยาว 6–9 เดือน",
-            "key_metrics": [
-                "Network Meta-Analysis ในเด็กและวัยรุ่นที่สัมผัสผู้ป่วยวัณโรค เปรียบเทียบสูตรสั้น (3HP, 3HR, 4R) กับสูตรดั้งเดิม (6H/9H)",
-                "สูตรสั้นที่มี Rifampicin/Rifapentine ช่วยลดอุบัติการณ์เกิดวัณโรคระยะลุกลามและมี Completion rate สูงกว่าอย่างมีนัยสำคัญ"
-            ],
-            "soeng_sang_action": "คลินิกวัณโรค รพ.เสิงสาง ควรใช้สูตรยาสั้น (3HP หรือ 3HR/4R) ในการทำ TB Preventive Treatment (TPT) ในเด็กและผู้สัมผัสใกล้ชิดเพื่อลดพิษต่อตับ"
-        },
-        "42815285": {
-            "thai_takeaway": "ความสำเร็จของการตัดยาล้นเกิน (Deprescribing) ในผู้สูงอายุขึ้นอยู่กับความไว้วางใจในทีมสุขภาพและการสื่อสารแบบตัดสินใจร่วมกัน (Shared Decision-Making) เพื่อลดความกลัวโรคกำเริบ",
-            "key_metrics": [
-                "Systematic Review วิเคราะห์ปัจจัยส่งเสริมและอุปสรรคของการหยุดยาในผู้สูงอายุที่ใช้ยาตั้งแต่ 5 รายการขึ้นไป (Polypharmacy)",
-                "การวางแผนลดยาเป็นลำดับขั้น (Stepwise Tapering) ร่วมกับการให้ข้อมูลที่ชัดเจนช่วยเพิ่มการยอมรับของผู้ป่วยและญาติ"
-            ],
-            "soeng_sang_action": "เภสัชกรประจำคลินิกผู้สูงอายุและ NCDs รพ.เสิงสาง ควรใช้แนวทางค่อยๆ ปรับลดขนาดยาควบคู่กับการสร้างความมั่นใจแก่ผู้ป่วยและผู้ดูแล"
-        },
-        "42773858": {
-            "thai_takeaway": "การทบทวนรายการยาโดยใช้เครื่องมือ FORTA (Fit fOR The Aged) ช่วยลดการใช้ยาที่ไม่เหมาะสม (PIMs) และการใช้ยาเกินความจำเป็นในผู้สูงอายุได้อย่างมีนัยสำคัญ",
-            "key_metrics": [
-                "Multicentre RCT (N=443 ราย; กลุ่มทดลอง N=234 vs กลุ่มควบคุม N=209) ประเมินการทบทวนยาตามเกณฑ์ FORTA เทียบกับการดูแลปกติ",
-                "ลดสัดส่วนผู้ป่วยที่ได้รับยาไม่เหมาะสม (PIMs) ลงถึง 41.3% และลดการใช้ยาเกินจำเป็น (Overuse) ลง 30.7% (p < 0.001)"
-            ],
-            "soeng_sang_action": "นำเกณฑ์ FORTA / Beers Criteria มาประยุกต์ใช้ในระบบ Medication Reconciliation หอผู้ป่วยในและคลินิกผู้สูงอายุ รพ.เสิงสาง"
-        },
-        "42872594": {
-            "thai_takeaway": "ขมิ้นชัน (Curcuma longa) มีหลักฐานทางเภสัชเวทสนับสนุนฤทธิ์ต้านอักเสบในระบบทางเดินอาหารและทางเดินหายใจ โดยต้องควบคุมมาตรฐานสารสำคัญ",
-            "key_metrics": [
-                "ทบทวนมาตรฐานเภสัชเวทของเหง้าขมิ้นชันครอบคลุมตำรับยาหลักทั่วโลกเพื่อยืนยันเอกลักษณ์และความบริสุทธิ์ของสาร Curcuminoids",
-                "ชี้เป้าความสำคัญของการควบคุมคุณภาพวัตถุดิบสมุนไพรเพื่อลดความแปรปรวนของผลการรักษาทางคลินิก"
-            ],
-            "soeng_sang_action": "เข้มงวดการคัดเลือกและตรวจรับผลิตภัณฑ์ขมิ้นชันและสมุนไพรในคลังยา รพ.เสิงสาง ให้ได้มาตรฐานสารสำคัญตามเภสัชตำรับ"
-        },
-        "42952754": {
-            "thai_takeaway": "Network Meta-Analysis ยืนยัน SGLT2i และ GLP-1RA ให้ประโยชน์สูงสุดในการลดอัตรานอน รพ. จาก Heart Failure และชะลอโรคไตในผู้ป่วยเบาหวานที่มีภาวะหัวใจล้มเหลว",
-            "key_metrics": [
-                "วิเคราะห์เปรียบเทียบ RCTs (N=13,886) ระหว่างยากลุ่ม SGLT2i, GLP-1RA, DPP-4i และ GIP/GLP-1RA",
-                "SGLT2i นำโด่งด้านการลด Heart Failure Hospitalization และชะลอการเสื่อมของไต (Cardiorenal composite outcome)"
-            ],
-            "soeng_sang_action": "ผู้ป่วยเบาหวานชนิดที่ 2 ร่วมกับภาวะหัวใจล้มเหลวหรือโรคไตเรื้อรังใน รพ.เสิงสาง ควรได้รับ Dapagliflozin (SGLT2i) เป็นลำดับแรกตามเกณฑ์"
-        },
-        "43004293": {
-            "thai_takeaway": "Dapagliflozin ช่วยลดการเสียชีวิตและภาวะหัวใจล้มเหลวกำเริบหลังเปลี่ยนลิ้นหัวใจ TAVR ได้ดีเท่าเทียมกันทั้งในผู้ที่เป็นและไม่เป็นเบาหวาน",
-            "key_metrics": [
-                "DAPA-TAVI RCT (N=1,222 ราย ใน 39 ศูนย์ ติดตามผล 1 ปี) เปรียบเทียบ Dapagliflozin 10 mg กับ Standard care",
-                "ลดผลลัพธ์หลัก (All-cause death หรือ Worsening HF) ได้สอดคล้องกันทั้งกลุ่มเป็นเบาหวานและไม่เป็นเบาหวาน (P-interaction > 0.05)"
-            ],
-            "soeng_sang_action": "มั่นใจในการสั่งจ่าย Dapagliflozin เพื่อป้องกัน Heart Failure กำเริบในผู้ป่วยโรคหัวใจแม้ไม่มีโรคเบาหวานร่วมด้วย"
-        },
-        "42966367": {
-            "thai_takeaway": "ยากลุ่ม DOACs ชนิดรับประทานมีประสิทธิผลลดการเกิดลิ่มเลือดอุดตัน (VTE/DVT) หลังผ่าตัดเปลี่ยนข้อสะโพกได้ดีกว่ายาฉีด LMWH โดยไม่เพิ่มความเสี่ยงเลือดออก",
-            "key_metrics": [
-                "Meta-analysis (N=28,112 ราย) พบ DOACs ลดความเสี่ยง VTE (OR 0.62, p = 0.002) และ DVT (OR 0.60, p = 0.008) เทียบกับ LMWH",
-                "อัตราการเกิดเลือดออกรุนแรงไม่แตกต่างกันอย่างมีนัยสำคัญเมื่อใช้ในขนาดยามาตรฐานที่ได้รับอนุมัติ (OR 1.06, p = 0.279)"
-            ],
-            "soeng_sang_action": "ใช้เป็นข้อมูลประกอบการพิจารณา DOACs ชนิดรับประทานแทนยาฉีด LMWH ในผู้ป่วยหลังผ่าตัดเปลี่ยนข้อที่มีความเสี่ยงสูงเพื่อความสะดวกและปลอดภัย"
-        },
-        "42928572": {
-            "thai_takeaway": "Apixaban ขนาดต่ำ (2.5 mg วันละ 2 ครั้ง) ป้องกันลิ่มเลือดอุดตันในผู้ป่วยมะเร็งที่รับเคมีบำบัดแบบผู้ป่วยนอกได้ดีเยี่ยม โดยเฉพาะสูตร Platinum",
-            "key_metrics": [
-                "AVERT Post-hoc RCT (N=563) พบ Apixaban ลดความเสี่ยง VTE ในกลุ่มได้รับยาเคมีบำบัด Platinum (HR 0.30) และ Taxane (HR 0.42)",
-                "ผู้ป่วยมะเร็งที่ได้รับสูตร Platinum มีความเสี่ยงเกิด VTE สูงกว่าสูตรอื่นถึง 2.25 เท่าหากไม่ได้รับยาป้องกัน"
-            ],
-            "soeng_sang_action": "เฝ้าระวังอาการลิ่มเลือดอุดตันอย่างใกล้ชิดในผู้ป่วยมะเร็งที่รับเคมีบำบัดสูตร Platinum และประเมินความเสี่ยง Khorana score ร่วมกับแพทย์"
-        },
-        "43009825": {
-            "thai_takeaway": "Nafithromycin ยาปฏิชีวนะชนิดรับประทานสูตรสั้น 3 วัน ให้ผลการรักษาปอดอักเสบชุมชน (CABP) ไม่ด้อยกว่าการทาน Moxifloxacin 7 วัน",
-            "key_metrics": [
-                "Phase 3 RCT ยืนยันการทาน Nafithromycin 3 วัน มีอัตราการตอบสนองทางคลินิกไม่ด้อยกว่า (Non-inferior) Moxifloxacin 7 วัน",
-                "ตัวยาสามารถกระจายตัวเข้าสู่เนื้อเยื่อปอดและถุงลมได้ความเข้มข้นสูง ช่วยลดระยะเวลาการใช้ยาปฏิชีวนะลงกว่าครึ่ง"
-            ],
-            "soeng_sang_action": "สนับสนุนแนวทาง Short-Course RDU (3–5 วัน) ในโรคปอดอักเสบชุมชนชนิดไม่รุนแรงเพื่อเพิ่มความร่วมมือในการกินยาและลดการดื้อยา"
-        },
-        "42888381": {
-            "thai_takeaway": "การหยุดยาลดความดันโลหิตในผู้สูงอายุเปราะบางช่วยลดจำนวนยาที่ต้องกินลงได้ แต่ต้องระวังความดันโลหิตซิสโตลิกที่อาจขยับสูงขึ้นประมาณ 11 mmHg",
-            "key_metrics": [
-                "ทบทวน RCTs (DANTON & RETREAT-FRAIL) พบการหยุดยาลดความดันทำให้ SBP เพิ่มขึ้นเฉลี่ย 11.0 mmHg และลดจำนวนยาลงได้ 1.2 รายการ",
-                "ต้องคัดกรองผู้สูงอายุที่มีภาวะความดันต่ำเมื่อเปลี่ยนท่าหรือมีผลข้างเคียงชัดเจนจึงจะได้ประโยชน์สูงสุดจากการหยุดยา"
-            ],
-            "soeng_sang_action": "การทำ Deprescribing ยาลดความดันในผู้สูงอายุเปราะบางที่ รพ.เสิงสาง ต้องทำแบบค่อยเป็นค่อยไป (Tapering) และนัดวัดความดันติดตามอย่างใกล้ชิด"
-        },
-        "42894466": {
-            "thai_takeaway": "การใช้เครื่องมือดิจิทัลแนะนำการค่อยๆ ลดยาช่วยเพิ่มอัตราการหยุดยาลดกรด PPI ที่ใช้เกินความจำเป็นได้สูงถึง 86% เทียบกับแผ่นพับปกติ 64%",
-            "key_metrics": [
-                "Multicentre RCT (N=174) พบอัตราการหยุดยา PPI สำเร็จที่ 2 เดือนสูงถึง 86% vs 64% (RR 1.34, 95% CI 1.11-1.61, p = 0.002)",
-                "พบอาการกรดไหลย้อนกำเริบซ้ำต่ำมากเมื่อใช้โปรแกรมแนะนำการค่อยๆ ลดขนาดยา (Step-down tapering)"
-            ],
-            "soeng_sang_action": "นำแนวทาง Step-down PPI Tapering มาใช้ในคลินิก NCDs และผู้สูงอายุ รพ.เสิงสาง เพื่อลดการสั่งใช้ Omeprazole ระยะยาวโดยไม่มีข้อบ่งชี้"
-        }
-    }
-    seed_summaries = existing_summaries
+    latest_report_path = os.path.join(REPORTS_DIR, f"{report_date}_clinical_sentinel.md")
     existing_summaries = parse_existing_markdown_summaries(REPORTS_DIR)
-    existing_summaries.update(seed_summaries)
 
     articles_by_track = {}
+    used_in_run_pmids = set()
     newly_discovered_pmids = []
 
     for track in TRACK_CONFIGS:
         tid = track["id"]
         tname = track["name"]
-        print(f"\n[SCAN] Searching track: {tname} (Past {track['days']} days)...")
+        print(f"\n[SCAN] Searching track: {tname} (Ladder: {track.get('window_ladder', [7, 30, 90])} days)...")
 
-        pmids = search_pubmed_pmids(track["query"], reldate=track["days"], retmax=track["max_results"] * 3)
-        time.sleep(0.4)
-        print(f"  Found {len(pmids)} PMIDs in PubMed search.")
+        selected_articles, window_used = collect_unseen_articles_for_track(
+            track, seen_set, used_in_run_pmids
+        )
+        track["days"] = window_used
+        articles_by_track[tid] = selected_articles
 
-        # Candidate pool processing: fetch uncached PMIDs across full search pool
-        to_fetch_pmids = [p for p in pmids if p not in cached_by_pmid]
+        for a in selected_articles:
+            if a["pmid"] not in seen_set:
+                newly_discovered_pmids.append(a["pmid"])
 
-        fetched_map = {}
-        if to_fetch_pmids:
-            print(f"  Fetching {len(to_fetch_pmids)} uncached candidate PMID(s): {to_fetch_pmids}")
-            fetched_list = fetch_pubmed_articles(to_fetch_pmids, tid)
-            time.sleep(0.4)
-            for fa in fetched_list:
-                fetched_map[fa["pmid"]] = fa
-                if fa["pmid"] not in seen_set:
-                    newly_discovered_pmids.append(fa["pmid"])
+        print(
+            f"  Selected {len(selected_articles)} unseen article(s) for {tname}: "
+            f"{[(a['pmid'], a.get('impact_score')) for a in selected_articles]}"
+        )
 
-        candidate_articles = []
-        for p in pmids:
-            if p in cached_by_pmid:
-                a = cached_by_pmid[p]
-                a["extracted_n"] = extract_sample_size(a.get("title", ""), a.get("abstract", ""))
-                is_review_or_meta = any(
-                    kw in f"{a.get('title', '')} {a.get('abstract', '')}".lower()
-                    for kw in ["systematic review", "meta-analysis", "network meta-analysis", "guideline"]
-                )
-                if a.get("extracted_n") is not None and a["extracted_n"] < 30 and not is_review_or_meta:
-                    print(f"  [CACHE-DE-NOISER] Dropping cached study with N < 30 (N={a['extracted_n']}): {a.get('title', '')[:40]}...")
-                    continue
-                raw_pmc = (a.get("pmc_id") or "").strip()
-                if raw_pmc:
-                    a["pmc_id"] = raw_pmc if raw_pmc.upper().startswith("PMC") else f"PMC{raw_pmc}"
-                    a["pmc_url"] = f"https://www.ncbi.nlm.nih.gov/pmc/articles/{a['pmc_id']}/"
-                candidate_articles.append(enrich_article_metadata(a, tid))
-            elif p in fetched_map:
-                candidate_articles.append(fetched_map[p])
-
-            if len(candidate_articles) >= track["max_results"]:
-                break
-
-        track_articles = candidate_articles[:track["max_results"]]
-
-        if not track_articles and cached_tracks.get(tid):
-            track_articles = [enrich_article_metadata(a, tid) for a in cached_tracks[tid]][:track["max_results"]]
-
-        articles_by_track[tid] = track_articles
-        print(f"  Active articles ready for {tname}: {[a['pmid'] for a in track_articles]}")
-
-    # Enrich all articles with Thai clinical takeaway, metrics, and Soeng Sang action
-    print("\n[AI/SYNTHESIS] Enriching articles with Thai Quick-Scan clinical intelligence...")
+    # Enrich all newly selected articles with Thai Quick-Scan clinical intelligence
+    print("\n[AI/SYNTHESIS] Enriching unseen articles with Thai Quick-Scan clinical intelligence...")
     enrich_articles_with_gemini(articles_by_track, report_date, existing_summaries)
 
-    # Save updated cache (Fix #5)
+    # Save active track snapshot cache
     save_json_file(CACHE_FILE, articles_by_track)
-    print(f"[CACHE] Saved active 7-track article cache to {CACHE_FILE}")
+    print(f"[CACHE] Saved active 7-track article snapshot to {CACHE_FILE}")
 
     # Build Markdown Report
     markdown_report = build_markdown_report(articles_by_track, report_date)
 
-    # 1. Non-Destructive README.md update (Fix #5)
+    # 1. Non-Destructive README.md update
     update_readme_non_destructive(markdown_report)
-    print(f"[SAVE] Injected latest report into README.md without overwriting project documentation.")
+    print("[SAVE] Injected latest report into README.md without overwriting project documentation.")
 
     # 2. Save Historical Weekly Report
     os.makedirs(REPORTS_DIR, exist_ok=True)
@@ -3068,11 +3270,12 @@ def main():
         f.write(markdown_report)
     print(f"[SAVE] Archived report to {latest_report_path}")
 
-    # Compute Evidence-Based Math for Showdown Energy Bars (with fail-safe fallback)
-    print("\n[EVIDENCE-MATH] Calculating evidence-based showdown energy bars & trial metrics...")
-    calculated_bouts = compute_dynamic_evidence_math(DEFAULT_SHOWDOWN_BOUTS, articles_by_track)
+    # 3. Generate Dynamic Weekly Showdown Arena (3 Core Clinics prioritized as Main Events + Broad Backfill -> 7 Bouts)
+    print("\n[ARENA] Building 7 dynamic weekly showdown bouts (3 Core Clinics prioritized + Broad backfill)...")
+    dynamic_bouts = generate_dynamic_showdown_bouts(articles_by_track, report_date, DEFAULT_SHOWDOWN_BOUTS)
+    calculated_bouts = compute_dynamic_evidence_math(dynamic_bouts, articles_by_track)
 
-    # 3. Generate Mobile Battle Arena HTML (Fixes #3, #4, #6, #7)
+    # 4. Generate Mobile Battle Arena HTML (Preserving UI v2.3 3-Mode Themes & Ctrl+K)
     os.makedirs(DOCS_DIR, exist_ok=True)
     html_dashboard = generate_html_dashboard(
         markdown_report,
@@ -3083,11 +3286,11 @@ def main():
     html_path = os.path.join(DOCS_DIR, "index.html")
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(html_dashboard)
-    print(f"[SAVE] Generated Mobile Battle Arena v2.2.0-HQ at {html_path}")
+    print(f"[SAVE] Generated Mobile Battle Arena v3.0.0-HQ at {html_path}")
 
-    # 4. Export Standardized Multi-HQ Payload (Fix #8)
+    # 5. Export Standardized Multi-HQ Payload
     payload_data = {
-        "schema_version": "2.2.0-HQ",
+        "schema_version": "3.0.0-HQ",
         "project": "pubmed-clinical-sentinel",
         "generated_at": datetime.datetime.now().isoformat(),
         "report_date": report_date,
@@ -3113,16 +3316,19 @@ def main():
     save_json_file(PAYLOAD_FILE, payload_data)
     print(f"[BUS] Exported Multi-HQ standardized payload to {PAYLOAD_FILE}")
 
-    # 5. Update seen_pmids.json
-    if newly_discovered_pmids:
-        for p in newly_discovered_pmids:
-            if p not in seen_set:
-                seen_data["processed_pmids"].append(p)
+    # 6. Persist ALL displayed PMIDs into seen_pmids.json to guarantee Zero-Repeat next week
+    added_seen = 0
+    for p in used_in_run_pmids:
+        if p not in seen_set:
+            seen_data.setdefault("processed_pmids", []).append(p)
+            seen_set.add(p)
+            added_seen += 1
+    if added_seen > 0:
         seen_data["last_updated"] = report_date
         save_json_file(SEEN_FILE, seen_data)
-        print(f"[DATA] Updated seen_pmids.json with {len(newly_discovered_pmids)} new PMIDs.")
+        print(f"[DATA] Updated seen_pmids.json with {added_seen} newly displayed PMIDs (Total seen: {len(seen_set)}).")
 
-    # 6. Telegram Weekly Surveillance Dispatch (Mondays 08:00 AM BKK)
+    # 7. Telegram Weekly Surveillance Dispatch (Mondays 08:00 AM BKK)
     print("\n[TELEGRAM] Checking Telegram dispatch configuration (Mondays 08:00 AM BKK)...")
     send_telegram_notification(
         report_date=report_date,
@@ -3134,7 +3340,7 @@ def main():
         portal_url="https://nutcodelaw.github.io/pubmed-clinical-sentinel/"
     )
 
-    print("\n=== PubMed Clinical Sentinel v2.2.0-HQ completed successfully! ===")
+    print("\n=== PubMed Clinical Sentinel v3.0.0-HQ completed successfully! ===")
 
 
 if __name__ == "__main__":

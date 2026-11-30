@@ -62,29 +62,29 @@
 
 ### 3. 🧠 เภสัชบำบัดโรคจิตเภทและยาจิตเวช (Schizophrenia & Psychopharmacology Clinic)
 
-#### 1. Antipsychotic Co-Initiation Versus Monotherapy Initiation for People with Acute/Exacerbated Schizophrenia Spectrum Disorders: A Systematic Review and Meta-analysis of Randomized Controlled Trials.
-- **วารสาร & PMID:** CNS drugs • [PMID: 43097378](https://pubmed.ncbi.nlm.nih.gov/43097378/) • `📚 Systematic Review & Meta-Analysis` • `🔥 Impact 75/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9630158/)
+#### 1. INTENSIFY-a randomized, controlled trial to investigate the effect of an early intensified pharmacological treatment for major psychiatric disorders after treatment failure in the current episode: a study protocol.
+- **วารสาร & PMID:** Trials • [PMID: 42968118](https://pubmed.ncbi.nlm.nih.gov/42968118/) • `👥 N=1,254 (RCT)` • `📊 Score 69/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13725940/)
 - **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`
-- 🎯 **ใจความสำคัญ 1 บรรทัด:** การเริ่มยาต้านโรคจิตร่วมกัน 2 ตัว (Co-initiation) ในผู้ป่วยจิตเภทกำเริบ ช่วยเร่งการตอบสนองได้เร็วขึ้นโดยไม่เพิ่มผลข้างเคียงระยะสั้น
+- 🎯 **ใจความสำคัญ 1 บรรทัด:** โครงการวิจัย INTENSIFY เปรียบเทียบการปรับใช้ยาขนานที่สามเร็วขึ้นเทียบกับแนวทางปกติในผู้ป่วยจิตเวชดื้อยา
 - 📊 **ตัวเลขผลลัพธ์สำคัญ:**
-  • [Moderate certainty evidence]
-  • [Treatment response ดีขึ้น (RR = 1.28, 95% CI 1.11-1.48) โดยไม่เพิ่ม ADR หรือการหยุดยา]
-- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** พิจารณาใช้ยาต้านโรคจิตร่วมกันเฉพาะกรณีผู้ป่วยจิตเภทกำเริบรุนแรงที่ต้องการผลเร่งด่วน ภายใต้การติดตามผลข้างเคียงอย่างใกล้ชิด
+  • [N = 1,254 ผู้ป่วย]
+  • [ระยะเวลาติดตามการรักษา 6 สัปดาห์]
+- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ติดตามผลการศึกษา INTENSIFY เพื่อพิจารณาปรับแนวทางการดูแลผู้ป่วยจิตเวชดื้อยาในอนาคต
 - ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome
 - 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน
-- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43097378/)
+- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42968118/)
 
-#### 2. Clozapine Intoxication: What Can We Learn from Case Reports? A Systematic Review.
-- **วารสาร & PMID:** Drugs - real world outcomes • [PMID: 43084151](https://pubmed.ncbi.nlm.nih.gov/43084151/) • `📚 7 Studies (SR/MA)` • `🔥 Impact 72/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5509641/)
-- **สถานะบัญชียา รพ.เสิงสาง:** `🟢 มีในคลังยา รพ.เสิงสาง`
-- 🎯 **ใจความสำคัญ 1 บรรทัด:** พิษจากยาClozapineอันตรายถึงชีวิต! พบเข้ารับการรักษาใน ICU สูงถึง 34% ส่วนใหญ่เกิดจากจงใจเกินขนาดและการติดเชื้อ
+#### 2. Glucagon-like peptide-1 receptor agonists in schizophrenia spectrum disorders: A systematic review and meta-analysis of efficacy, safety and mental health outcomes.
+- **วารสาร & PMID:** British journal of clinical pharmacology • [PMID: 43003672](https://pubmed.ncbi.nlm.nih.gov/43003672/) • `📚 6 Studies (SR/MA) • 👥 N=446` • `📊 Score 69/100`
+- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`
+- 🎯 **ใจความสำคัญ 1 บรรทัด:** GLP-1 RAs ช่วยลดน้ำหนักและ improve เมตาบولิกในผู้ป่วยจิตเวชที่ได้รับยาลดอาการทางจิต แต่วิเคราะห์ผลด้านอาการทางจิตยังไม่ชัดเจน
 - 📊 **ตัวเลขผลลัพธ์สำคัญ:**
-  • [100 case reports จาก 87 การศึกษา]
-  • [34% ต้องเข้า ICU, เสียชีวิต 2 ราย, สาเหตุหลักจากการตั้งใจเกินขนาด (35%) และการติดเชื้อ/อักเสบ (22%)]
-- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** เฝ้าระวัง Drug Interaction และระดับยา Clozapine ในผู้ป่วยที่มีการติดเชื้อ สูบบุหรี่ลดลง หรือได้รับยาอื่นร่วมด้วยเพื่อป้องกันพิษ
+  • [N = 446 (จาก 6 งานวิจัย)]
+  • [ลดน้ำหนักได้เฉลี่ย 7.42 กก. และ HbA1c ลดลง 0.36%]
+- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** พิจารณาใช้ GLP-1 RAs เป็นทางเลือกเสริมเพื่อจัดการปัญหา Metabolic syndrome จากยา antipsychotics ควบคู่กับการเฝ้าระวังผลข้างเคียงทาง GI
 - ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome
 - 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน
-- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43084151/)
+- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43003672/)
 
 ---
 
@@ -158,7 +158,19 @@
 
 ### 6. ⚠️ ความปลอดภัยด้านยา, ADR, Drug Interactions & High-Alert Drugs
 
-#### 1. Comparative Adverse-Event Risk in Placebo-Controlled Phase I Trials: A Systematic Review and Meta-Analysis in Healthy Korean Participants.
+#### 1. Clozapine Intoxication: What Can We Learn from Case Reports? A Systematic Review.
+- **วารสาร & PMID:** Drugs - real world outcomes • [PMID: 43084151](https://pubmed.ncbi.nlm.nih.gov/43084151/) • `📚 7 Studies (SR/MA)` • `🔥 Impact 72/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5509641/)
+- **สถานะบัญชียา รพ.เสิงสาง:** `🟢 มีในคลังยา รพ.เสิงสาง`
+- 🎯 **ใจความสำคัญ 1 บรรทัด:** พิษจากยาClozapineอันตรายถึงชีวิต! พบเข้ารับการรักษาใน ICU สูงถึง 34% ส่วนใหญ่เกิดจากจงใจเกินขนาดและการติดเชื้อ
+- 📊 **ตัวเลขผลลัพธ์สำคัญ:**
+  • [100 case reports จาก 87 การศึกษา]
+  • [34% ต้องเข้า ICU, เสียชีวิต 2 ราย, สาเหตุหลักจากการตั้งใจเกินขนาด (35%) และการติดเชื้อ/อักเสบ (22%)]
+- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** เฝ้าระวัง Drug Interaction และระดับยา Clozapine ในผู้ป่วยที่มีการติดเชื้อ สูบบุหรี่ลดลง หรือได้รับยาอื่นร่วมด้วยเพื่อป้องกันพิษ
+- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome
+- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล
+- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43084151/)
+
+#### 2. Comparative Adverse-Event Risk in Placebo-Controlled Phase I Trials: A Systematic Review and Meta-Analysis in Healthy Korean Participants.
 - **วารสาร & PMID:** Pharmaceuticals (Basel, Switzerland) • [PMID: 43093374](https://pubmed.ncbi.nlm.nih.gov/43093374/) • `📚 1 Studies (SR/MA)` • `📊 Score 65/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13807166/)
 - **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`
 - 🎯 **ใจความสำคัญ 1 บรรทัด:** การศึกษาเปรียบเทียบอาการไม่พึงประสงค์ในระยะที่ 1 (Phase I) ของอาสาสมัครสุขภาพดี ชี้ว่าข้อมูลความปลอดภัยยังขึ้นอยู่กับวิธีวิเคราะห์สถิติ
@@ -169,18 +181,6 @@
 - ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช
 - 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล
 - 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43093374/)
-
-#### 2. Histology-specific immune toxicity patterns of checkpoint inhibitors in thymic epithelial tumours: A systematic review, meta-analysis, and pharmacovigilance study.
-- **วารสาร & PMID:** Lung cancer (Amsterdam, Netherlands) • [PMID: 43103180](https://pubmed.ncbi.nlm.nih.gov/43103180/) • `📚 6 Studies (SR/MA) • 👥 N=797` • `📊 Score 64/100`
-- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`
-- 🎯 **ใจความสำคัญ 1 บรรทัด:** เนื้องอกต่อมไทม์มัส (TETs) ที่รักษาด้วยภูมิคุ้มกันบำบัด (ICIs) เกิดพิษต่อระบบภูมิคุ้มกันสูงและรุนแรง โดยเฉพาะชนิด Thymoma
-- 📊 **ตัวเลขผลลัพธ์สำคัญ:**
-  • [N = 797 (6 studies/meta-analysis)]
-  • [All-grade irAEs 57.7%, ความรุนแรงสูงใน Thymoma (49.1% vs 10.2% ใน Thymic carcinoma) เด่นเรื่องกล้ามเนื้อหัวใจและระบบประสาท]
-- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** เฝ้าระวังและคัดกรองอาการทางหัวใจและระบบประสาท (Myositis, Myocarditis, MG) ตั้งแต่เข็มแรกในผู้ป่วย TETs ที่ได้ ICI
-- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช
-- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล
-- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43103180/)
 
 ---
 

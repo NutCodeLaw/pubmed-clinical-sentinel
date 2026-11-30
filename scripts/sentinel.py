@@ -1154,32 +1154,67 @@ def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bou
             "abstract_excerpt": smart_truncate_abstract(art.get("abstract", ""), 1400)
         })
 
-    parsed_bouts = {}
-    if ai_input:
-        # Process in 2 focused batches (Main Events 1-3, then Broad 4-7) for crisp, error-free JSON output
-        batches = [("main-events", ai_input[:3]), ("broad-highlights", ai_input[3:])]
-        for batch_name, batch_items in batches:
-            if not batch_items:
-                continue
-            compact_items = [
-                {
-                    "slot_key": item["slot_key"],
-                    "title": item["title"],
-                    "journal": item["journal"],
-                    "evidence_badge": item["evidence_badge"],
-                    "thai_takeaway": item["thai_takeaway"],
-                    "key_metrics": item["key_metrics"],
-                    "abstract_excerpt": smart_truncate_abstract(item["abstract_excerpt"], 550)
-                }
-                for item in batch_items
-            ]
-            prompt = f"""คุณคือโปรโมเตอร์เวทีมวยคลินิกและผู้เชี่ยวชาญเภสัชบำบัด รพ.เสิงสาง ({report_date})
-แปลงงานวิจัยชุดนี้เป็น JSON Object ศึกดวล 3 ยกโดยใช้ slot_key เป็น key:
+    def _flatten_dict_bouts(obj):
+        out = {}
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if isinstance(v, dict) and ("rounds" in v or "headline" in v):
+                    out[k] = v
+                elif isinstance(v, dict):
+                    out.update(_flatten_dict_bouts(v))
+        return out
+
+    def _find_cand_for_slot(parsed_map, slot_obj, rank_num):
+        sk = slot_obj["slot_key"]
+        tid = slot_obj["track_id"]
+        if sk in parsed_map:
+            return parsed_map[sk]
+        for k, v in parsed_map.items():
+            if tid in str(k) or str(k).endswith(f"_{rank_num}") or str(k) == str(rank_num):
+                return v
+        return None
+
+    def _validate_bout_cand(cand):
+        if not isinstance(cand, dict):
+            return None
+        rounds_raw = cand.get("rounds")
+        valid_rounds = []
+        if isinstance(rounds_raw, list) and len(rounds_raw) >= 3:
+            for r in rounds_raw[:3]:
+                if isinstance(r, dict) and r.get("title") and r.get("verdict"):
+                    valid_rounds.append({
+                        "title": str(r["title"]).strip(),
+                        "verdict": str(r["verdict"]).strip(),
+                        "evidence_math": str(r.get("evidence_math", "")).strip(),
+                        "red_pct": _clamp_pct(r.get("red_pct"), 60),
+                        "blue_pct": _clamp_pct(r.get("blue_pct"), 45)
+                    })
+        if len(valid_rounds) != 3:
+            return None
+        if not all(str(cand.get(k, "")).strip() for k in ["tab_label", "headline", "red_name", "blue_name", "verdict_text", "punchline"]):
+            return None
+        return valid_rounds
+
+    def _build_prompt(batch_items):
+        compact_items = [
+            {
+                "slot_key": item["slot_key"],
+                "title": item["title"],
+                "journal": item["journal"],
+                "evidence_badge": item["evidence_badge"],
+                "thai_takeaway": item["thai_takeaway"],
+                "key_metrics": item["key_metrics"],
+                "abstract_excerpt": smart_truncate_abstract(item["abstract_excerpt"], 550)
+            }
+            for item in batch_items
+        ]
+        return f"""คุณคือโปรโมเตอร์เวทีมวยคลินิกและผู้เชี่ยวชาญเภสัชบำบัด รพ.เสิงสาง ({report_date})
+แปลงงานวิจัยชุดนี้เป็น JSON Object ศึกดวล 3 ยกโดยใช้ slot_key เดิมตรงตัวเป็น key:
 กติกาสำคัญ:
 - อ้างอิงข้อเท็จจริงและตัวเลขจากงานวิจัยนั้นๆ จริงเท่านั้น
 - ข้อความทุกช่องกระชับ สนุก ทับศัพท์แพทย์ได้ตามธรรมชาติ
 - ห้ามใส่เครื่องหมาย double quote (") ซ้อนในข้อความ String เด็ดขาด (ให้ใช้ '...' หรือไม่ใส่เครื่องหมายคำพูด)
-- ทุกคู่ต้องมี rounds ครบ 3 ยก และ red_pct / blue_pct เป็นจำนวนเต็ม 15-95
+- ทุกคู่ต้องมีครบทุกฟิลด์ และ rounds ครบ 3 ยก โดย red_pct / blue_pct เป็นจำนวนเต็ม 15-95
 
 ข้อมูลงานวิจัย:
 {json.dumps(compact_items, ensure_ascii=False, indent=2)}
@@ -1202,9 +1237,33 @@ def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bou
     "punchline": "หมัดเด็ดสรุปสั้นสำหรับ Telegram ไม่เกิน 75 ตัวอักษร"
   }}
 }}"""
-            res = _call_gemini_json(prompt, task_label=f"dynamic-showdown-{batch_name}")
-            if isinstance(res, dict):
-                parsed_bouts.update(res)
+
+    parsed_bouts = {}
+    if ai_input:
+        batches = [("main-events", ai_input[:3]), ("broad-highlights", ai_input[3:])]
+        for batch_name, batch_items in batches:
+            if not batch_items:
+                continue
+            res = _call_gemini_json(_build_prompt(batch_items), task_label=f"dynamic-showdown-{batch_name}")
+            parsed_bouts.update(_flatten_dict_bouts(res))
+
+        # Per-slot recovery retry for any slot still missing or malformed after batch generation
+        ai_item_by_sk = {it["slot_key"]: it for it in ai_input}
+        for rank_num, s in enumerate(slots, 1):
+            sk = s["slot_key"]
+            if sk not in ai_item_by_sk:
+                continue
+            cand = _find_cand_for_slot(parsed_bouts, s, rank_num)
+            if _validate_bout_cand(cand) is None:
+                print(f"[INFO] Retrying single slot dynamic showdown generation for {sk}...")
+                res_retry = _call_gemini_json(_build_prompt([ai_item_by_sk[sk]]), task_label=f"retry-{sk}")
+                flat_retry = _flatten_dict_bouts(res_retry)
+                if flat_retry:
+                    if sk in flat_retry:
+                        parsed_bouts[sk] = flat_retry[sk]
+                    else:
+                        first_val = next(iter(flat_retry.values()))
+                        parsed_bouts[sk] = first_val
 
     final_bouts = []
     for rank, s in enumerate(slots, 1):
@@ -1215,26 +1274,10 @@ def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bou
         is_main = bool(s["is_main_event"] and rank <= 3)
         main_badge = f"⭐ คู่เอก #{rank}" if is_main else f"🥊 ไฮไลต์ #{rank}"
 
-        cand = parsed_bouts.get(sk)
-        valid_rounds = []
-        if isinstance(cand, dict) and isinstance(cand.get("rounds"), list) and len(cand["rounds"]) >= 3:
-            for r in cand["rounds"][:3]:
-                if isinstance(r, dict) and r.get("title") and r.get("verdict"):
-                    valid_rounds.append({
-                        "title": str(r["title"]).strip(),
-                        "verdict": str(r["verdict"]).strip(),
-                        "evidence_math": str(r.get("evidence_math", "")).strip(),
-                        "red_pct": _clamp_pct(r.get("red_pct"), 60),
-                        "blue_pct": _clamp_pct(r.get("blue_pct"), 45)
-                    })
+        cand = _find_cand_for_slot(parsed_bouts, s, rank)
+        valid_rounds = _validate_bout_cand(cand)
 
-        required_fields_ok = (
-            isinstance(cand, dict)
-            and len(valid_rounds) == 3
-            and all(str(cand.get(k, "")).strip() for k in ["tab_label", "headline", "red_name", "blue_name", "verdict_text", "punchline"])
-        )
-
-        if required_fields_ok:
+        if valid_rounds is not None:
             bout_obj = {
                 "bout_id": s["bout_id"],
                 "track_id": tid,
@@ -1255,23 +1298,46 @@ def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bou
                 "punchline": str(cand["punchline"]).strip()
             }
         else:
-            # Deterministic fail-safe fallback grounded to the week's paper metadata if available
-            bout_obj = fb
-            bout_obj["bout_id"] = s["bout_id"]
-            bout_obj["track_id"] = tid
-            bout_obj["bout_rank"] = rank
-            bout_obj["is_main_event"] = is_main
-            bout_obj["main_event_badge"] = main_badge
-            bout_obj["is_ai_generated"] = False
-            bout_obj["source_pmid"] = art["pmid"] if art else ""
-            bout_obj["source_url"] = art["url"] if art else ""
+            # Paper-grounded fail-safe fallback (NEVER mixes old template fighters onto a different new paper)
             if art:
-                short_title = art["title"][:78].rstrip(" .") + ("..." if len(art["title"]) > 78 else "")
-                bout_obj["headline"] = f"{s['icon']} อ้างอิงล่าสุด ({art['journal']} • PMID {art['pmid']}): {short_title}"
-                if art.get("thai_takeaway"):
-                    bout_obj["verdict_text"] = art["thai_takeaway"]
-                    tp = art["thai_takeaway"]
-                    bout_obj["punchline"] = tp[:80] + ("..." if len(tp) > 80 else "")
+                short_title = art["title"][:68].rstrip(" .") + ("..." if len(art["title"]) > 68 else "")
+                metrics_list = art.get("key_metrics") or []
+                m1 = metrics_list[0][:70] if len(metrics_list) > 0 else art.get("evidence_badge", "")
+                m2 = metrics_list[1][:70] if len(metrics_list) > 1 else art.get("rx_sentinel_alert", "")[:70]
+                takeaway = art.get("thai_takeaway") or short_title
+                bout_obj = {
+                    "bout_id": s["bout_id"],
+                    "track_id": tid,
+                    "bout_rank": rank,
+                    "is_main_event": is_main,
+                    "main_event_badge": main_badge,
+                    "is_ai_generated": False,
+                    "source_pmid": art["pmid"],
+                    "source_url": art["url"],
+                    "tab_label": f"{s['icon']} {short_title[:20].strip()}",
+                    "headline": f"{s['icon']} วิเคราะห์ล่าสุด ({art['journal']}): {short_title}",
+                    "red_name": "Intervention / Drug Studied",
+                    "red_sub": art.get("evidence_badge", ""),
+                    "blue_name": "Comparator / Standard Care",
+                    "blue_sub": f"Benchmark ({art['journal']})",
+                    "rounds": [
+                        {"title": "🥊 ยก 1: ประสิทธิผลหลักจากงานวิจัย", "verdict": m1 or "อ้างอิงผลหลักฐานใหม่", "evidence_math": art.get("impact_badge", ""), "red_pct": 80, "blue_pct": 50},
+                        {"title": "🥊 ยก 2: ความปลอดภัย & เฝ้าระวัง", "verdict": m2 or "ติดตาม ADR ตามมาตรฐาน", "evidence_math": "Safety Profile", "red_pct": 75, "blue_pct": 55},
+                        {"title": "🥊 ยก 3: ความคุ้มค่า & หน้างาน รพ.เสิงสาง", "verdict": art.get("bi_hq_note", "")[:65], "evidence_math": art.get("formulary_badge", ""), "red_pct": 82, "blue_pct": 48}
+                    ],
+                    "verdict_text": art.get("soeng_sang_action") or takeaway,
+                    "punchline": takeaway[:80] + ("..." if len(takeaway) > 80 else "")
+                }
+            else:
+                bout_obj = fb
+                bout_obj["bout_id"] = s["bout_id"]
+                bout_obj["track_id"] = tid
+                bout_obj["bout_rank"] = rank
+                bout_obj["is_main_event"] = is_main
+                bout_obj["main_event_badge"] = main_badge
+                bout_obj["is_ai_generated"] = False
+                bout_obj["source_pmid"] = ""
+                bout_obj["source_url"] = ""
 
         final_bouts.append(bout_obj)
 

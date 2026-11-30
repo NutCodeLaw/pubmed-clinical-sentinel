@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0.0-HQ",
   "project": "pubmed-clinical-sentinel",
-  "generated_at": "2026-11-30T09:58:40.084131",
+  "generated_at": "2026-11-30T10:01:13.735545",
   "report_date": "2026-11-30",
   "lead_investigator": "ภก.รัฐนนท์ แสงไทยทวีพร (ประธานทีม IM โรงพยาบาลเสิงสาง)",
   "summary_metrics": {
@@ -14,117 +14,125 @@
     {
       "bout_id": "asthma_copd",
       "track_id": "asthma_copd",
-      "tab_label": "🫁 Inhaler: Triple vs Dual",
-      "headline": "🫁 อ้างอิงล่าสุด (American journal of translational research • PMID 43068078): Biologics for moderate-to-severe eosinophilic asthma in children: a network me...",
-      "red_name": "Single Inhaler Triple",
-      "red_sub": "ICS/LAMA/LABA พ่นวันละ 1 ครั้ง",
-      "blue_name": "Dual Bronchodilators",
-      "blue_sub": "LAMA+LABA สูตร 2 ตัวยา",
-      "rounds": [
-        {
-          "title": "🥊 ยก 1: ลดอัตรา Acute Exacerbation",
-          "verdict": "Triple ชนะขาด (ลดกำเริบลง ~25%)",
-          "red_pct": 95,
-          "blue_pct": 28,
-          "evidence_math": "Exacerbation Reduction 55.0%"
-        },
-        {
-          "title": "🥊 ยก 2: Adherence ในการพ่นยา",
-          "verdict": "กระบอกเดียววันละครั้ง พ่นครบกว่า",
-          "red_pct": 88,
-          "blue_pct": 48
-        },
-        {
-          "title": "🥊 ยก 3: ความเสี่ยงปอดอักเสบ (Pneumonia Risk)",
-          "verdict": "Dual นำเล็กน้อย (ไม่มี ICS)",
-          "red_pct": 45,
-          "blue_pct": 75
-        }
-      ],
-      "verdict_text": "ยาชีววัตถุในเด็กหอบหืดรุนแรง: Dupilumab ลดอาการกำเริบได้ดีที่สุด ส่วน Omalizumab เด่นเรื่องสมรรถภาพปอดและความปลอดภัย",
-      "punchline": "ยาชีววัตถุในเด็กหอบหืดรุนแรง: Dupilumab ลดอาการกำเริบได้ดีที่สุด ส่วน Omalizumab...",
       "bout_rank": 1,
       "is_main_event": true,
       "main_event_badge": "⭐ คู่เอก #1",
-      "is_ai_generated": false,
+      "is_ai_generated": true,
       "source_pmid": "43068078",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43068078/"
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43068078/",
+      "tab_label": "🫁 ศึกชีววัตถุเด็กหอบหืด",
+      "headline": "Dupilumab ดวลเดือด Omalizumab นัดชิงแชมป์หอบหืดรุนแรง",
+      "red_name": "Dupilumab",
+      "red_sub": "หมัดหนักลดอาการกำเริบ",
+      "blue_name": "Omalizumab",
+      "blue_sub": "ลูกเตะฟังก์ชันปอดเด่น",
+      "rounds": [
+        {
+          "title": "🥊 ยก 1: ปล่อยหมัดแย็บวัดระยะ",
+          "verdict": "Dupilumab ออกหมัดได้แม่นยำกว่าในการลดอัตรากำเริบ",
+          "evidence_math": "N=3,269 จาก 13 การศึกษา",
+          "red_pct": 85,
+          "blue_pct": 60
+        },
+        {
+          "title": "🥊 ยก 2: วงในแลกศอกสะท้านเวที",
+          "verdict": "Dupilumab ลด Exacerbation ดีกว่า Placebo และ Omalizumab",
+          "evidence_math": "RR 0.34 เมื่อเทียบ Placebo",
+          "red_pct": 90,
+          "blue_pct": 65
+        },
+        {
+          "title": "🥊 ยก 3: ยกตัดสินแชมป์ปลายยก",
+          "verdict": "Omalizumab โชว์ลูกเก๋าเรื่องสมรรถภาพปอดและความปลอดภัย",
+          "evidence_math": "RR 0.58 เมื่อเทียบ Omalizumab",
+          "red_pct": 88,
+          "blue_pct": 70
+        }
+      ],
+      "verdict_text": "ฟันธง รพ.เสิงสาง เลือก Dupilumab เมื่อเน้นลดหอบกำเริบ แต่ถ้าเน้นความปลอดภัยปอดต้อง Omalizumab",
+      "punchline": "Dupilumab คว้าแชมป์ลดหอบกำเริบ Omalizumab เด่นเรื่องความปลอดภัยปอด"
     },
     {
       "bout_id": "smoking_cessation",
       "track_id": "smoking_cessation",
-      "tab_label": "🚭 คลินิกฟ้าใส: Smoking Cessation",
-      "headline": "🚭 อ้างอิงล่าสุด (Addiction science & clinical practice • PMID 43104575): Extended Intervention for Tobacco Use (EXIT) for people experiencing homelessn...",
-      "red_name": "Varenicline / Cytisine",
-      "red_sub": "Partial Nicotinic Agonist",
-      "blue_name": "Bupropion + ชาหญ้าดอกขาว",
-      "blue_sub": "สูตรพร้อมใช้ในคลัง รพ.เสิงสาง",
-      "rounds": [
-        {
-          "title": "🥊 ยก 1: อัตราเลิกบุหรี่ต่อเนื่อง (Continuous Abstinence)",
-          "verdict": "กลุ่ม Partial Agonist นำเล็กน้อย",
-          "red_pct": 84,
-          "blue_pct": 68
-        },
-        {
-          "title": "🥊 ยก 2: คุมน้ำหนักตัว & ความอยากบุหรี่",
-          "verdict": "Bupropion เด่นเรื่องคุมน้ำหนักไม่ให้พุ่ง",
-          "red_pct": 55,
-          "blue_pct": 82
-        },
-        {
-          "title": "🥊 ยก 3: ความพร้อมเบิกจ่ายใน รพ.ชุมชน",
-          "verdict": "Bupropion + หญ้าดอกขาว พร้อมจ่ายทันที!",
-          "red_pct": 40,
-          "blue_pct": 90
-        }
-      ],
-      "verdict_text": "โครงการ EXIT จับมือเภสัชกรชุมชนให้ NRT ควบคู่โค้ชทางโทรศัพท์ ลุยช่วยผู้ไร้บ้านเลิกบุหรี่",
-      "punchline": "โครงการ EXIT จับมือเภสัชกรชุมชนให้ NRT ควบคู่โค้ชทางโทรศัพท์ ลุยช่วยผู้ไร้บ้านเล...",
       "bout_rank": 2,
       "is_main_event": true,
       "main_event_badge": "⭐ คู่เอก #2",
-      "is_ai_generated": false,
+      "is_ai_generated": true,
       "source_pmid": "43104575",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43104575/"
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43104575/",
+      "tab_label": "🚬 ศึก EXIT ผู้ไร้บ้าน",
+      "headline": "โครงการ EXIT ผนึกกำลังเภสัชชุมชนลุยศึกเลิกบุหรี่",
+      "red_name": "EXIT Program",
+      "red_sub": "NRT ยาว + โค้ชโทรศัพท์",
+      "blue_name": "Standard Care",
+      "blue_sub": "ดูแลตามมาตรฐานเดิม",
+      "rounds": [
+        {
+          "title": "🥊 ยก 1: เปิดฉากลุยกลุ่มเสี่ยงสูง",
+          "verdict": "ผู้ไร้บ้านสูบบุหรี่สูงถึง 70 เปอร์เซ็นต์ เจอศึกหนักเรื่องเข้าถึงยา",
+          "evidence_math": "N=150 ผู้เข้าร่วมวิจัย",
+          "red_pct": 80,
+          "blue_pct": 50
+        },
+        {
+          "title": "🥊 ยก 2: เดินหน้าออกอาวุธชุดใหญ่",
+          "verdict": "EXIT จัดเต็มแจก NRT นาน 6 เดือน พ่วงโค้ชประกบ 14 ครั้ง",
+          "evidence_math": "Two-arm RCT Protocol",
+          "red_pct": 85,
+          "blue_pct": 55
+        },
+        {
+          "title": "🥊 ยก 3: โค้งสุดท้ายวัดใจกรรมการ",
+          "verdict": "ลดอุปสรรคโครงสร้างสังคม เชื่อมต่อระบบร้านยาชุมชนสำเร็จ",
+          "evidence_math": "NCT07148232",
+          "red_pct": 90,
+          "blue_pct": 60
+        }
+      ],
+      "verdict_text": "ฟันธง รพ.เสิงสาง โมเดล EXIT เสริมพลังเภสัชกรช่วยผู้ไร้บ้านเลิกบุหรี่ได้ยั่งยืนขึ้น",
+      "punchline": "EXIT ผสาน NRT ยาวและโค้ชโทรศัพท์ ทะลายกำแพงเลิกบุหรี่ในผู้ไร้บ้าน"
     },
     {
       "bout_id": "schizophrenia_psych",
       "track_id": "schizophrenia_psych",
-      "tab_label": "🧠 จิตเภท: LAI vs Oral",
-      "headline": "🧠 อ้างอิงล่าสุด (CNS drugs • PMID 43097378): Antipsychotic Co-Initiation Versus Monotherapy Initiation for People with Acut...",
-      "red_name": "LAI Antipsychotic",
-      "red_sub": "ยาฉีดออกฤทธิ์เนิ่น 1–3 เดือน",
-      "blue_name": "Oral Antipsychotics",
-      "blue_sub": "ยากิน Risperidone / Olanzapine รายวัน",
-      "rounds": [
-        {
-          "title": "🥊 ยก 1: ป้องกัน Relapse & นอน รพ. ซ้ำ",
-          "verdict": "LAI ชนะขาด! (ลด Relapse 30–40%)",
-          "red_pct": 88,
-          "blue_pct": 42
-        },
-        {
-          "title": "🥊 ยก 2: Medication Adherence ในระยะยาว",
-          "verdict": "LAI ชนะใส ตัดปัญหาผู้ป่วยลืมกินยา",
-          "red_pct": 92,
-          "blue_pct": 38
-        },
-        {
-          "title": "🥊 ยก 3: ความยืดหยุ่นปรับขนาดยา & ราคายา",
-          "verdict": "ยากินปรับขนาดง่ายและต้นทุนต่อเม็ดถูกกว่า",
-          "red_pct": 45,
-          "blue_pct": 82
-        }
-      ],
-      "verdict_text": "การเริ่มยาต้านโรคจิตร่วมกัน 2 ตัว (Co-initiation) ในผู้ป่วยจิตเภทกำเริบ ช่วยเร่งการตอบสนองได้เร็วขึ้นโดยไม่เพิ่มผลข้างเคียงระยะสั้น",
-      "punchline": "การเริ่มยาต้านโรคจิตร่วมกัน 2 ตัว (Co-initiation) ในผู้ป่วยจิตเภทกำเริบ ช่วยเร่ง...",
       "bout_rank": 3,
       "is_main_event": true,
       "main_event_badge": "⭐ คู่เอก #3",
-      "is_ai_generated": false,
-      "source_pmid": "43097378",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43097378/"
+      "is_ai_generated": true,
+      "source_pmid": "42968118",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42968118/",
+      "tab_label": "🧠 ศึก INTENSIFY จิตเวช",
+      "headline": "INTENSIFY ดวลเดือดปรับยาขนานที่สามเร็วกว่าเดิม",
+      "red_name": "Early Intensified",
+      "red_sub": "ปรับยาขนานสามเร็วขึ้น",
+      "blue_name": "Treatment as Usual",
+      "blue_sub": "แนวทางรักษาปกติ",
+      "rounds": [
+        {
+          "title": "🥊 ยก 1: ระฆังดังเปิดเกมดื้อยา",
+          "verdict": "ผู้ป่วยจิตเวชไม่ตอบสนองยาลำดับแรกและสองคือโจทย์ใหญ่",
+          "evidence_math": "N=1,254 ผู้ป่วย",
+          "red_pct": 75,
+          "blue_pct": 60
+        },
+        {
+          "title": "🥊 ยก 2: แลกหมัดอุตลุดกลางเวที",
+          "verdict": "เร่งส่งยาลำดับสามเข้าประลองเร็วกว่าเดิมเพื่อตัดวงจรโรค",
+          "evidence_math": "ติดตามผล 6 สัปดาห์",
+          "red_pct": 82,
+          "blue_pct": 65
+        },
+        {
+          "title": "🥊 ยก 3: ปิดเกมด้วยหมัดน็อก",
+          "verdict": "วัดผลความคุ้มค่าและประโยชน์จากการปรับยาเฟสแรกเริ่ม",
+          "evidence_math": "Multicenter RCTs",
+          "red_pct": 85,
+          "blue_pct": 68
+        }
+      ],
+      "verdict_text": "ฟันธง รพ.เสิงสาง การปรับยาขนานที่สามเร็วขึ้นอาจเป็นทางออกผู้ป่วยจิตเวชดื้อยา",
+      "punchline": "INTENSIFY พิสูจน์หมัดด่วนปรับยาขนานสาม ช่วยผู้ป่วยจิตเวชดื้อยาได้ไวขึ้น"
     },
     {
       "bout_id": "trending_drug_trials",
@@ -135,37 +143,37 @@
       "is_ai_generated": true,
       "source_pmid": "43084787",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/43084787/",
-      "tab_label": "🥊 ดวลยาลดความดัน",
-      "headline": "ยาลดความดันซัดความเสี่ยงหัวใจร่วงกราวทุกพิกัด",
+      "tab_label": "🥊 ลดความดัน vs หัวใจ",
+      "headline": "ยาลดความดันคว่ำความเสี่ยงหัวใจได้ทุกเรต!",
       "red_name": "มุมแดง: ยาลดความดัน",
-      "red_sub": "อาวุธหลักลด SBP",
+      "red_sub": "Antihypertensive Rx",
       "blue_name": "มุมน้ำเงิน: กลุ่มเสี่ยงต่ำ",
-      "blue_sub": "5-year risk < 4%",
+      "blue_sub": "5-yr Risk < 4%",
       "rounds": [
         {
-          "title": "🥊 ยก 1: เปิดเกมบุก",
-          "verdict": "ลดความดัน 5 mmHg หมัดตรงเข้าเป้า",
-          "evidence_math": "Hazard ratio 0.90 ต่อ SBP 5 mmHg",
+          "title": "🥊 ยก 1: เปิดฉากสาดหมัดใส่ความเสี่ยง",
+          "verdict": "ออกหมัดแม่นยำทุกพิกัดความเสี่ยง",
+          "evidence_math": "N = 357,440 (51 trials)",
+          "red_pct": 88,
+          "blue_pct": 35
+        },
+        {
+          "title": "🥊 ยก 2: เดินหน้าลด SBP ต่อเนื่อง",
+          "verdict": "ลด SBP 5 mmHg คว้าชัยรวด",
+          "evidence_math": "Hazard ratio 0.90",
           "red_pct": 85,
-          "blue_pct": 45
-        },
-        {
-          "title": "🥊 ยก 2: ออกอาวุธต่อเนื่อง",
-          "verdict": "สכלความเสี่ยงได้ทั่วน่านฟ้าทุกกลุ่ม",
-          "evidence_math": "Meta-analysis จาก 51 การศึกษา",
-          "red_pct": 80,
-          "blue_pct": 50
-        },
-        {
-          "title": "🥊 ยก 3: ยกสุดท้ายน็อกเอาต์",
-          "verdict": "แม้ความเสี่ยงต่ำกว่า 4% ก็โดนสגด",
-          "evidence_math": "N = 357,440 ราย",
-          "red_pct": 90,
           "blue_pct": 40
+        },
+        {
+          "title": "🥊 ยก 3: อัดลำตัวกลุ่มเสี่ยงต่ำกว่า 4%",
+          "verdict": "ไม่เว้นแม้คนเสี่ยงน้อย ได้ประโยชน์ถ้วนหน้า",
+          "evidence_math": "5-year risk < 4%",
+          "red_pct": 90,
+          "blue_pct": 30
         }
       ],
-      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ยาลดความดันไม่ได้มีไว้แค่คนเสี่ยงสูง คนเสี่ยงต่ำก็ได้เฮ",
-      "punchline": "ยาลดความดันคุ้มค่าทุกพิกัดความเสี่ยง ลดหัวใจขาดเลือดได้จริง"
+      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ยาลดความดันไม่ใช่แค่คนเสี่ยงสูง คนเสี่ยงต่ำกว่า 4% ก็ควรได้ประโยชน์เช่นกัน",
+      "punchline": "ยาลดความดันลดความเสี่ยงหัวใจได้ทุกกลุ่ม แม้เสี่ยงต่ำกว่า 4%!"
     },
     {
       "bout_id": "ams_deprescribing",
@@ -176,37 +184,37 @@
       "is_ai_generated": true,
       "source_pmid": "43072838",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/43072838/",
-      "tab_label": "🥊 ดวลปอดอักเสบ",
-      "headline": "ศึกปอดอักเสบชุมชน ยาปฏิชีวนะสั้นหรือยาวดี",
+      "tab_label": "🥊 ปอดอักเสบ: สั้น vs ยาว",
+      "headline": "ศึกปอดอักเสบชุมชน: ปฏิชีวนะระยะสั้นหรือยาวดี?",
       "red_name": "มุมแดง: ยาระยะสั้น",
-      "red_sub": "แนวทางยุคใหม่",
+      "red_sub": "Short Course",
       "blue_name": "มุมน้ำเงิน: ยาระยะยาว",
-      "blue_sub": "สูตรดั้งเดิม",
+      "blue_sub": "Prolonged Course",
       "rounds": [
         {
-          "title": "🥊 ยก 1: ระฆังดังยกแรก",
-          "verdict": "ปอดอักเสบชุมชนปัญหากลุ่มใหญ่ทั่วโลก",
-          "evidence_math": "ประเมินอัตราเสียชีวิต 30 วัน",
-          "red_pct": 75,
+          "title": "🥊 ยก 1: ยกแรกเช็คความรุนแรงโรค",
+          "verdict": "วิเคราะห์ลึกถึงผู้ป่วย ICU",
+          "evidence_math": "Systematic review protocol",
+          "red_pct": 70,
           "blue_pct": 60
         },
         {
-          "title": "🥊 ยก 2: แลกหมัดเดือด",
-          "verdict": "ผู้ป่วย ICU และเคสหนักยังไร้ข้อสรุปชัดเจน",
-          "evidence_math": "Systematic review protocol",
-          "red_pct": 70,
-          "blue_pct": 65
+          "title": "🥊 ยก 2: วัดหมัดอัตราเสียชีวิต 30 วัน",
+          "verdict": "เทียบชัดกลุ่มรุนแรงและทั่วไป",
+          "evidence_math": "30-day mortality endpoint",
+          "red_pct": 75,
+          "blue_pct": 55
         },
         {
-          "title": "🥊 ยก 3: ปิดเกมวัดใจ",
-          "verdict": "เตรียมคัดกรองความรุนแรงให้แม่นยำขึ้น",
-          "evidence_math": "GRADE evaluation system",
+          "title": "🥊 ยก 3: ตัดสินด้วยความปลอดภัย AMS",
+          "verdict": "ลดเชื้อดื้อยาด้วยแนวทางที่แม่นยำ",
+          "evidence_math": "GRADE certainty assessment",
           "red_pct": 80,
-          "blue_pct": 55
+          "blue_pct": 50
         }
       ],
-      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: รอผลวิเคราะห์เจาะลึกความรุนแรงเพื่อความปลอดภัยสูงสุด",
-      "punchline": "ยาระยะสั้นมาแรง แต่เคสหนักใน ICU ต้องระวังเป็นพิเศษ"
+      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: รอผลสรุปชัดเจนเพื่อปรับใช้ยาระยะสั้นใน CAP รุนแรงอย่างปลอดภัย",
+      "punchline": "ส่องความต่างยาปฏิชีวนะสั้น vs ยาวในปอดอักเสบชุมชน"
     },
     {
       "bout_id": "clinical_pharmacy_practice",
@@ -217,37 +225,37 @@
       "is_ai_generated": true,
       "source_pmid": "43105197",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/43105197/",
-      "tab_label": "🥊 ดวลหัวใจล้มเหลว",
-      "headline": "โปรแกรมดูแลตนเองหัวใจล้มเหลว พยาบาลคุมเกม",
-      "red_name": "มุมแดง: โปรแกรมดูแลตนเอง",
-      "red_sub": "เน้นยา อาหาร วิถีชีวิต",
-      "blue_name": "มุมน้ำเงิน: การแพทย์ทั่วไป",
-      "blue_sub": "แนวทางเดิม",
+      "tab_label": "🥊 ดูแลหัวใจล้มเหลว",
+      "headline": "โปรแกรมดูแลตนเองหัวใจล้มเหลว: ใครคือแกนหลัก?",
+      "red_name": "มุมแดง: พยาบาลแกนนำ",
+      "red_sub": "Nurse-led Care",
+      "blue_name": "มุมน้ำเงิน: โครงสร้าง 8 ด้าน",
+      "blue_sub": "Self-care Content",
       "rounds": [
         {
-          "title": "🥊 ยก 1: เดินเกมเร็ว",
-          "verdict": "ผู้ป่วยหัวใจล้มเหลวต้องดูแลตัวเองอย่างเข้มข้น",
-          "evidence_math": "29 RCTs จาก 15 ประเทศ",
+          "title": "🥊 ยก 1: ปล่อยหมัดการศึกษาผู้ป่วย",
+          "verdict": "รวบรวม 29 RCTs จาก 15 ประเทศ",
+          "evidence_math": "N = 5,026",
+          "red_pct": 82,
+          "blue_pct": 48
+        },
+        {
+          "title": "🥊 ยก 2: เจาะลึกเนื้อหาการดูแลตนเอง",
+          "verdict": "เน้นย้ำเรื่องอาการ ยา และอาหาร",
+          "evidence_math": "8 core educational structures",
           "red_pct": 85,
-          "blue_pct": 50
-        },
-        {
-          "title": "🥊 ยก 2: ออกหมัดฮุก",
-          "verdict": "เน้น 8 โครงสร้างการศึกษาหลักคุมอาการ",
-          "evidence_math": "N = 5,026 ราย",
-          "red_pct": 80,
-          "blue_pct": 55
-        },
-        {
-          "title": "🥊 ยก 3: ยกตัดสิน",
-          "verdict": "พยาบาลเป็นแกนหลักขับเคลื่อนความสำเร็จ",
-          "evidence_math": "PRISMA guidelines review",
-          "red_pct": 90,
           "blue_pct": 45
+        },
+        {
+          "title": "🥊 ยก 3: ปิดเกมด้วยวิถีชีวิตผู้ป่วย",
+          "verdict": "ออกแบบโปรแกรมเฉพาะบุคคล",
+          "evidence_math": "Person-centred approach",
+          "red_pct": 80,
+          "blue_pct": 50
         }
       ],
-      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: โปรแกรมคุมอาหารและยาช่วยชีวิตผู้ป่วยหัวใจล้มเหลวได้จริง",
-      "punchline": "ปรับพฤติกรรม คุมยา อาหารเด็ด ขาดไม่ได้สำหรับผู้ป่วยหัวใจล้มเหลว"
+      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: หน้างานคลินิกหัวใจล้มเหลวต้องเน้นสอนยา อาหาร และอาการเตือนให้ชัดเจน",
+      "punchline": "เจาะลึก 8 องค์ประกอบดูแลหัวใจล้มเหลว N=5,026!"
     },
     {
       "bout_id": "drug_safety_adr",
@@ -256,39 +264,39 @@
       "is_main_event": false,
       "main_event_badge": "🥊 ไฮไลต์ #7",
       "is_ai_generated": true,
-      "source_pmid": "43093374",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43093374/",
-      "tab_label": "🥊 ดวลความปลอดภัย",
-      "headline": "ศึกอาสาสมัครสุขภาพดี Phase I ผลข้างเคียงวัดอย่างไร",
-      "red_name": "มุมแดง: ยาศึกษาระยะ 1",
-      "red_sub": "Investigational drug",
-      "blue_name": "มุมน้ำเงิน: ยาหลอก",
-      "blue_sub": "Placebo control",
+      "source_pmid": "43084151",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43084151/",
+      "tab_label": "🥊 พิษ Clozapine",
+      "headline": "พิษ Clozapine อันตรายถึงชีวิต! ICU ซัดไป 34%",
+      "red_name": "มุมแดง: เกินขนาดตั้งใจ",
+      "red_sub": "Intentional Overdose",
+      "blue_name": "มุมน้ำเงิน: การติดเชื้อ",
+      "blue_sub": "Infection/Inflammation",
       "rounds": [
         {
-          "title": "🥊 ยก 1: เชิงมวยคู่คี่",
-          "verdict": "อาการไม่พึงประสงค์อาจมาจากขั้นตอนวิจัย",
-          "evidence_math": "41 studies อาสาสมัครเกาหลี",
-          "red_pct": 70,
-          "blue_pct": 70
+          "title": "🥊 ยก 1: เปิดฉากซัดด้วยเคสรีพอร์ต",
+          "verdict": "วิเคราะห์ความปลอดภัยเข้มข้น",
+          "evidence_math": "100 case reports (87 studies)",
+          "red_pct": 85,
+          "blue_pct": 50
         },
         {
-          "title": "🥊 ยก 2: ออกอาวุธพัลวัน",
-          "verdict": "สถิติ TEAE ยังไม่ต่างจากกลุ่มยาหลอก",
-          "evidence_math": "Risk ratio 1.108 CI 0.885-1.388",
-          "red_pct": 75,
-          "blue_pct": 65
+          "title": "🥊 ยก 2: หมัดน็อกเข้า ICU",
+          "verdict": "ส่งต่อ ICU สูงถึง 34 เปอร์เซ็นต์",
+          "evidence_math": "34% ICU admission",
+          "red_pct": 90,
+          "blue_pct": 40
         },
         {
-          "title": "🥊 ยก 3: ระฆังหมดยก",
-          "verdict": "วิธีวิเคราะห์สถิติมีผลต่อผลลัพธ์ความปลอดภัย",
-          "evidence_math": "Random-effects analysis",
-          "red_pct": 65,
-          "blue_pct": 75
+          "title": "🥊 ยก 3: สรุปมุมสาเหตุพิษยา",
+          "verdict": "เกินขนาดครองแชมป์ 35% ตามด้วยติดเชื้อ 22%",
+          "evidence_math": "Intentional 35% / Infection 22%",
+          "red_pct": 88,
+          "blue_pct": 45
         }
       ],
-      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ข้อมูลความปลอดภัยระยะที่ 1 ต้องมองให้ลึกถึงวิธีวิเคราะห์",
-      "punchline": "ผลข้างเคียงระยะที่ 1 ต้องระวังเรื่องวิธีทางสถิติและกลุ่มควบคุม"
+      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: เฝ้าระวังระดับยาและอาการติดเชื้อในผู้ป่วยจิตเวชที่ใช้ Clozapine อย่างใกล้ชิด",
+      "punchline": "พิษ Clozapine ซัดเข้า ICU 34%! ระวังทั้งเกินขนาดและติดเชื้อ"
     }
   ],
   "tracks": {
@@ -410,60 +418,60 @@
     ],
     "schizophrenia_psych": [
       {
-        "pmid": "43097378",
+        "pmid": "42968118",
         "track_id": "schizophrenia_psych",
-        "title": "Antipsychotic Co-Initiation Versus Monotherapy Initiation for People with Acute/Exacerbated Schizophrenia Spectrum Disorders: A Systematic Review and Meta-analysis of Randomized Controlled Trials.",
-        "journal": "CNS drugs",
-        "pub_date": "2026 Nov",
-        "doi": "10.1007/s40263-026-01337-1",
-        "pmc_id": "PMC9630158",
-        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9630158/",
+        "title": "INTENSIFY-a randomized, controlled trial to investigate the effect of an early intensified pharmacological treatment for major psychiatric disorders after treatment failure in the current episode: a study protocol.",
+        "journal": "Trials",
+        "pub_date": "2026 Aug",
+        "doi": "10.1186/s13063-026-09861-7",
+        "pmc_id": "PMC13725940",
+        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13725940/",
         "has_free_fulltext": true,
-        "extracted_n": null,
-        "abstract": "BACKGROUND AND OBJECTIVE: Antipsychotic co-initiation is sometimes used in schizophrenia spectrum disorders to expedite treatment response, although its use remains controversial due to mixed evidence. We conducted a systematic review and meta-analysis of randomized controlled trials to evaluate the benefits and harms of antipsychotic co-initiation.\n\nMETHODS: We searched the databases MEDLINE, PsycINFO, Embase, and Cochrane Central Register of Controlled Trials from inception to 25 March, 2026, for randomized controlled trials comparing antipsychotic co-initiation with antipsychotic monotherapy initiation in people with acute/exacerbated schizophrenia spectrum disorders. All antipsychotic combinations were eligible. Trials were excluded if antipsychotics were initiated more than 1 week apart. Review phases were conducted in duplicate. Random-effects meta-analyses calculated standardized mean differences and risk ratios (RRs) with 95% confidence intervals (CIs). Absolute effects were estimated using mean differences and the monotherapy group event rate as the baseline risk. Risk of bias was assessed using the Cochrane Risk-of-Bias Tool 2 and certainty of evidence was evaluated using the Grading of Recommendations, Assessment, Development, and Evaluation (GRADE) framework.\n\nRESULTS: Fifteen randomized controlled trials (1937 inpatients, mean age = 32.3 ± 5.6 years, male = 61%) testing 14 antipsychotic combinations over a mean of 10 weeks (range = 1-35) were included. Compared with monotherapy initiation, antipsychotic co-initiation likely improves treatment response (RR = 1.28, 95% CI 1.11, 1.48; moderate certainty), with effects observed as early as 1 week and greater benefits among people with lower symptom severity and those receiving first-generation combinations. Antipsychotic co-initiation may slightly reduce total symptoms (standardized mean difference = - 0.35, 95% CI - 0.71, 0.00) and negative symptoms (standardized mean difference = - 0.55, 95% CI - 1.08, - 0.02; both low certainty). There was little to no evidence of benefit for other efficacy outcomes, including positive symptoms, depressive symptoms, quality of life, and global illness severity (very low to moderate certainty). Antipsychotic co-initiation may not increase adverse effects (RR = 0.97, 95% CI 0.87, 1.09), serious adverse effects (RR = 1.51, 95% CI 0.50, 4.53), or any of the specific side effects examined, including extrapyramidal symptoms, anxiety, constipation, sialorrhea, fatigue, or weight gain (all low certainty). Antipsychotic co-initiation may not affect benzodiazepine (RR = 1.05, 95% CI 0.95, 1.15) or anticholinergic co-use (RR = 0.97, 95% CI 0.76, 1.23; both low certainty). All-cause discontinuation was similar between groups (RR = 0.96, 95% CI 0.81, 1.13; moderate certainty), as were specific-cause discontinuation rates (low-to-moderate certainty). Overall, 28% of participants did not complete the trials.\n\nCONCLUSIONS: Compared with monotherapy initiation, there is moderate certainty evidence that antipsychotic co-initiation improves treatment response in acute/exacerbated schizophrenia spectrum disorders without increasing short-term discontinuation. However, its impact on other outcomes remains less certain and with effect sizes that may not be clinically relevant. Evidence certainty was frequently downgraded due to the risk of bias from missing data and imprecision, therefore, adequately powered trials with improved retention strategies are needed.",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43097378/",
-        "evidence_badge": "📚 Systematic Review & Meta-Analysis",
+        "extracted_n": 1254,
+        "abstract": "BACKGROUND: Schizophrenia, bipolar depression and major depressive disorders collectively affect over 10 million people across the European Union and are associated with annual healthcare and societal costs of more than 600 billion euros. When diagnosed, patients are usually prescribed psychotropic medication. A substantial proportion of patients insufficiently responds to first- and second-line treatments, which is termed as treatment resistance. While third-line treatments are relatively effective in TR conditions, it remains unclear whether providing these treatments in an earlier phase provides benefits.\n\nMETHODS: INTENSIFY consists of three international, multicenter, controlled, randomized, open-label trials, with a treatment duration of 6 weeks. After failure of a first-line treatment in the current episode, 1254 participants will be recruited by at least 16 sites and randomized to either a third-line treatment (early intensified pharmacological treatment) or treatment as usual (standard second-line treatment). Adult participants (age ≥ 18yrs) with a diagnosis of schizophrenia, schizoaffective disorder or schizophreniform disorder, major depressive disorder, or bipolar depression are eligible after a treatment failure in the current episode due to lack of efficacy. The primary objective is to compare change in symptom severity after 6 weeks. The secondary objective is to compare the two treatment arms on changes of severity symptoms, cognitive function, quality of life, functional measures, digital mental health markers, side effects and concomitant medication. ANCOVA analyses will be performed.\n\nDISCUSSION: Should the current study show clinical evidence that the use of third-line treatment is efficacious and safe earlier to treat severe mental illness, the results could impact treatment guidelines in due course. In addition, the study will contribute to the identification of clinical, digital and blood-based markers that are associated with treatment response to early and intensified treatments.\n\nTRIAL REGISTRATION: The trials are registered in www.\n\nCLINICALTRIALS: gov under numbers NCT05603104 (merged study protocol; study center in Israel) and under the numbers for the split protocols NCT05958875 (SZ), NCT05973786 (BD) and NCT05973851 (MDD) for the EU and UK sites. The study is registered in the Australian and New Zealand Clinical Trials Registry under Registration number ACTRN12625000327482 (SZ), ACTRN12625000328471 (BD) and ACTRN12625000329460 (MDD). Registered on April 17, 2025.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42968118/",
+        "evidence_badge": "👥 N=1,254 (RCT)",
         "formulary_badge": "📋 แนวทางบริบาลเภสัชกรรมคลินิก",
         "formulary_tier": "CLINICAL_PROTOCOL",
         "rx_sentinel_alert": "Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome",
         "bi_hq_note": "ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน",
-        "impact_score": 75,
-        "discovery_window_days": 7,
-        "impact_badge": "🔥 Impact 75/100",
-        "thai_takeaway": "การเริ่มยาต้านโรคจิตร่วมกัน 2 ตัว (Co-initiation) ในผู้ป่วยจิตเภทกำเริบ ช่วยเร่งการตอบสนองได้เร็วขึ้นโดยไม่เพิ่มผลข้างเคียงระยะสั้น",
-        "soeng_sang_action": "พิจารณาใช้ยาต้านโรคจิตร่วมกันเฉพาะกรณีผู้ป่วยจิตเภทกำเริบรุนแรงที่ต้องการผลเร่งด่วน ภายใต้การติดตามผลข้างเคียงอย่างใกล้ชิด",
+        "impact_score": 69,
+        "discovery_window_days": 30,
+        "impact_badge": "📊 Score 69/100",
+        "thai_takeaway": "โครงการวิจัย INTENSIFY เปรียบเทียบการปรับใช้ยาขนานที่สามเร็วขึ้นเทียบกับแนวทางปกติในผู้ป่วยจิตเวชดื้อยา",
         "key_metrics": [
-          "Moderate certainty evidence",
-          "Treatment response ดีขึ้น (RR = 1.28, 95% CI 1.11-1.48) โดยไม่เพิ่ม ADR หรือการหยุดยา"
-        ]
+          "N = 1,254 ผู้ป่วย",
+          "ระยะเวลาติดตามการรักษา 6 สัปดาห์"
+        ],
+        "soeng_sang_action": "ติดตามผลการศึกษา INTENSIFY เพื่อพิจารณาปรับแนวทางการดูแลผู้ป่วยจิตเวชดื้อยาในอนาคต"
       },
       {
-        "pmid": "43084151",
+        "pmid": "43003672",
         "track_id": "schizophrenia_psych",
-        "title": "Clozapine Intoxication: What Can We Learn from Case Reports? A Systematic Review.",
-        "journal": "Drugs - real world outcomes",
+        "title": "Glucagon-like peptide-1 receptor agonists in schizophrenia spectrum disorders: A systematic review and meta-analysis of efficacy, safety and mental health outcomes.",
+        "journal": "British journal of clinical pharmacology",
         "pub_date": "2026 Nov",
-        "doi": "10.1007/s40801-026-00600-7",
-        "pmc_id": "PMC5509641",
-        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5509641/",
-        "has_free_fulltext": true,
-        "extracted_n": null,
-        "abstract": "BACKGROUND: Clozapine remains the gold standard for treatment resistant schizophrenia; however, the complex pharmacokinetic and pharmacodynamic properties makes clozapine susceptible to interactions and thus increase the risk of intoxications.\n\nOBJECTIVE: By reviewing published case reports on acute clozapine intoxications, we aimed to identify clinical scenarios, risk factors and trajectory outcomes, to recommend potentially preventable measures.\n\nMETHOD: We systematically searched PubMed and Embase and included all published articles describing cases with acute intoxication in adults (18-64 years) by using the ICD-10 definition of acute intoxication. Furthermore, a description of increases in clozapine dose or plasma levels should be evident (or suspected) for inclusion. Case reports were categorized exclusively in one of the following groups: 'drug-drug interactions', 'intentional overdose', 'infection/inflammation', 'smoking cessation', 'unintentional overdose' and 'other'.\n\nRESULTS: Eighty-seven studies were included, resulting in 100 case reports. The largest group was intentional overdose with 35 cases (35.0%), followed by infection/inflammation 22 (22.0%), drug-drug interactions 18 (18.0%), other 13 (13.0%), smoking cessation 8 (8.0%) and lastly unintentional overdose 4 (4.0%). Overall, 34 cases (34.0%) required intensive care while 35 (35.0%) required medical hospitalization (non-intensive care). Two cases had a fatal outcome. Maximum survived clozapine plasma level was 9476 ng/mL and the highest survived ingested dose was 12.5 g. The most common intoxication symptoms were sedation, confusion and tachycardia.\n\nCONCLUSIONS: The major finding of this review is that clozapine-induced intoxications can be life-threatening, illustrated by 2 fatal cases and 34 cases (34.0%) receiving treatment in an intensive care unit. This points out that clozapine intoxications should be taken seriously, and preventable measures should be taken whenever possible.",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43084151/",
-        "evidence_badge": "📚 7 Studies (SR/MA)",
-        "formulary_badge": "🟢 มีในคลังยา รพ.เสิงสาง",
-        "formulary_tier": "IN_FORMULARY",
+        "doi": "10.1002/bcp.70892",
+        "pmc_id": "",
+        "pmc_url": "",
+        "has_free_fulltext": false,
+        "extracted_n": 446,
+        "abstract": "AIMS: The purpose of this study is to evaluate efficacy, safety and mental-health outcomes of glucagon-like peptide-1 (GLP-1) receptor agonists in adults with overweight or obesity and antipsychotic-treated schizophrenia-spectrum disorders.\n\nMETHODS: PubMed/MEDLINE, Embase, PsycINFO, CENTRAL, Virtual Health Library (VHL) (Biblioteca Virtual em Saúde, BVS), Scopus, Web of Science and trial registries were searched on 28 August 2026. Random-effects models pooled mean difference (MD) or standardized mean difference (SMD) with 95% Wald intervals; Hartung-Knapp-Sidik-Jonkman (HKSJ) intervals were computed in parallel. Missing change-score SDs were imputed at r = 0.50 (sensitivity r = 0.25 and 0.75). Binary safety outcomes used Mantel-Haenszel risk ratios with a 0.5 continuity correction for zero cells.\n\nRESULTS: Six trials (n = 446) were pooled; three (n = 102) informed the primary outcome. The primary outcome of total symptom severity was imprecise (SMD - 0.21, 95% CI -0.60 to 0.19; HKSJ -1.02 to 0.61). Functioning, Alcohol Use Disorders Identification Test (AUDIT), Schizophrenia Quality of Life Scale (SQLS) and Brief Assessment of Cognition in Schizophrenia (BACS) were likewise imprecise; all intervals included the null. Secondary mental-health analyses were exploratory and unadjusted for multiplicity. Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) reduced body weight (MD - 7.42 kg, -11.52 to -3.33; I2 = 94%), body mass index (BMI, -2.77 kg m-2), waist circumference (-5.53 cm) and HbA1c (-0.36%). Gastrointestinal events were more frequent; serious adverse events were not. Weight heterogeneity tracked agent, dose, duration and antipsychotic background.\n\nCONCLUSIONS: GLP-1 RAs were associated with improvements in cardiometabolic measures over 12-36 weeks, although certainty for body weight was limited by heterogeneity and risk of bias. Mental-health estimates were imprecise and did not allow a clear conclusion regarding benefit or harm. Cardiovascular events were not assessed, and no conclusions can be drawn regarding cardiovascular outcomes in this population.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43003672/",
+        "evidence_badge": "📚 6 Studies (SR/MA) • 👥 N=446",
+        "formulary_badge": "📋 แนวทางบริบาลเภสัชกรรมคลินิก",
+        "formulary_tier": "CLINICAL_PROTOCOL",
         "rx_sentinel_alert": "Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome",
         "bi_hq_note": "ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน",
-        "impact_score": 72,
-        "discovery_window_days": 7,
-        "impact_badge": "🔥 Impact 72/100",
-        "thai_takeaway": "พิษจากยาClozapineอันตรายถึงชีวิต! พบเข้ารับการรักษาใน ICU สูงถึง 34% ส่วนใหญ่เกิดจากจงใจเกินขนาดและการติดเชื้อ",
-        "soeng_sang_action": "เฝ้าระวัง Drug Interaction และระดับยา Clozapine ในผู้ป่วยที่มีการติดเชื้อ สูบบุหรี่ลดลง หรือได้รับยาอื่นร่วมด้วยเพื่อป้องกันพิษ",
+        "impact_score": 69,
+        "discovery_window_days": 30,
+        "impact_badge": "📊 Score 69/100",
+        "thai_takeaway": "GLP-1 RAs ช่วยลดน้ำหนักและ improve เมตาบولิกในผู้ป่วยจิตเวชที่ได้รับยาลดอาการทางจิต แต่วิเคราะห์ผลด้านอาการทางจิตยังไม่ชัดเจน",
         "key_metrics": [
-          "100 case reports จาก 87 การศึกษา",
-          "34% ต้องเข้า ICU, เสียชีวิต 2 ราย, สาเหตุหลักจากการตั้งใจเกินขนาด (35%) และการติดเชื้อ/อักเสบ (22%)"
-        ]
+          "N = 446 (จาก 6 งานวิจัย)",
+          "ลดน้ำหนักได้เฉลี่ย 7.42 กก. และ HbA1c ลดลง 0.36%"
+        ],
+        "soeng_sang_action": "พิจารณาใช้ GLP-1 RAs เป็นทางเลือกเสริมเพื่อจัดการปัญหา Metabolic syndrome จากยา antipsychotics ควบคู่กับการเฝ้าระวังผลข้างเคียงทาง GI"
       }
     ],
     "trending_drug_trials": [
@@ -612,6 +620,34 @@
     ],
     "drug_safety_adr": [
       {
+        "pmid": "43084151",
+        "track_id": "drug_safety_adr",
+        "title": "Clozapine Intoxication: What Can We Learn from Case Reports? A Systematic Review.",
+        "journal": "Drugs - real world outcomes",
+        "pub_date": "2026 Nov",
+        "doi": "10.1007/s40801-026-00600-7",
+        "pmc_id": "PMC5509641",
+        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5509641/",
+        "has_free_fulltext": true,
+        "extracted_n": null,
+        "abstract": "BACKGROUND: Clozapine remains the gold standard for treatment resistant schizophrenia; however, the complex pharmacokinetic and pharmacodynamic properties makes clozapine susceptible to interactions and thus increase the risk of intoxications.\n\nOBJECTIVE: By reviewing published case reports on acute clozapine intoxications, we aimed to identify clinical scenarios, risk factors and trajectory outcomes, to recommend potentially preventable measures.\n\nMETHOD: We systematically searched PubMed and Embase and included all published articles describing cases with acute intoxication in adults (18-64 years) by using the ICD-10 definition of acute intoxication. Furthermore, a description of increases in clozapine dose or plasma levels should be evident (or suspected) for inclusion. Case reports were categorized exclusively in one of the following groups: 'drug-drug interactions', 'intentional overdose', 'infection/inflammation', 'smoking cessation', 'unintentional overdose' and 'other'.\n\nRESULTS: Eighty-seven studies were included, resulting in 100 case reports. The largest group was intentional overdose with 35 cases (35.0%), followed by infection/inflammation 22 (22.0%), drug-drug interactions 18 (18.0%), other 13 (13.0%), smoking cessation 8 (8.0%) and lastly unintentional overdose 4 (4.0%). Overall, 34 cases (34.0%) required intensive care while 35 (35.0%) required medical hospitalization (non-intensive care). Two cases had a fatal outcome. Maximum survived clozapine plasma level was 9476 ng/mL and the highest survived ingested dose was 12.5 g. The most common intoxication symptoms were sedation, confusion and tachycardia.\n\nCONCLUSIONS: The major finding of this review is that clozapine-induced intoxications can be life-threatening, illustrated by 2 fatal cases and 34 cases (34.0%) receiving treatment in an intensive care unit. This points out that clozapine intoxications should be taken seriously, and preventable measures should be taken whenever possible.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43084151/",
+        "evidence_badge": "📚 7 Studies (SR/MA)",
+        "formulary_badge": "🟢 มีในคลังยา รพ.เสิงสาง",
+        "formulary_tier": "IN_FORMULARY",
+        "rx_sentinel_alert": "Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome",
+        "bi_hq_note": "การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล",
+        "impact_score": 72,
+        "discovery_window_days": 7,
+        "impact_badge": "🔥 Impact 72/100",
+        "thai_takeaway": "พิษจากยาClozapineอันตรายถึงชีวิต! พบเข้ารับการรักษาใน ICU สูงถึง 34% ส่วนใหญ่เกิดจากจงใจเกินขนาดและการติดเชื้อ",
+        "soeng_sang_action": "เฝ้าระวัง Drug Interaction และระดับยา Clozapine ในผู้ป่วยที่มีการติดเชื้อ สูบบุหรี่ลดลง หรือได้รับยาอื่นร่วมด้วยเพื่อป้องกันพิษ",
+        "key_metrics": [
+          "100 case reports จาก 87 การศึกษา",
+          "34% ต้องเข้า ICU, เสียชีวิต 2 ราย, สาเหตุหลักจากการตั้งใจเกินขนาด (35%) และการติดเชื้อ/อักเสบ (22%)"
+        ]
+      },
+      {
         "pmid": "43093374",
         "track_id": "drug_safety_adr",
         "title": "Comparative Adverse-Event Risk in Placebo-Controlled Phase I Trials: A Systematic Review and Meta-Analysis in Healthy Korean Participants.",
@@ -637,34 +673,6 @@
         "key_metrics": [
           "41 studies (อาสาสมัครสุขภาพดีชาวเกาหลี)",
           "Prespecified risk ratio ของ TEAE เท่ากับ 1.108 (95% CI 0.885-1.388) ไม่แตกต่างอย่างมีนัยสำคัญทางสถิติ"
-        ]
-      },
-      {
-        "pmid": "43103180",
-        "track_id": "drug_safety_adr",
-        "title": "Histology-specific immune toxicity patterns of checkpoint inhibitors in thymic epithelial tumours: A systematic review, meta-analysis, and pharmacovigilance study.",
-        "journal": "Lung cancer (Amsterdam, Netherlands)",
-        "pub_date": "2026 Nov",
-        "doi": "10.1016/j.lungcan.2026.109696",
-        "pmc_id": "",
-        "pmc_url": "",
-        "has_free_fulltext": false,
-        "extracted_n": 797,
-        "abstract": "BACKGROUND: With the growing use of immune checkpoint inhibitors (ICIs) in thymic epithelial tumours (TETs), immune-related adverse events (irAEs) have emerged as a critical safety concern in this rare malignancy. This study aimed to quantify irAE incidence and organ-specific patterns across TET subtypes through meta-analysis and to characterise real-world toxicity signals using pharmacovigilance data.\n\nMETHODS: We systematically searched PubMed, Embase, Web of Science, and the Cochrane Library for studies on ICI-based therapy in TETs. Data from eligible studies were pooled for meta-analysis. Additionally, a disproportionality analysis of ICI-associated toxicities was conducted using the FDA Adverse Event Reporting System (FAERS) database.\n\nRESULTS: Twenty-six studies (797 patients) were analysed. Pooled all-grade irAE incidence was 57.7 % (95 % CI 40.7-73.0 %); grade ≥ 3 events occurred in 14.5 %. Severe irAEs were markedly more frequent in thymoma than thymic carcinoma (49.1 % vs. 10.2 %), with a predominant cardiac-neuromuscular clustering pattern (myositis 33.3 %, myocarditis 28.0 %, myasthenia gravis 12.0 %) and frequent thyroid dysfunction (27.8 %), whereas thymic carcinoma showed a more diffuse and generally less severe toxicity profile. FAERS data revealed a higher fatal proportion among reported irAE cases (26.1 %) versus prospective cohorts (0.1 %), underscoring a potential gap between real-world and trial-reported fatality.Disproportionality analysis further identified elevated cardiac and neuromuscular toxicity signals in TETs compared with non-TET malignancies. Median irAE onset was 16 days.\n\nCONCLUSIONS: TETs exhibit histology-specific irAE profiles characterised by early onset and high severity. The marked gap between real-world and trial-reported fatality rates suggests that current prospective data may underestimate the true risk. These findings support protocolised cardiac and neuromuscular monitoring from the first treatment cycle, with risk stratification by histological subtype.",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43103180/",
-        "evidence_badge": "📚 6 Studies (SR/MA) • 👥 N=797",
-        "formulary_badge": "📋 แนวทางบริบาลเภสัชกรรมคลินิก",
-        "formulary_tier": "CLINICAL_PROTOCOL",
-        "rx_sentinel_alert": "ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช",
-        "bi_hq_note": "การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล",
-        "impact_score": 64,
-        "discovery_window_days": 7,
-        "impact_badge": "📊 Score 64/100",
-        "thai_takeaway": "เนื้องอกต่อมไทม์มัส (TETs) ที่รักษาด้วยภูมิคุ้มกันบำบัด (ICIs) เกิดพิษต่อระบบภูมิคุ้มกันสูงและรุนแรง โดยเฉพาะชนิด Thymoma",
-        "soeng_sang_action": "เฝ้าระวังและคัดกรองอาการทางหัวใจและระบบประสาท (Myositis, Myocarditis, MG) ตั้งแต่เข็มแรกในผู้ป่วย TETs ที่ได้ ICI",
-        "key_metrics": [
-          "N = 797 (6 studies/meta-analysis)",
-          "All-grade irAEs 57.7%, ความรุนแรงสูงใน Thymoma (49.1% vs 10.2% ใน Thymic carcinoma) เด่นเรื่องกล้ามเนื้อหัวใจและระบบประสาท"
         ]
       }
     ],

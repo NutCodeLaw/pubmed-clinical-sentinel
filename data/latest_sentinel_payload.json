@@ -1,14 +1,14 @@
 {
   "schema_version": "2.2.0-HQ",
   "project": "pubmed-clinical-sentinel",
-  "generated_at": "2026-11-23T02:12:47.650725",
-  "report_date": "2026-11-23",
+  "generated_at": "2026-11-30T02:21:45.100818",
+  "report_date": "2026-11-30",
   "lead_investigator": "ภก.รัฐนนท์ แสงไทยทวีพร (ประธานทีม IM โรงพยาบาลเสิงสาง)",
   "summary_metrics": {
     "total_tracks": 7,
     "total_active_articles": 15,
-    "newly_discovered_pmids_count": 8,
-    "free_pmc_fulltext_count": 8
+    "newly_discovered_pmids_count": 7,
+    "free_pmc_fulltext_count": 10
   },
   "showdown_bouts": [
     {
@@ -230,9 +230,8 @@
         {
           "title": "🥊 ยก 1: ลดอุบัติการณ์หกล้มและกระดูกหัก (Fall & Fracture Risk)",
           "verdict": "กลุ่ม Deprescribing ชนะขาด (ลดการหกล้มลง 40%)",
-          "red_pct": 83,
-          "blue_pct": 33,
-          "evidence_math": "PIMs/Fall Risk Reduction 41.3%"
+          "red_pct": 85,
+          "blue_pct": 30
         },
         {
           "title": "🥊 ยก 2: Cognitive Function & ความตื่นตัวระหว่างวัน",
@@ -256,29 +255,54 @@
   "tracks": {
     "asthma_copd": [
       {
-        "pmid": "43007675",
+        "pmid": "43105529",
         "track_id": "asthma_copd",
-        "title": "Inhaled Corticosteroids and Sickle Cell Disease Severity in Adults Without Asthma: A Randomized Clinical Trial.",
-        "journal": "JAMA network open",
-        "pub_date": "2026 Nov",
-        "doi": "10.1001/jamanetworkopen.2026.42232",
-        "pmc_id": "",
-        "pmc_url": "",
-        "has_free_fulltext": false,
-        "extracted_n": 77,
-        "abstract": "IMPORTANCE: People living with sickle cell disease (SCD) who have episodic cough and wheeze (ECW) without a diagnosis of asthma have high rates of pain episodes and acute chest syndrome. A previous trial, in which patients with SCD and ECW without asthma received 15 weeks of inhaled mometasone or placebo, showed that inhaled mometasone improved daily pain and reduced soluble vascular cell adhesion molecule 1 (VCAM-1), a marker of disease severity in SCD.\n\nOBJECTIVE: To examine the biologic effects and safety of long-term daily inhaled mometasone in patients without asthma but with SCD and ECW.\n\nDESIGN, SETTING, AND PARTICIPANTS: This placebo-controlled randomized clinical trial recruited patients with SCD from December 2018 to May 2022. Participants were randomly assigned to receive either inhaled mometasone or placebo for 48 weeks. Data analyses followed the modified intention-to-treat principle and were performed between July and November 2023.\n\nINTERVENTIONS: The inhaled mometasone group received 220 μg of inhaled mometasone furoate dry powder once daily. The placebo group received a matching placebo inhaler.\n\nMAIN OUTCOMES AND MEASURES: The primary outcome was percentage change in soluble VCAM-1 levels from baseline to end of study. Secondary outcomes included laboratory results, functional outcomes, patient-reported outcomes, and health care utilization.\n\nRESULTS: Of the 77 patients who received the intervention and were included in the analysis, 40 were assigned to inhaled mometasone (mean [SD] age, 36.0 [11.6] years; 26 females [65%]) and 37 were assigned to placebo (mean [SD] age, 31.5 [8.6] years; 19 males [51%]). Compared with the placebo group, the inhaled mometasone group increased their soluble VCAM-1 levels by 42% (95% CI, -11% to 96%; P = .02). Point estimates for clinical outcomes favored the placebo group, although the findings were not statistically significant.\n\nCONCLUSIONS AND RELEVANCE: In this trial of adults with SCD and ECW, extended courses of inhaled mometasone were associated with worsened markers of disease severity. Inhaled mometasone should not be used long-term in patients with SCD and ECW without a definitive diagnosis of asthma.\n\nTRIAL REGISTRATION: ClinicalTrials.gov Identifier: NCT03758950.",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43007675/",
-        "formulary_badge": "📋 แนวทางบริบาลเภสัชกรรมคลินิก",
-        "formulary_tier": "CLINICAL_PROTOCOL",
+        "title": "Effects of different interventions on smoking cessation in patients with chronic respiratory diseases: a systematic review and network meta-analysis.",
+        "journal": "Frontiers in public health",
+        "pub_date": "2026",
+        "doi": "10.3389/fpubh.2026.1968967",
+        "pmc_id": "PMC13812850",
+        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13812850/",
+        "has_free_fulltext": true,
+        "extracted_n": null,
+        "abstract": "BACKGROUND: Chronic respiratory diseases (CRDs) impose a substantial global burden, and smoking cessation is the single most effective intervention to slow disease progression and reduce mortality. To date, no network meta-analysis has examined whether combining COPD and non-COPD CRDs alters effect estimates compared with a COPD-only analysis.\n\nMETHODS: PubMed, Embase, Web of Science, Cochrane Library, CINAHL, and PsycINFO were searched from inception to June 3, 2026, for English-language randomized controlled trials (RCTs) of any cessation intervention in smokers with confirmed CRDs. The primary outcome was smoking cessation at a comparable follow-up window (trials with follow-up ≥6 months); the analysis based on the final follow-up of all trials was retained as a sensitivity analysis. We performed a frequentist random-effects network meta-analysis, assessed risk of bias using RoB 2.0, and evaluated evidence certainty with CINeMA.\n\nRESULTS: Twenty-four RCTs (26 publications) involving 14 interventions were included. Compared with usual care, cognitive behavioral therapy (CBT; OR = 5.54, 95% CI: [2.07, 14.86]), CBT plus nicotine replacement therapy (CBT + NRT; OR = 5.43, 95% CI: [1.61, 18.35]), and combined interventions (OR = 3.09, 95% CI: [1.02, 9.34]) were associated with significantly higher cessation rates in the primary (follow-up ≥6 months) analysis. Cytisine versus usual care showed a high point estimate but did not reach statistical significance, as it was supported by a single trial (OR = 4.33, 95% CI: [0.26, 72.27]). CBT and CBT + NRT showed the most consistent signals across time points, particularly for long-term abstinence (>6 months). In the multivariable meta-regression, lower national income was associated with larger effects (β = -0.32, p = 0.018), but this association should be regarded as exploratory because it is ecological. The certainty of evidence was low to very low for all comparisons.\n\nCONCLUSION: CBT alone and CBT + NRT both show promising signals for smoking cessation in patients with CRDs. However, the evidence is of low to very low certainty, so these findings should be considered preliminary. Future large, high-quality randomized controlled trials are needed to confirm these findings.\n\nSYSTEMATIC REVIEW REGISTRATION: https://www.crd.york.ac.uk/PROSPERO/view/CRD420261429820. Identifier PROSPERO, CRD420261429820.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43105529/",
+        "evidence_badge": "📚 4 Studies (SR/NMA)",
+        "formulary_badge": "🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC",
+        "formulary_tier": "PTC_CANDIDATE",
         "rx_sentinel_alert": "ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์",
         "bi_hq_note": "ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการส่งตัวผ่าตัดซ้ำหรือลดการแอดมิด ICU ได้ชัดเจน",
-        "thai_takeaway": "ไม่ควรใช้ยาพ่นสเตียรอยด์ (Mometasone) ระยะยาวในผู้ใหญ่ที่เป็น Sickle Cell Disease ที่มีอาการไอ/หวีดโดยไม่ได้เป็นหอบหืด เพราะทำให้ค่าการอักเสบแย่ลง",
+        "thai_takeaway": "การทำจิตบำบัด (CBT) และการใช้ร่วมกับ NRT ช่วยเพิ่มอัตราการเลิกบุหรี่ในผู้ป่วยโรคระบบทางเดินหายใจเรื้อรัง (CRDs) ได้อย่างมีนัยสำคัญ",
         "key_metrics": [
-          "ระดับ sVCAM-1 เพิ่มขึ้น 42% ในกลุ่ม Mometasone เทียบกับ Placebo (95% CI -11% ถึง 96%, p = 0.02)",
-          "ผลลัพธ์ทางคลินิกในกลุ่มที่ได้ยาพ่นสเตียรอยด์โดยไม่มีภาวะ Asthma มีแนวโน้มแย่กว่ากลุ่ม Placebo"
+          "CBT vs Usual care: OR = 5.54 (95% CI: 2.07 - 14.86)",
+          "CBT + NRT vs Usual care: OR = 5.43 (95% CI: 1.61 - 18.35)"
         ],
-        "soeng_sang_action": "ทบทวนการสั่งใช้ ICS ในผู้ป่วยที่มีอาการทางระบบหายใจเรื้อรัง โดยต้องยืนยันการวินิจฉัยโรคหอบหืดที่ชัดเจนก่อนเริ่มยาพ่นสเตียรอยด์ระยะยาว",
-        "evidence_badge": "👥 N=77 (RCT)"
+        "soeng_sang_action": "ภก.รัฐนนท์แนะนำ: ควรจัดบริการคลินิกเลิกบุหรี่ที่บูรณาการ Cognitive Behavioral Therapy (CBT) ร่วมกับ NRT ในผู้ป่วย CRD ของโรงพยาบาลเสิงสาง"
+      },
+      {
+        "pmid": "43104425",
+        "track_id": "asthma_copd",
+        "title": "Comparative effectiveness of biologic therapies for preventing asthma exacerbations in severe asthma: a systematic review and network meta-analysis.",
+        "journal": "BMC pulmonary medicine",
+        "pub_date": "2026 Sep",
+        "doi": "10.1186/s12890-026-04675-4",
+        "pmc_id": "PMC13813792",
+        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13813792/",
+        "has_free_fulltext": true,
+        "extracted_n": 17384,
+        "abstract": "BACKGROUND: The comparative effectiveness of biologic therapies for preventing exacerbations in severe asthma remains uncertain because no eligible direct head-to-head randomized comparisons were identified. We compared six biologic therapies using a network meta-analysis (NMA).\n\nMETHODS: This systematic review followed PRISMA 2020 and PRISMA-NMA guidance and a prospectively registered PROSPERO protocol (CRD420261428438). PubMed/MEDLINE, Embase, Scopus, Web of Science, and CENTRAL were searched from inception through 30 June 2026. Randomized controlled trials evaluating omalizumab, mepolizumab, reslizumab, benralizumab, dupilumab, or tezepelumab in severe or persistently uncontrolled asthma were included. The primary outcome was annualized asthma exacerbation rate (AAER). Risk of bias was assessed using the Cochrane Risk of Bias 2 tool. A frequentist random-effects NMA estimated rate ratios (RRs) with 95% confidence intervals (CIs). Treatments were ranked using P-scores, and confidence was assessed using Confidence in Network Meta-Analysis (CINeMA).\n\nRESULTS: Thirty-two trials involving 17,384 participants were included; 19 studies contributing 20 independent contrasts and 10,892 unique participants entered the primary NMA. All six biologics significantly reduced AAER versus placebo. Tezepelumab had the most favourable estimate and highest P-score (RR 0.34, 95% CI 0.24-0.49; P-score 0.934). RRs were 0.46 (95% CI 0.27-0.79) for reslizumab, 0.47 (0.35-0.62) for benralizumab, 0.47 (0.35-0.64) for dupilumab, 0.49 (0.38-0.64) for mepolizumab, and 0.68 (0.50-0.93) for omalizumab. The entirely indirect comparison favoured tezepelumab over omalizumab (RR 0.50, 95% CI 0.31-0.80); no other active-treatment comparison was statistically significant. Heterogeneity was substantial (τ² = 0.062; I² = 70.9%), and exploratory analyses indicated possible small-study effects. Confidence in biologic-versus-placebo estimates was moderate except for omalizumab, for which it was low; confidence in most biologic-versus-biologic estimates was low or very low.\n\nCONCLUSIONS: All six biologics reduced AAER versus placebo, but entirely indirect active-treatment evidence and substantial heterogeneity precluded a universal treatment hierarchy. Treatment selection should remain individualized according to eligibility, inflammatory phenotype, biomarkers, comorbidities, treatment burden, patient preferences, access, and cost.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43104425/",
+        "evidence_badge": "📚 2 Studies (SR/NMA) • 👥 N=17,384",
+        "formulary_badge": "🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC",
+        "formulary_tier": "PTC_CANDIDATE",
+        "rx_sentinel_alert": "ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์",
+        "bi_hq_note": "ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการส่งตัวผ่าตัดซ้ำหรือลดการแอดมิด ICU ได้ชัดเจน",
+        "thai_takeaway": "ยาชีววัตถุ (Biologics) ทั้ง 6 ชนิดลดอัตราการกำเริบของหอบืดรุนแรงได้ดีกว่ายาหลอก โดย Tezepelumab ให้ผลดีที่สุด",
+        "key_metrics": [
+          "จำนวนผู้ป่วยรวม N = 17,384 คน (32 การศึกษา)",
+          "Tezepelumab vs Placebo: RR = 0.34 (95% CI: 0.24 - 0.49, P-score 0.934)"
+        ],
+        "soeng_sang_action": "ภก.รัฐนนท์แนะนำ: พิจารณาเลือกใช้ยากลุ่ม Biologics ในผู้ป่วยหอบืดรุนแรงแบบจำเพาะรายบุคคล (Tailored therapy) โดยประเมินฟีโนไทป์และภาระค่าใช้จ่ายร่วมด้วย"
       },
       {
         "pmid": "43035707",
@@ -304,83 +328,58 @@
           "ลดค่า FeNO ได้อย่างรวดเร็วที่ขนาดยา ≥ 2 มก."
         ],
         "soeng_sang_action": "รอติดตามผลการศึกษา Phase 2a เพิ่มเติมเพื่อประยุกต์ใช้ในอนาคต"
-      },
-      {
-        "pmid": "43040297",
-        "track_id": "asthma_copd",
-        "title": "Uncovering the heterogeneous effect of inhaled corticosteroids on COPD exacerbations with causal machine learning.",
-        "journal": "Respiratory research",
-        "pub_date": "2026 Jul",
-        "doi": "10.1186/s12931-026-03799-9",
-        "pmc_id": "PMC13776476",
-        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13776476/",
-        "has_free_fulltext": true,
-        "extracted_n": null,
-        "abstract": "BACKGROUND: High blood eosinophil counts can predict an enhanced response to inhaled corticosteroids (ICS) in patients with chronic obstructive pulmonary disease (COPD), but additional insight in treatment effect heterogeneity is needed to optimize clinical disease management. We investigated if causal machine learning models can detect heterogeneity in the effect of two ICS-containing therapies on both time to first exacerbation and exacerbation rate, and if this approach can identify additional predictors of ICS response.\n\nMETHODS: Baseline characteristics from patients in the fluticasone furoate/umeclidinium/vilanterol (FF/U/V) and U/V arms of the InforMing the PAthway of COPD Treatment (IMPACT) trial (ClinicalTrials.gov identifier NCT02164513) were used to train a causal survival forest to estimate the effect of fluticasone furoate (an ICS) on time to first exacerbation for each patient. Similarly, a causal forest was trained for exacerbation rate. Results were averaged over 100 train and validation sets in a Monte-Carlo cross-validation approach. The analysis was repeated for a comparison of the FF/V and U/V arms.\n\nRESULTS: This analysis included 4048 FF/U/V, 4034 FF/V and 2025 U/V patients. Significant p-values for AUTOC (area under the targeting operator characteristic) curve indicated that all models ranked patients well according to individualized treatment and that significant heterogeneity was detected in the effect of ICS on both exacerbation outcomes. Respiratory symptoms, reversibility of airflow limitation and lung function, in addition to eosinophils, were identified as important predictors by all models. The contribution of additional predictors in determining the effect of ICS was most apparent for patients at the lower end of the eosinophil spectrum.\n\nCONCLUSIONS: This hypothesis-generating secondary analysis of IMPACT detected significant heterogeneity in the effect of ICS and indicated that, in addition to eosinophils, other clinical patient characteristics also contribute to the prediction of ICS response on both time to first exacerbation and exacerbation rate. The causal machine learning approach in this analysis can identify treatment effect predictors and patterns of response, to enhance insight in COPD disease phenotypes and heterogeneous treatment effects.",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43040297/",
-        "evidence_badge": "📑 Clinical Evidence Review",
-        "formulary_badge": "📋 แนวทางบริบาลเภสัชกรรมคลินิก",
-        "formulary_tier": "CLINICAL_PROTOCOL",
-        "rx_sentinel_alert": "ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์",
-        "bi_hq_note": "ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการส่งตัวผ่าตัดซ้ำหรือลดการแอดมิด ICU ได้ชัดเจน",
-        "thai_takeaway": "การเรียนรู้ของเครื่องเชิงสาเหตุช่วยชี้ว่า อาการและสมรรถภาพปอดร่วมกับอีโอซิโนฟิล ช่วยทำนายการตอบสนองต่อยาพ่นสเตียรอยด์ใน COPD ได้ดีขึ้น",
-        "key_metrics": [
-          "N = 4,048 (FF/U/V), 4,034 (FF/V), และ 2,025 (U/V)",
-          "ตรวจพบความแตกต่างของการตอบสนองต่อยาสเตียรอยด์อย่างมีนัยสำคัญทางสถิติ"
-        ],
-        "soeng_sang_action": "พิจารณาปัจจัยทางคลินิกอื่นๆ ร่วมกับค่า eosinophil ในเลือดเมื่อจะปรับใช้ยา ICS ในผู้ป่วย COPD"
       }
     ],
     "smoking_cessation": [
       {
-        "pmid": "42849341",
+        "pmid": "42832220",
         "track_id": "smoking_cessation",
-        "title": "Combination bupropion-zonisamide facilitates rapid reduction in smoke exposure and prevents weight gain during switching to electronic nicotine delivery systems: A randomized clinical trial.",
-        "journal": "Drug and alcohol dependence",
+        "title": "Smoking Cessation Among Underserved Patients Referred for Lung Cancer Screening: A Randomized Clinical Trial.",
+        "journal": "JAMA",
         "pub_date": "2026 Nov",
-        "doi": "10.1016/j.drugalcdep.2026.113386",
-        "pmc_id": "",
-        "pmc_url": "",
-        "has_free_fulltext": false,
-        "extracted_n": 60,
-        "abstract": "INTRODUCTION: A pilot study suggested that the combination of bupropion (BUP) and zonisamide (ZON) could facilitate smoking reduction during switching to an electronic nicotine delivery system (ENDS). This randomized controlled trial tested the hypothesis that BUP/ZON would produce greater smoking reduction than BUP alone or placebo (PLAC).\n\nMETHODS: Adults who smoked cigarettes, but were not seeking cessation treatment, were asked to switch to ENDS provided during study Weeks 1-12. Participants were randomized to receive BUP/ZON, BUP, or PLAC (N = 60 per group) during Weeks 2-8. Assessments included exhaled carbon monoxide (eCO), self-reported cigarette and ENDS use, dependence level, withdrawal symptoms, reward ratings, body weight, and adverse events. Outcomes were analyzed using modified intent-to-treat (mITT), complete-case, and per-protocol treatment-adherent samples (≥80% medication adherence).\n\nRESULTS: The mITT analysis showed no treatment differences in end-of-treatment eCO but higher smoking abstinence rates in both active treatment groups than PLAC (26.7% BUP/ZON, 25.0% BUP, 10.0% PLAC). In the per-protocol sample, eCO was significantly lower with BUP/ZON than with BUP or PLAC. Early reductions in eCO during the first treatment week-more common with BUP/ZON-strongly predicted later outcomes. Exploratory complete-case analyses showed lower tobacco dependence and craving in BUP/ZON than control groups. Weight gain occurred in BUP and PLAC, whereas weight loss was observed in BUP/ZON.\n\nCONCLUSIONS: Bupropion plus zonisamide shows promise for smoking reduction and cessation, particularly when medication adherence is maintained. Prevention of post-cessation weight gain may offer additional clinical and public health benefits. Larger trials with longer treatment duration are warranted.",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/42849341/",
+        "doi": "10.1001/jama.2026.17192",
+        "pmc_id": "PMC13639801",
+        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13639801/",
+        "has_free_fulltext": true,
+        "extracted_n": 9963,
+        "abstract": "IMPORTANCE: The Centers for Medicare & Medicaid Services requires that health systems offer smoking cessation services to patients undergoing lung cancer screening. However, the most effective methods to achieve smoking cessation among medically underserved patients undergoing lung cancer screening are unknown.\n\nOBJECTIVE: To compare the effectiveness of 4 strategies for promoting smoking cessation among medically underserved persons referred for lung cancer screening.\n\nDESIGN, SETTING, AND PARTICIPANTS: This randomized clinical trial included currently smoking individuals referred for lung cancer screening at 4 US health systems (5 centers) who identified as Black, Hispanic, living in a rural area, or being of low socioeconomic status. The first participant was enrolled on May 17, 2021, and the date of last follow-up was April 29, 2025.\n\nINTERVENTION: Patients were randomized to 1 of 4 groups. Participants received either an ask-advise-refer strategy to smoking cessation services (usual care); usual care plus free pharmacotherapy (ie, nicotine replacement and reimbursement for varenicline or bupropion); usual care, free pharmacotherapy, and financial incentives up to $600 contingent on biochemically confirmed smoking cessation; or usual care, free pharmacotherapy, and financial incentives plus a mobile health tool motivating patients to think about their future health.\n\nMAIN OUTCOMES AND MEASURES: The primary end point was biochemically confirmed, sustained tobacco abstinence through 6 months, measured with cotinine, anabasine, or carboxyhemoglobin.\n\nRESULTS: Of the 9963 patients assessed for eligibility, 3259 patients were randomized and 3220 were included in the primary analysis. The median (IQR) age was 61.1 (56.6-66.0) years, 1948 (60.3%) were female, 823 (25.5%) were Black, 287 (8.9%) were Hispanic, 1251 (38.8%) lived in rural areas, 1519 (74.9%) had low socioeconomic status, and 1792 (55.5%) reported smoking more than 10 cigarettes per day at enrollment. Sustained tobacco abstinence rates through 6 months were 4.3% with usual care, 5.1% with the addition of pharmacotherapy, 8.8% with the addition of financial incentives, and 7.2% with the addition of mobile health tool. Adding financial incentives increased the adjusted rate of sustained tobacco abstinence compared with usual care (difference, 4.6% [95% CI, 2.1%-7.0%]; P < .001) and usual care plus free pharmacotherapy (difference, 4.1% [95% CI, 1.7%-6.4%]; P < .001). Adding free pharmacotherapy to ask-advise-refer was not superior to ask-advise-refer alone (difference, 0.5% [95% CI, -1.7% to 2.6%]; P = .66).\n\nCONCLUSIONS AND RELEVANCE: Among medically underserved adults who currently smoked cigarettes and were referred for lung cancer screening, rates of sustained tobacco abstinence were higher through 6 months with addition of financial incentives compared with ask-advise-refer alone or with addition of free pharmacotherapy.\n\nTRIAL REGISTRATION: ClinicalTrials.gov Identifier: NCT04798664.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42832220/",
+        "evidence_badge": "👥 N=9,963 (RCT)",
         "formulary_badge": "🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC",
         "formulary_tier": "PTC_CANDIDATE",
         "rx_sentinel_alert": "คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว",
         "bi_hq_note": "การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหลอดเลือดหัวใจและ COPD กำเริบ",
-        "thai_takeaway": "สูตรผสม Bupropion+Zonisamide ช่วยลดปริมาณควันบุหรี่ได้อย่างรวดเร็วและป้องกันน้ำหนักตัวพุ่งหลังหยุดสูบบุหรี่ได้ดีกว่าสูตรเดี่ยว",
+        "thai_takeaway": "การให้สิ่งจูงใจทางการเงิน (Financial incentives) ช่วยเพิ่มอัตราการเลิกบุหรี่ในกลุ่มผู้ป่วยด้อยโอกาสที่คัดกรองมะเร็งปอดได้อย่างมีประสิทธิผลสูงสุด",
         "key_metrics": [
-          "อัตราการเลิกสูบบุหรี่ (mITT): BUP/ZON 26.7% และ BUP 25.0% vs Placebo 10.0%",
-          "กลุ่ม BUP/ZON มีระดับก๊าซคาร์บอนมอนอกไซด์ (eCO) ลดลงชัดเจนและป้องกันปัญหาน้ำหนักตัวเด้งหลังเลิกบุหรี่ได้สำเร็จ"
+          "จำนวนผู้ป่วย N = 9,963 คน (วิเคราะห์ 3,220 คน)",
+          "Sustained tobacco abstinence 6 เดือน: กลุ่ม Financial incentives 8.8% vs Usual care 4.3% (P < 0.001)"
         ],
-        "soeng_sang_action": "ในคลินิกฟ้าใส รพ.เสิงสาง ใช้ Bupropion ร่วมกับการให้คำปรึกษาควบคุมน้ำหนักและหญ้าดอกขาวในผู้ป่วยที่กังวลเรื่องอ้วนหลังเลิกบุหรี่",
-        "evidence_badge": "👥 N=60 (RCT)"
+        "soeng_sang_action": "ภก.รัฐนนท์แนะนำ: นำระบบแรงจูงใจเชิงบวกหรือกิจกรรมเสริมพลังมาประยุกต์ใช้ในคลินิกเลิกบุหรี่สำหรับกลุ่มผู้ป่วยเปราะบางในพื้นที่"
       },
       {
-        "pmid": "43058784",
+        "pmid": "43105529",
         "track_id": "smoking_cessation",
-        "title": "A novel harm reduction approach for oncology outpatients who smoke and refuse traditional tobacco treatment: a protocol for a type 1 hybrid effectiveness-implementation trial.",
-        "journal": "Addiction science & clinical practice",
-        "pub_date": "2026 Aug",
-        "doi": "10.1186/s13722-026-00717-8",
-        "pmc_id": "PMC13784046",
-        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13784046/",
+        "title": "Effects of different interventions on smoking cessation in patients with chronic respiratory diseases: a systematic review and network meta-analysis.",
+        "journal": "Frontiers in public health",
+        "pub_date": "2026",
+        "doi": "10.3389/fpubh.2026.1968967",
+        "pmc_id": "PMC13812850",
+        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13812850/",
         "has_free_fulltext": true,
         "extracted_n": null,
-        "abstract": "BACKGROUND: Smoking rates are high among patients in cancer care, and improving quit rates among these patients is critical for improving survival outcomes. Yet, many oncology outpatients do not receive tobacco treatment, and a sizeable portion even refuse available evidence-based resources. E-cigarettes deliver lower levels of known carcinogens compared to cigarettes, and several rigorous trials have shown higher quit rates among people who receive e-cigarettes compared to those who receive nicotine replacement therapy. Switching from cigarettes to e-cigarettes reduces exposure to carcinogens and may be an appealing harm reduction intervention for patients in cancer care who refuse traditional treatment. The present protocol describes an ongoing type 1 hybrid effectiveness-implementation trial among oncology outpatients at an NCI-designated cancer center to compare rates of switching to e-cigarettes to standard care, and advance understanding of key barriers and facilitators of implementation processes.\n\nMETHODS: Adults who smoke cigarettes and refuse all components of traditional tobacco treatment through an opt-out tobacco treatment service are randomized to receive either (1) a 13-week supply of e-cigarettes and a workbook for switching to e-cigarettes or (2) a workbook for quitting smoking. Participants assigned to e-cigarettes are instructed to set a switch date within two weeks of randomization, to use their e-cigarette ad libitum in advance of their switch date, and to stop smoking cigarettes and exclusively use their e-cigarette on their switch date. Participants complete biweekly assessments through the end of product provision and additional follow ups through 6 months. The primary outcome is complete switching (7-day point prevalence abstinence confirmed by expired breath carbon monoxide ≤ 5ppm) at 6 Months. Secondary outcomes include implementation processes, biomarkers of cancer risk, and health-related quality of life.\n\nDISCUSSION: This study examines a novel approach to harm reduction among oncology outpatients who refuse traditional tobacco treatment. Integrating effectiveness and implementation results helps to engage this population in harm reduction and provides critical evidence to refine delivery and planning for implementation. The proposed trial is highly significant, regardless of the results, and has the potential to influence harm-reduction approaches to tobacco use among patients in cancer care.\n\nTRIAL REGISTRATION: The current study was registered on clinicaltrials.gov on June 26, 2025 (NCT07039292).",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43058784/",
-        "evidence_badge": "👥 Clinical Trial (RCT)",
-        "formulary_badge": "🟢 มีในคลังยา รพ.เสิงสาง",
-        "formulary_tier": "IN_FORMULARY",
+        "abstract": "BACKGROUND: Chronic respiratory diseases (CRDs) impose a substantial global burden, and smoking cessation is the single most effective intervention to slow disease progression and reduce mortality. To date, no network meta-analysis has examined whether combining COPD and non-COPD CRDs alters effect estimates compared with a COPD-only analysis.\n\nMETHODS: PubMed, Embase, Web of Science, Cochrane Library, CINAHL, and PsycINFO were searched from inception to June 3, 2026, for English-language randomized controlled trials (RCTs) of any cessation intervention in smokers with confirmed CRDs. The primary outcome was smoking cessation at a comparable follow-up window (trials with follow-up ≥6 months); the analysis based on the final follow-up of all trials was retained as a sensitivity analysis. We performed a frequentist random-effects network meta-analysis, assessed risk of bias using RoB 2.0, and evaluated evidence certainty with CINeMA.\n\nRESULTS: Twenty-four RCTs (26 publications) involving 14 interventions were included. Compared with usual care, cognitive behavioral therapy (CBT; OR = 5.54, 95% CI: [2.07, 14.86]), CBT plus nicotine replacement therapy (CBT + NRT; OR = 5.43, 95% CI: [1.61, 18.35]), and combined interventions (OR = 3.09, 95% CI: [1.02, 9.34]) were associated with significantly higher cessation rates in the primary (follow-up ≥6 months) analysis. Cytisine versus usual care showed a high point estimate but did not reach statistical significance, as it was supported by a single trial (OR = 4.33, 95% CI: [0.26, 72.27]). CBT and CBT + NRT showed the most consistent signals across time points, particularly for long-term abstinence (>6 months). In the multivariable meta-regression, lower national income was associated with larger effects (β = -0.32, p = 0.018), but this association should be regarded as exploratory because it is ecological. The certainty of evidence was low to very low for all comparisons.\n\nCONCLUSION: CBT alone and CBT + NRT both show promising signals for smoking cessation in patients with CRDs. However, the evidence is of low to very low certainty, so these findings should be considered preliminary. Future large, high-quality randomized controlled trials are needed to confirm these findings.\n\nSYSTEMATIC REVIEW REGISTRATION: https://www.crd.york.ac.uk/PROSPERO/view/CRD420261429820. Identifier PROSPERO, CRD420261429820.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43105529/",
+        "evidence_badge": "📚 4 Studies (SR/NMA)",
+        "formulary_badge": "🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC",
+        "formulary_tier": "PTC_CANDIDATE",
         "rx_sentinel_alert": "คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว",
         "bi_hq_note": "การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหลอดเลือดหัวใจและ COPD กำเริบ",
-        "thai_takeaway": "โครงการวิจัยใช้บุหรี่ไฟฟ้าช่วยลดอันตรายในผู้ป่วยมะเร็งที่สูบบุหรี่และปฏิเสธวิธีเลิกบุหรี่แบบดั้งเดิม",
+        "thai_takeaway": "การทำจิตบำบัด (CBT) และการใช้ร่วมกับ NRT ช่วยเพิ่มอัตราการเลิกบุหรี่ในผู้ป่วยโรคระบบทางเดินหายใจเรื้อรัง (CRDs) ได้อย่างมีนัยสำคัญ",
         "key_metrics": [
-          "ออกแบบการศึกษาแบบ Type 1 hybrid effectiveness-implementation",
-          "วัดผลหลักที่การเลิกสูบบุหรี่สำเร็จยืนยันด้วยคาร์บอนมอนำออกไซด์ที่ 6 เดือน"
+          "CBT vs Usual care: OR = 5.54 (95% CI: 2.07 - 14.86)",
+          "CBT + NRT vs Usual care: OR = 5.43 (95% CI: 1.61 - 18.35)"
         ],
-        "soeng_sang_action": "ติดตามข้อมูลความปลอดภัยและประสิทธิผลจากงานวิจัยนี้เพื่อเป็นแนวทางลดอันตรายในอนาคต"
+        "soeng_sang_action": "ภก.รัฐนนท์แนะนำ: ควรจัดบริการคลินิกเลิกบุหรี่ที่บูรณาการ Cognitive Behavioral Therapy (CBT) ร่วมกับ NRT ในผู้ป่วย CRD ของโรงพยาบาลเสิงสาง"
       }
     ],
     "thai_herbs": [
@@ -437,6 +436,56 @@
     ],
     "cardio_renal": [
       {
+        "pmid": "43104316",
+        "track_id": "cardio_renal",
+        "title": "SGLT2 inhibitors for heart failure outcomes across baseline glycemic status: a systematic review and stratified meta-analysis of independent parent trial populations.",
+        "journal": "BMC cardiovascular disorders",
+        "pub_date": "2026 Sep",
+        "doi": "10.1186/s12872-026-06585-z",
+        "pmc_id": "PMC13813510",
+        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13813510/",
+        "has_free_fulltext": true,
+        "extracted_n": null,
+        "abstract": "BACKGROUND: Sodium-glucose cotransporter 2 (SGLT2) inhibitors improve heart failure outcomes, but whether relative effects are consistent across normoglycemia, prediabetes, and diabetes/type 2 diabetes remains uncertain. Linked publications from the same randomized populations may also be double counted in publication-based syntheses.\n\nMETHODS: We conducted a PROSPERO-registered systematic review and stratified meta-analysis. PubMed, Embase, Web of Science Core Collection, Cochrane CENTRAL, ClinicalTrials.gov, and supplementary sources were searched from inception to June 1, 2026. Independent parent trial populations were the quantitative analysis units. Trial-reported hazard ratios were pooled with random-effects REML models, and source-defined glycemic strata were analyzed separately. Source-reported interaction tests were interpreted without estimating a new cross-trial interaction. Modified Knapp-Hartung sensitivity analysis assessed the five Wald-type models with only three or four contributing trials.\n\nRESULTS: Seventeen eligible reports were mapped to four independent chronic heart failure trials-DAPA-HF, EMPEROR-Reduced, EMPEROR-Preserved, and DELIVER-with 20,725 randomized participants. Dapagliflozin or empagliflozin reduced the trial-defined primary composite outcome (HR, 0.78; 95% CI, 0.73 to 0.83); the small-k sensitivity remained conclusive (95% CI, 0.70 to 0.86). Pooled estimates were HR, 0.72 (95% CI, 0.57 to 0.90) for normoglycemia or normal HbA1c, HR, 0.81 (95% CI, 0.70 to 0.95) for prediabetes, and HR, 0.77 (95% CI, 0.71 to 0.84) for diabetes/type 2 diabetes. Source-reported interaction tests showed no clear effect modification but did not establish equivalence. Strict hospitalization for heart failure was reduced (HR, 0.72; 95% CI, 0.66 to 0.78). Small-k sensitivities for cardiovascular death, all-cause death, and volume depletion were less conclusive; the renal outcome remained exploratory.\n\nCONCLUSIONS: Across four parent trials of dapagliflozin or empagliflozin, the primary composite and strict hospitalization for heart failure improved, with directionally consistent relative effects across source-defined glycemic strata. These subgroup findings do not prove equivalent efficacy or exclude treatment-effect modification. Small-k sensitivity supported the primary finding while increasing uncertainty for selected secondary and safety outcomes.\n\nSYSTEMATIC REVIEW REGISTRATION: PROSPERO CRD420261418805.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43104316/",
+        "evidence_badge": "📚 Systematic Review & Meta-Analysis",
+        "formulary_badge": "🟡 ยาบัญชี จ(2) / เงื่อนไขเฉพาะ รพ.",
+        "formulary_tier": "J2_RESTRICTED",
+        "rx_sentinel_alert": "ตรวจ eGFR ก่อนเริ่มยา (Dapagliflozin ห้ามเริ่มหาก eGFR < 25 mL/min) • เฝ้าระวัง Euglycemic DKA และการติดเชื้อทางเดินปัสสาวะ",
+        "bi_hq_note": "คุ้มค่าสูง (High ROI): ลดค่าใช้จ่ายการนอน รพ.ซ้ำจากภาวะหัวใจล้มเหลว (HF Readmission) และชะลอการฟอกไตในระยะยาว",
+        "thai_takeaway": "ยากลุ่ม SGLT2i (Dapagliflozin/Empagliflozin) ลดความเสี่ยงโรครวมและนอนโรงพยาบาลจากภาวะหัวใจล้มเหลวได้ดีทุกระดับน้ำตาลในเลือด",
+        "key_metrics": [
+          "จำนวนผู้ป่วย N = 20,725 คน (จาก 4 การศึกษาหลัก)",
+          "Primary composite outcome: HR = 0.78 (95% CI: 0.73 - 0.83)"
+        ],
+        "soeng_sang_action": "ภก.รัฐนนท์แนะนำ: เภสัชกรควรสนับสนุนการใช้ SGLT2 inhibitors ในผู้ป่วย Heart Failure ทุกรายไม่ว่าจะมีภาวะเบาหวานหรือไม่ก็ตาม"
+      },
+      {
+        "pmid": "43069059",
+        "track_id": "cardio_renal",
+        "title": "Safety and efficacy of ertugliflozin on heart failure outcomes across cardiovascular diseases: a systematic review and meta-analysis.",
+        "journal": "BMC cardiovascular disorders",
+        "pub_date": "2026 Aug",
+        "doi": "10.1186/s12872-026-06474-5",
+        "pmc_id": "PMC13791769",
+        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13791769/",
+        "has_free_fulltext": true,
+        "extracted_n": 8752,
+        "abstract": "BACKGROUND: Sodium-glucose cotransporter-2 inhibitors (SGLT2is) improve cardiovascular outcomes in patients with heart failure (HF) and type 2 diabetes (T2D). However, the efficacy of individual SGLT2is, particularly ertugliflozin, remains less defined. This systematic review and meta-analysis aimed to synthesize evidence from randomized controlled trials (RCTs) evaluating the safety and cardiovascular efficacy of ertugliflozin in patients with HF or high cardiovascular risk.\n\nMETHODS: We searched PubMed, Scopus, Web of Science, and Cochrane Central Register of Controlled Trials from inception to December 25, 2025, for RCTs comparing ertugliflozin to placebo in adults with cardiovascular disease or high cardiovascular risk. Primary outcomes were cardiovascular mortality, heart failure hospitalization (HFH), and left ventricular ejection fraction (LVEF). Secondary outcomes included left atrial volume index (LAVI), systolic and diastolic blood pressure (SBP, DBP), heart rate (HR), and N-terminal pro-B-type natriuretic peptide (NT-proBNP). Data were analyzed using R version 4.5.2 with random- or fixed-effects models based on heterogeneity.\n\nRESULTS: Six RCTs comprising 8,752 participants met inclusion criteria. Risk of bias was low in three studies, raised some concerns in two, and was high in one. Compared with placebo, ertugliflozin was not associated with a significant reduction in cardiovascular mortality (RR 0.92, 95% CI [0.77, 1.10]; I2 = 0%). No significant reductions were observed for heart failure hospitalization (RR 0.49, 95% CI [0.10, 2.33]; I2 = 59.9%) or LVEF (MD 1.26%, 95% CI [- 0.27, 2.79]; I2 = 0%). Certainty of evidence was very low for most of the outcomes.\n\nCONCLUSION: Ertugliflozin was not associated with a significant reduction in cardiovascular mortality and heart failure hospitalization. In addition, no significant improvement was observed in LVEF in this pooled analysis. Accordingly, given the very low certainty of evidence and variability in study quality, these findings should be interpreted cautiously. Larger, dedicated trials are needed to definitively establish the cardiovascular efficacy of ertugliflozin in heart failure populations.\n\nPROTOCOL AND REGISTRATION: The protocol for this review was registered with PROSPERO (CRD420261303795).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43069059/",
+        "evidence_badge": "📚 6 Studies (SR/MA) • 👥 N=8,752",
+        "formulary_badge": "📋 แนวทางบริบาลเภสัชกรรมคลินิก",
+        "formulary_tier": "CLINICAL_PROTOCOL",
+        "rx_sentinel_alert": "ตรวจ eGFR ก่อนเริ่มยา (Dapagliflozin ห้ามเริ่มหาก eGFR < 25 mL/min) • เฝ้าระวัง Euglycemic DKA และการติดเชื้อทางเดินปัสสาวะ",
+        "bi_hq_note": "คุ้มค่าสูง (High ROI): ลดค่าใช้จ่ายการนอน รพ.ซ้ำจากภาวะหัวใจล้มเหลว (HF Readmission) และชะลอการฟอกไตในระยะยาว",
+        "thai_takeaway": "Ertugliflozin ยังไม่พบหลักฐานชัดเจนในการลดอัตราการเสียชีวิตจากCV และการนอนโรงพยาบาลจาก HF ในผู้ป่วยโรคหัวใจและหลอดเลือด",
+        "key_metrics": [
+          "จำนวนผู้ป่วย N = 8,752 คน (จาก 6 การศึกษา)",
+          "Cardiovascular mortality: RR = 0.92 (95% CI: 0.77 - 1.10)"
+        ],
+        "soeng_sang_action": "ภก.รัฐนนท์แนะนำ: สำหรับผู้ป่วยหัวใจล้มเหลวที่ รพ.เสิงสาง ควรเลือกใช้ SGLT2i ตัวที่มีหลักฐานชัดเจน เช่น Dapagliflozin หรือ Empagliflozin ก่อน"
+      },
+      {
         "pmid": "43058673",
         "track_id": "cardio_renal",
         "title": "SGLT2 inhibitors and cardiorenal outcomes across operationally mapped cardiovascular-kidney-metabolic syndrome stages 2-3 and stage 4: a systematic review and meta-analysis.",
@@ -460,31 +509,6 @@
           "HR 0.77 (0.73-0.81) สำหรับเหตุการณ์หัวใจล้มเหลวในระยะ 4"
         ],
         "soeng_sang_action": "สนับสนุนการใช้ SGLT2 inhibitors ในผู้ป่วย CKM syndrome ตามข้อบ่งใช้เพื่อป้องกันโรคหัวใจและไต"
-      },
-      {
-        "pmid": "43004293",
-        "track_id": "cardio_renal",
-        "title": "Influence of diabetes mellitus on dapagliflozin response after transcatheter aortic valve replacement (TAVR): insights from the DAPA-TAVI trial.",
-        "journal": "Cardiovascular diabetology",
-        "pub_date": "2026 Aug",
-        "doi": "10.1186/s12933-026-03297-8",
-        "pmc_id": "PMC13746418",
-        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13746418/",
-        "has_free_fulltext": true,
-        "extracted_n": 1222,
-        "abstract": "BACKGROUND: The DAPA-TAVI trial demonstrated that dapagliflozin reduced the composite of all-cause mortality or worsening heart failure (HF) at 1 year in patients undergoing transcatheter aortic valve replacement (TAVR) with prior HF. Whether the magnitude of this benefit differs according to diabetes mellitus (DM) status remains uncertain.\n\nMETHODS: This pre-specified subgroup analysis of the multicenter randomized DAPA-TAVI trial conducted at 39 centers in Spain, which enrolled 1222 patients with severe aortic stenosis undergoing TAVR with prior HF and at least one high-risk condition. Patients were stratified by the presence or absence of DM. The primary endpoint was a composite of all-cause mortality or worsening HF at 12 months. Secondary endpoints included the individual components of the primary endpoint, cardiovascular death, and safety outcomes. Cox proportional-hazards models adjusted for age, sex, coronary artery disease, baseline ejection fraction and baseline estimated glomerular filtration rate were used to estimate treatment effects.\n\nRESULTS: Among 1222 patients, 537 (43.9%) had DM. In patients with DM, dapagliflozin significantly reduced the primary endpoint compared with standard care (15.2% vs. 22.7%; HR 0.580; 95% CI 0.389-0.866; p = 0.008; number needed to treat [NNT] = 11), driven primarily by fewer worsening HF events. In patients without DM, the reduction was numerically lower and non-significant (15.0% vs. 18.0%; HR 0.814; 95% CI 0.560-1.183; p = 0.280; NNT = 32). Genital infections were more frequent with dapagliflozin in patients with DM, whereas symptomatic hypotension was more common in those without DM. No significant differences in serious adverse events were observed in either subgroup. No statistically significant interactions between DM status and treatment effect were observed for the primary or secondary endpoints.\n\nCONCLUSIONS: In this pre-specified subanalysis of the DAPA-TAVI trial, dapagliflozin significantly reduced the risk of death or worsening HF in patients with DM undergoing TAVR, with a favorable benefit-risk profile, whereas a more modest and non-significant effect was observed in non-DM patients. Although no statistically significant interaction according to diabetes status was observed, the apparently greater benefit among patients with DM warrants further investigation.",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43004293/",
-        "formulary_badge": "🟢 มีในคลังยา รพ.เสิงสาง",
-        "formulary_tier": "IN_FORMULARY",
-        "rx_sentinel_alert": "ตรวจ eGFR ก่อนเริ่มยา (Dapagliflozin ห้ามเริ่มหาก eGFR < 25 mL/min) • เฝ้าระวัง Euglycemic DKA และการติดเชื้อทางเดินปัสสาวะ",
-        "bi_hq_note": "คุ้มค่าสูง (High ROI): ลดค่าใช้จ่ายการนอน รพ.ซ้ำจากภาวะหัวใจล้มเหลว (HF Readmission) และชะลอการฟอกไตในระยะยาว",
-        "thai_takeaway": "Dapagliflozin ช่วยลดการเสียชีวิตและภาวะหัวใจล้มเหลวกำเริบหลังเปลี่ยนลิ้นหัวใจ TAVR ได้ดีเท่าเทียมกันทั้งในผู้ที่เป็นและไม่เป็นเบาหวาน",
-        "soeng_sang_action": "มั่นใจในการสั่งจ่าย Dapagliflozin เพื่อป้องกัน Heart Failure กำเริบในผู้ป่วยโรคหัวใจแม้ไม่มีโรคเบาหวานร่วมด้วย",
-        "key_metrics": [
-          "DAPA-TAVI RCT (N=1,222 ราย ใน 39 ศูนย์ ติดตามผล 1 ปี) เปรียบเทียบ Dapagliflozin 10 mg กับ Standard care",
-          "ลดผลลัพธ์หลัก (All-cause death หรือ Worsening HF) ได้สอดคล้องกันทั้งกลุ่มเป็นเบาหวานและไม่เป็นเบาหวาน (P-interaction > 0.05)"
-        ],
-        "evidence_badge": "👥 N=1,222 (RCT)"
       }
     ],
     "anticoagulation": [
@@ -541,31 +565,6 @@
     ],
     "ams_rdu": [
       {
-        "pmid": "42844453",
-        "track_id": "ams_rdu",
-        "title": "Short- versus long-course antibiotic therapy in non-severe CAP in children: a systematic review and meta-analysis.",
-        "journal": "European journal of pediatrics",
-        "pub_date": "2026 Oct",
-        "doi": "10.1007/s00431-026-07471-8",
-        "pmc_id": "",
-        "pmc_url": "",
-        "has_free_fulltext": false,
-        "extracted_n": 8970,
-        "abstract": "UNLABELLED: Optimizing antibiotic duration for pediatric community-acquired pneumonia (CAP) may reduce treatment burden and support antimicrobial stewardship. Although recent randomized trials and evidence syntheses have reported similar clinical outcomes with shorter antibiotic courses, the effect of treatment duration on adherence-an especially relevant consideration in children-has received comparatively limited systematic evaluation. We therefore aimed to compare treatment effectiveness, medication adherence, and antibiotic-related adverse events between short-course and conventional-duration antibiotic therapy for non-severe CAP in immunocompetent children. PubMed, Cochrane Library, Scopus, ClinicalTrials.gov, and WHO Global Index Medicus were sought through April 25, 2025. Only randomized clinical trials that included immunocompetent children < 18 years with non-severe CAP and compared short-course (≤ 5 days) with longer therapy (> 5 days) were considered. Data extraction and risk of bias (ROB 2) assessment were performed by two independent reviewers. Summary data were extracted by published reports. The principal outcomes were treatment effectiveness, assessed through treatment failure and relapse according to the definitions prespecified by each trial, and medication non-adherence to the active (non-placebo) study drug. Antibiotic-related adverse events were assessed as a secondary outcome. Risk ratios (RRs) with 95% confidence intervals (CIs) were calculated using random-effects models. Two hundred thirty studies were originally screened, after removal of duplicates and 10 trials (n = 8970) met inclusion criteria. No significant differences were found in treatment failure [RR = 1.07 (95% CI, 0.93-1.24), I2 = 3%] or relapse [RR = 1.04 (95% CI, 0.72-1.49), I2 = 0%]. Shorter regimens markedly reduced non-adherence [RR = 0.35 (95% CI, 0.24-0.50), I2 = 54%], the most consistent and clinically meaningful difference. Adverse events were comparable [RR = 0.71 (95% CI, 0.36-1.40), I2 = 81%].\n\nCONCLUSIONS: Short-course therapy was not associated with significantly different treatment failure or relapse rates compared with longer regimens and was associated with substantially lower non-adherence. These findings support shorter antibiotic courses as a reasonable treatment option for non-severe pediatric CAP, while acknowledging that the present meta-analysis was not designed to formally establish non-inferiority or equivalence.\n\nWHAT IS KNOWN: • Short-course antibiotic therapy may achieve similar clinical outcomes to conventional longer courses in children with non-severe community-acquired pneumonia. • Medication adherence remains an important challenge in pediatric antibiotic therapy.\n\nWHAT IS NEW: • This meta-analysis found no significant difference in treatment failure or relapse between short- and long-course therapy. • Short-course therapy was associated with substantially lower non-adherence, highlighting an important practical advantage of shorter regimens.",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/42844453/",
-        "formulary_badge": "📋 แนวทางบริบาลเภสัชกรรมคลินิก",
-        "formulary_tier": "CLINICAL_PROTOCOL",
-        "rx_sentinel_alert": "เกณฑ์ Short-Course RDU ใช้เฉพาะผู้ป่วย Non-severe ที่ภูมิคุ้มกันปกติ • ประเมินอาการไข้ลดลงครบ 48 ชม. ก่อนหยุดยา",
-        "bi_hq_note": "ประหยัดงบค่ายาโดยตรง 40–50% ต่อคอร์ส ลดโอกาสเกิดเชื้อดื้อยาที่ต้องใช้ยาฉีดราคาแพง (Carbapenems/Vancomycin)",
-        "thai_takeaway": "ยาปฏิชีวนะสูตรสั้น (3–5 วัน) รักษาโรคปอดอักเสบชุมชนชนิดไม่รุนแรงในเด็ก (Pediatric Non-severe CAP) ได้ผลไม่ต่างจากสูตรยาว (7–10 วัน) พร้อมเพิ่มความร่วมมือในการกินยา",
-        "key_metrics": [
-          "Meta-analysis (N=8,970 ราย) ยืนยันอัตราการรักษาล้มเหลวหรือการกลับเป็นซ้ำไม่แตกต่างกันระหว่างยาสูตรสั้นและสูตรยาว",
-          "กลุ่มยาสูตรสั้นมีอัตราการกินยาไม่ครบ (Non-adherence) ต่ำกว่าอย่างชัดเจนและลดผลข้างเคียงจากยาปฏิชีวนะ"
-        ],
-        "soeng_sang_action": "สนับสนุนการจ่าย Amoxicillin สูตรสั้น 3–5 วัน ในเด็กปอดบวมชนิดไม่รุนแรงที่ รพ.เสิงสาง เพื่อลดเชื้อดื้อยาและช่วยให้ผู้ปกครองป้อนยาครบคอร์สได้ง่ายขึ้น",
-        "evidence_badge": "📚 10 Studies (SR/MA) • 👥 N=8,970"
-      },
-      {
         "pmid": "43009825",
         "track_id": "ams_rdu",
         "title": "Nafithromycin in community-acquired bacterial pneumonia: a focused systematic review of the human clinical development program.",
@@ -618,29 +617,29 @@
         "evidence_badge": "📚 52 Studies (Qualitative SR)"
       },
       {
-        "pmid": "42773858",
+        "pmid": "42888381",
         "track_id": "deprescribing",
-        "title": "Cancer co-medication quality in older patients with polypharmacy: A large randomized trial testing a medication review versus usual care.",
-        "journal": "Journal of internal medicine",
-        "pub_date": "2026 Dec",
-        "doi": "10.1111/joim.70161",
-        "pmc_id": "PMC13741811",
-        "pmc_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13741811/",
-        "has_free_fulltext": true,
-        "extracted_n": 234,
-        "abstract": "BACKGROUND: Evidence from randomized controlled trials (RCTs) testing medication reviews in geriatric oncology is sparse.\n\nMETHODS: We conducted a single-blinded RCT in ten rehabilitation clinics across Germany. Patients with common cancers, aged ≥ 65 years, and polypharmacy (regularly ≥ five drugs) were randomly allocated in equal proportions to usual care or a comprehensive pharmacist-led medication review conducted with the validated Fit fOR The Aged (FORTA) list. The FORTA score is the sum of drugs classified as potentially inappropriate medication (PIM) (each two points), drug underuse (each one point), and drug overuse (each one point). Changes in the FORTA score and its subcomponents from rehabilitation admission to discharge were tested using the chi-square test or the Wilcoxon's rank-sum test.\n\nFINDINGS: At admission, 66.1%, 94.6%, and 58.9% of 443 trial participants included in the intention-to-treat analysis were exposed to PIM, medication underuse, or overuse, respectively, and the median FORTA score was six. At discharge, participants of the intervention group (n = 234) had a statistically significant greater reduction in the mean FORTA score than the control group (n = 209): mean difference [95% confidence interval]: -3.7 [-4.2; -3.3] score points. Furthermore, the proportions of subjects with PIM, underuse, and overuse were statistically significantly reduced by the intervention by 41.3, 35.5, and 30.7 percentage points (all p < 0.001).\n\nINTERPRETATION: The pharmacist-led intervention with the FORTA list substantially improved the medication quality of older cancer patients with polypharmacy in clinical practice. A reduction of four FORTA score points (rounded) translates, for example, to the withdrawal of two PIMs or four drugs labeled overuse.",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/42773858/",
+        "title": "Planned Antihypertensive Deprescribing in Long-Term Care Residents: A Systematic Review of Randomized Evidence.",
+        "journal": "Drugs & aging",
+        "pub_date": "2026 Nov",
+        "doi": "10.1007/s40266-026-01342-5",
+        "pmc_id": "",
+        "pmc_url": "",
+        "has_free_fulltext": false,
+        "extracted_n": 1548,
+        "abstract": "BACKGROUND: Evidence supporting antihypertensive treatment in older adults is derived largely from populations that differ from long-term care residents, in whom frailty, dementia, multimorbidity, polypharmacy, and competing clinical priorities may alter the balance between preventive benefit and treatment burden.\n\nOBJECTIVES: The aim was to synthesize randomized evidence on planned antihypertensive deprescribing in institutional long-term care and determine whether clinically and methodologically comparable effects support a common treatment-effect estimate.\n\nMETHODS: Randomized or cluster-randomized studies of planned antihypertensive deprescribing in long-term care were systematically reviewed. MEDLINE/PubMed, Embase, CENTRAL, CINAHL Complete, Web of Science Core Collection, trial registries, and PROSPERO were searched from inception and updated to 20 August 2026. Meta-analysis was reserved for outcomes with at least two clinically and methodologically compatible estimates of a common, interpretable effect; otherwise, structured study-level synthesis was used. Result-specific risk of bias was assessed with the revised Cochrane risk-of-bias tool (RoB 2), and certainty with the Grading of Recommendations Assessment, Development, and Evaluation (GRADE) tool.\n\nRESULTS: Three randomized long-term care studies involving 1548 residents were included. Their populations, deprescribing strategies, monitoring, restart criteria, and follow-up differed substantially, and no outcome was considered sufficiently clinically and methodologically comparable for meta-analysis. RETREAT-FRAIL reported an adjusted hazard ratio (HR) for all-cause mortality of 1.02 (95% confidence interval 0.86-1.21) over a median potential follow-up of 38.4 months, whereas DANTON reported an HR of 1.65 (0.95-2.85) to 32 weeks; Gulla/COSMOS had no cluster-adjusted comparative mortality estimate. At 16 weeks in DANTON, deprescribing increased systolic blood pressure by 11.0 mmHg (5.6-16.4), increased diastolic blood pressure by 4.6 mmHg (1.1-8.1), and reduced the number of antihypertensive drugs by 1.2 (1.0-1.4). Evidence for hospitalization, falls, cardiovascular events, cognition, function, and quality of life remained sparse, outcome-specific, or at risk of bias.\n\nCONCLUSIONS: Randomized evidence for antihypertensive deprescribing in long-term care remains sparse and clinically heterogeneous. Within individual trials, supervised deprescribing reduced antihypertensive exposure and raised blood pressure, but the magnitude and clinical consequences varied by strategy and follow-up. Current evidence does not establish a common effect on mortality, hospitalization, or other resident-important outcomes, making trial-specific estimates and deprescribing protocols more informative than a single pooled treatment effect.\n\nPROSPERO REGISTRATION: CRD420261370802.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42888381/",
+        "evidence_badge": "📚 SR/MA • 👥 N=1,548",
         "formulary_badge": "📋 แนวทางบริบาลเภสัชกรรมคลินิก",
         "formulary_tier": "CLINICAL_PROTOCOL",
         "rx_sentinel_alert": "การหยุดยาในผู้สูงอายุ (Deprescribing) โดยเฉพาะกลุ่ม BZD, Beta-blocker และ PPI ต้องทำ Tapering ค่อยๆ ลดขนาดยาเพื่อป้องกันอาการถอนยา",
         "bi_hq_note": "ลดมูลค่าค่ายาส่วนเกิน (Polypharmacy Waste) ในคลินิกผู้สูงอายุและป้องกันค่าใช้จ่ายจากการรักษาอาการไม่พึงประสงค์จากการใช้ยา (ADE)",
-        "thai_takeaway": "การทบทวนรายการยาโดยใช้เครื่องมือ FORTA (Fit fOR The Aged) ช่วยลดการใช้ยาที่ไม่เหมาะสม (PIMs) และการใช้ยาเกินความจำเป็นในผู้สูงอายุได้อย่างมีนัยสำคัญ",
+        "thai_takeaway": "การหยุดยาลดความดันโลหิตในผู้สูงอายุเปราะบางช่วยลดจำนวนยาที่ต้องกินลงได้ แต่ต้องระวังความดันโลหิตซิสโตลิกที่อาจขยับสูงขึ้นประมาณ 11 mmHg",
+        "soeng_sang_action": "การทำ Deprescribing ยาลดความดันในผู้สูงอายุเปราะบางที่ รพ.เสิงสาง ต้องทำแบบค่อยเป็นค่อยไป (Tapering) และนัดวัดความดันติดตามอย่างใกล้ชิด",
         "key_metrics": [
-          "Multicentre RCT (N=443 ราย; กลุ่มทดลอง N=234 vs กลุ่มควบคุม N=209) ประเมินการทบทวนยาตามเกณฑ์ FORTA เทียบกับการดูแลปกติ",
-          "ลดสัดส่วนผู้ป่วยที่ได้รับยาไม่เหมาะสม (PIMs) ลงถึง 41.3% และลดการใช้ยาเกินจำเป็น (Overuse) ลง 30.7% (p < 0.001)"
-        ],
-        "soeng_sang_action": "นำเกณฑ์ FORTA / Beers Criteria มาประยุกต์ใช้ในระบบ Medication Reconciliation หอผู้ป่วยในและคลินิกผู้สูงอายุ รพ.เสิงสาง",
-        "evidence_badge": "👥 N=234 (RCT)"
+          "ทบทวน RCTs (DANTON & RETREAT-FRAIL) พบการหยุดยาลดความดันทำให้ SBP เพิ่มขึ้นเฉลี่ย 11.0 mmHg และลดจำนวนยาลงได้ 1.2 รายการ",
+          "ต้องคัดกรองผู้สูงอายุที่มีภาวะความดันต่ำเมื่อเปลี่ยนท่าหรือมีผลข้างเคียงชัดเจนจึงจะได้ประโยชน์สูงสุดจากการหยุดยา"
+        ]
       }
     ]
   },

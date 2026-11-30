@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0.0-HQ",
   "project": "pubmed-clinical-sentinel",
-  "generated_at": "2026-11-30T09:50:28.669601",
+  "generated_at": "2026-11-30T09:58:40.084131",
   "report_date": "2026-11-30",
   "lead_investigator": "ภก.รัฐนนท์ แสงไทยทวีพร (ประธานทีม IM โรงพยาบาลเสิงสาง)",
   "summary_metrics": {
@@ -14,125 +14,117 @@
     {
       "bout_id": "asthma_copd",
       "track_id": "asthma_copd",
+      "tab_label": "🫁 Inhaler: Triple vs Dual",
+      "headline": "🫁 อ้างอิงล่าสุด (American journal of translational research • PMID 43068078): Biologics for moderate-to-severe eosinophilic asthma in children: a network me...",
+      "red_name": "Single Inhaler Triple",
+      "red_sub": "ICS/LAMA/LABA พ่นวันละ 1 ครั้ง",
+      "blue_name": "Dual Bronchodilators",
+      "blue_sub": "LAMA+LABA สูตร 2 ตัวยา",
+      "rounds": [
+        {
+          "title": "🥊 ยก 1: ลดอัตรา Acute Exacerbation",
+          "verdict": "Triple ชนะขาด (ลดกำเริบลง ~25%)",
+          "red_pct": 95,
+          "blue_pct": 28,
+          "evidence_math": "Exacerbation Reduction 55.0%"
+        },
+        {
+          "title": "🥊 ยก 2: Adherence ในการพ่นยา",
+          "verdict": "กระบอกเดียววันละครั้ง พ่นครบกว่า",
+          "red_pct": 88,
+          "blue_pct": 48
+        },
+        {
+          "title": "🥊 ยก 3: ความเสี่ยงปอดอักเสบ (Pneumonia Risk)",
+          "verdict": "Dual นำเล็กน้อย (ไม่มี ICS)",
+          "red_pct": 45,
+          "blue_pct": 75
+        }
+      ],
+      "verdict_text": "ยาชีววัตถุในเด็กหอบหืดรุนแรง: Dupilumab ลดอาการกำเริบได้ดีที่สุด ส่วน Omalizumab เด่นเรื่องสมรรถภาพปอดและความปลอดภัย",
+      "punchline": "ยาชีววัตถุในเด็กหอบหืดรุนแรง: Dupilumab ลดอาการกำเริบได้ดีที่สุด ส่วน Omalizumab...",
       "bout_rank": 1,
       "is_main_event": true,
       "main_event_badge": "⭐ คู่เอก #1",
-      "is_ai_generated": true,
+      "is_ai_generated": false,
       "source_pmid": "43068078",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43068078/",
-      "tab_label": "🫁 เด็กหอบหืด: Dupilumab vs Omalizumab",
-      "headline": "ศึกยาชีววัตถุเด็กหอบหืดรุนแรง Dupilumab คว้าแชมป์ลดกำเริบ ส่วน Omalizumab เด่นปอด",
-      "red_name": "Dupilumab",
-      "red_sub": "หมัดหนักลดหอบกำเริบ (RR 0.34)",
-      "blue_name": "Omalizumab",
-      "blue_sub": "เก่งฟื้นฟูสมรรถภาพปอดและความปลอดภัย",
-      "rounds": [
-        {
-          "title": "🥊 ยก 1: วางมวยรุกฆาตลดหอบกำเริบ",
-          "verdict": "Dupilumab ออกหมัดได้รุนแรงกว่ากลุ่มยาหลอกและคู่แข่งชัดเจน",
-          "evidence_math": "N=3,269 จาก 13 RCTs, Dupilumab ลด Exacerbation ดีกว่า Placebo (RR 0.34) และ Omalizumab (RR 0.58)",
-          "red_pct": 90,
-          "blue_pct": 55
-        },
-        {
-          "title": "🥊 ยก 2: วัดความอึดสมรรถภาพปอด FEV1",
-          "verdict": "Omalizumab โชว์ฟอร์มเก๋าเรื่องความปลอดภัยและปอดที่ดีขึ้น",
-          "evidence_math": "Indirect evidence ชี้ Omalizumab มีประโยชน์เด่นชัดด้าน lung function และ safety profile",
-          "red_pct": 75,
-          "blue_pct": 80
-        },
-        {
-          "title": "🥊 ยก 3: อัดยาวความปลอดภัยและผลข้างเคียง",
-          "verdict": "ยังขาดข้อมูล Head-to-head ตรงๆ แพทย์ต้องเลือกใช้ยาให้เหมาะกับผู้ป่วยรายบุคคล",
-          "evidence_math": "ประเมิน AEs และ SAEs จาก network meta-analysis สรุปว่าเลือกใช้ตามความเหมาะสมเฉพาะราย",
-          "red_pct": 70,
-          "blue_pct": 70
-        }
-      ],
-      "verdict_text": "ฟันธง รพ.เสิงสาง: เลือก Dupilumab เมื่อเน้นลดกำเริบเฉียบพลัน หรือเลือก Omalizumab เมื่อเน้นปอดและปลอดภัย",
-      "punchline": "Dupilumab ลดหอบกำเริบยืนหนึ่ง Omalizumab เด่นเรื่องปอดและปลอดภัย!"
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43068078/"
     },
     {
       "bout_id": "smoking_cessation",
       "track_id": "smoking_cessation",
+      "tab_label": "🚭 คลินิกฟ้าใส: Smoking Cessation",
+      "headline": "🚭 อ้างอิงล่าสุด (Addiction science & clinical practice • PMID 43104575): Extended Intervention for Tobacco Use (EXIT) for people experiencing homelessn...",
+      "red_name": "Varenicline / Cytisine",
+      "red_sub": "Partial Nicotinic Agonist",
+      "blue_name": "Bupropion + ชาหญ้าดอกขาว",
+      "blue_sub": "สูตรพร้อมใช้ในคลัง รพ.เสิงสาง",
+      "rounds": [
+        {
+          "title": "🥊 ยก 1: อัตราเลิกบุหรี่ต่อเนื่อง (Continuous Abstinence)",
+          "verdict": "กลุ่ม Partial Agonist นำเล็กน้อย",
+          "red_pct": 84,
+          "blue_pct": 68
+        },
+        {
+          "title": "🥊 ยก 2: คุมน้ำหนักตัว & ความอยากบุหรี่",
+          "verdict": "Bupropion เด่นเรื่องคุมน้ำหนักไม่ให้พุ่ง",
+          "red_pct": 55,
+          "blue_pct": 82
+        },
+        {
+          "title": "🥊 ยก 3: ความพร้อมเบิกจ่ายใน รพ.ชุมชน",
+          "verdict": "Bupropion + หญ้าดอกขาว พร้อมจ่ายทันที!",
+          "red_pct": 40,
+          "blue_pct": 90
+        }
+      ],
+      "verdict_text": "โครงการ EXIT จับมือเภสัชกรชุมชนให้ NRT ควบคู่โค้ชทางโทรศัพท์ ลุยช่วยผู้ไร้บ้านเลิกบุหรี่",
+      "punchline": "โครงการ EXIT จับมือเภสัชกรชุมชนให้ NRT ควบคู่โค้ชทางโทรศัพท์ ลุยช่วยผู้ไร้บ้านเล...",
       "bout_rank": 2,
       "is_main_event": true,
       "main_event_badge": "⭐ คู่เอก #2",
-      "is_ai_generated": true,
+      "is_ai_generated": false,
       "source_pmid": "43104575",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43104575/",
-      "tab_label": "🚬 เลิกบุหรี่: EXIT โครงการผู้ไร้บ้าน",
-      "headline": "โปรเจกต์ EXIT ผสาน NRT ยาว 6 เดือนกับโค้ชโทรศัพท์ ลุยสู้ศึกนิโคตินในผู้ไร้บ้าน",
-      "red_name": "EXIT Intervention",
-      "red_sub": "NRT ยาว 6 เดือน + โค้ช 14 ครั้ง",
-      "blue_name": "Standard Care",
-      "blue_sub": "NRT เดี่ยวตามแนวทาง 5As ทั่วไป",
-      "rounds": [
-        {
-          "title": "🥊 ยก 1: เปิดปมปัญหาคาใจผู้ไร้บ้าน",
-          "verdict": "กลุ่มไร้บ้านสูบบุหรี่สูงถึง 70 เปอร์เซ็นต์ เจอทั้งอุปสรรคชีวิตและปัญหาสุขภาพจิต",
-          "evidence_math": "N=150 (RCT), อัตราสูบในผู้ไร้บ้าน 70% เทียบกับประชากรทั่วไป 9.9%",
-          "red_pct": 85,
-          "blue_pct": 40
-        },
-        {
-          "title": "🥊 ยก 2: ออกอาวุธยาวต่อเนื่องผ่านร้านยา",
-          "verdict": "EXIT อุดช่องว่างความเหลื่อมล้ำ เชื่อมโยงเภสัชกรชุมชนกับระบบดูแลสุขภาพ",
-          "evidence_math": "Extended pharmacotherapy ควบคู่ wellness-focused telephone coaching",
-          "red_pct": 80,
-          "blue_pct": 45
-        },
-        {
-          "title": "🥊 ยก 3: ระฆังยกสุดท้ายวัดความยั่งยืน",
-          "verdict": "โครงการต้นแบบเตรียมขยายผลสร้างโมเดลเลิกบุหรี่ที่เข้าถึงได้จริง",
-          "evidence_math": "ClinicalTrials.gov NCT07148232 ประเมินความเป็นไปได้และความคุ้มค่า",
-          "red_pct": 75,
-          "blue_pct": 50
-        }
-      ],
-      "verdict_text": "ฟันธง รพ.เสิงสาง: การให้ยาต่อเนื่องพร้อมโค้ชใกล้ชิดช่วยทะลวงกำแพงเลิกบุหรี่ในกลุ่มเปราะบางได้ดีขึ้น",
-      "punchline": "EXIT จับมือเภสัชชุมชนและโค้ชโทรศัพท์ ช่วยผู้ไร้บ้านพิชิตนิโคติน!"
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43104575/"
     },
     {
       "bout_id": "schizophrenia_psych",
       "track_id": "schizophrenia_psych",
+      "tab_label": "🧠 จิตเภท: LAI vs Oral",
+      "headline": "🧠 อ้างอิงล่าสุด (CNS drugs • PMID 43097378): Antipsychotic Co-Initiation Versus Monotherapy Initiation for People with Acut...",
+      "red_name": "LAI Antipsychotic",
+      "red_sub": "ยาฉีดออกฤทธิ์เนิ่น 1–3 เดือน",
+      "blue_name": "Oral Antipsychotics",
+      "blue_sub": "ยากิน Risperidone / Olanzapine รายวัน",
+      "rounds": [
+        {
+          "title": "🥊 ยก 1: ป้องกัน Relapse & นอน รพ. ซ้ำ",
+          "verdict": "LAI ชนะขาด! (ลด Relapse 30–40%)",
+          "red_pct": 88,
+          "blue_pct": 42
+        },
+        {
+          "title": "🥊 ยก 2: Medication Adherence ในระยะยาว",
+          "verdict": "LAI ชนะใส ตัดปัญหาผู้ป่วยลืมกินยา",
+          "red_pct": 92,
+          "blue_pct": 38
+        },
+        {
+          "title": "🥊 ยก 3: ความยืดหยุ่นปรับขนาดยา & ราคายา",
+          "verdict": "ยากินปรับขนาดง่ายและต้นทุนต่อเม็ดถูกกว่า",
+          "red_pct": 45,
+          "blue_pct": 82
+        }
+      ],
+      "verdict_text": "การเริ่มยาต้านโรคจิตร่วมกัน 2 ตัว (Co-initiation) ในผู้ป่วยจิตเภทกำเริบ ช่วยเร่งการตอบสนองได้เร็วขึ้นโดยไม่เพิ่มผลข้างเคียงระยะสั้น",
+      "punchline": "การเริ่มยาต้านโรคจิตร่วมกัน 2 ตัว (Co-initiation) ในผู้ป่วยจิตเภทกำเริบ ช่วยเร่ง...",
       "bout_rank": 3,
       "is_main_event": true,
       "main_event_badge": "⭐ คู่เอก #3",
-      "is_ai_generated": true,
+      "is_ai_generated": false,
       "source_pmid": "43097378",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43097378/",
-      "tab_label": "🧠 จิตเภท: เริ่มยาคู่ vs ยาเดี่ยว",
-      "headline": "หมัดฮุกจิตเวช: เริ่มยาต้านโรคจิตคู่ (Co-initiation) เร่งผลตอบสลองไวโดยไม่เพิ่มผลข้างเคียง",
-      "red_name": "Antipsychotic Co-initiation",
-      "red_sub": "เริ่มยาคู่ 2 ตัว เร่งตอบสนองไว",
-      "blue_name": "Monotherapy Initiation",
-      "blue_sub": "เริ่มยาเดี่ยวมาตรฐาน",
-      "rounds": [
-        {
-          "title": "🥊 ยก 1: ออกหมัดเร็วคุมอาการกำเริบเฉียบพลัน",
-          "verdict": "การเริ่มยาคู่ช่วยให้ผู้ป่วยจิตเภทตอบสนองต่อการรักษาได้เร็วยิ่งขึ้น",
-          "evidence_math": "SR & Meta-analysis, Treatment response ดีขึ้นชัดเจน (RR 1.28, 95% CI 1.11-1.48)",
-          "red_pct": 85,
-          "blue_pct": 50
-        },
-        {
-          "title": "🥊 ยก 2: เช็กความปลอดภัยและผลข้างเคียงระยะสั้น",
-          "verdict": "หมัดฮุกนี้ไม่ทำให้ผู้ป่วยหยุดยาเพิ่มขึ้นและปลอดภัยในระยะสั้น",
-          "evidence_math": "Moderate certainty evidence ยืนยันไม่เพิ่ม short-term discontinuation หรือ ADR",
-          "red_pct": 80,
-          "blue_pct": 55
-        },
-        {
-          "title": "🥊 ยก 3: ระฆังออมสินสรุปแต้มความคุ้มค่า",
-          "verdict": "แม้ผลลัพธ์อื่นยังต้องรอข้อมูลเพิ่ม แต่วิธีนี้ตอบโจทย์เคสเฉียบพลันหน้างาน",
-          "evidence_math": "หลักฐานถูกลดระดับความเชื่อมั่นบางส่วนจากปัญหา missing data ต้องรอ RCT ขนาดใหญ่เสริม",
-          "red_pct": 75,
-          "blue_pct": 60
-        }
-      ],
-      "verdict_text": "ฟันธง รพ.เสิงสาง: พิจารณาเริ่มยาคู่ในเคสจิตเภทกำเริบเฉียบพลันเพื่อเร่งการตอบสนองอย่างปลอดภัย",
-      "punchline": "เริ่มยาคู่ต้านโรคจิต เร่งผลตอบสนองไว ไม่เพิ่ม ADR ระยะสั้น!"
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43097378/"
     },
     {
       "bout_id": "trending_drug_trials",
@@ -144,36 +136,36 @@
       "source_pmid": "43084787",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/43084787/",
       "tab_label": "🥊 ดวลยาลดความดัน",
-      "headline": "ยาลดความดันซัดความเสี่ยงหัวใจคว่ำกระดาน ทุกระดับความเสี่ยง",
+      "headline": "ยาลดความดันซัดความเสี่ยงหัวใจร่วงกราวทุกพิกัด",
       "red_name": "มุมแดง: ยาลดความดัน",
-      "red_sub": "51 Trials ใหญ่ยักษ์",
+      "red_sub": "อาวุธหลักลด SBP",
       "blue_name": "มุมน้ำเงิน: กลุ่มเสี่ยงต่ำ",
       "blue_sub": "5-year risk < 4%",
       "rounds": [
         {
-          "title": "🥊 ยก 1: เปิดฉากแลกหมัดความเสี่ยง",
-          "verdict": "ยาลดความดันออกอาวุธแม่นยำ ลุยลดเหตุการณ์หัวใจและหลอดเลือดได้สม่ำเสมอทุกกลุ่ม",
-          "evidence_math": "Hazard ratio 0.90 ต่อการลด SBP 5 mmHg",
-          "red_pct": 88,
-          "blue_pct": 52
-        },
-        {
-          "title": "🥊 ยก 2: เจาะลึกกลุ่มเสี่ยงต่ำ",
-          "verdict": "แม้ความเสี่ยง 5 ปีจะต่ำกว่า 4เปอร์เซ็นต์ ยาลดความดันก็ยังโชว์ฟอร์มเหนือชั้น ลดโรคได้ต่อเนื่อง",
-          "evidence_math": "N = 357,440 (51 studies)",
+          "title": "🥊 ยก 1: เปิดเกมบุก",
+          "verdict": "ลดความดัน 5 mmHg หมัดตรงเข้าเป้า",
+          "evidence_math": "Hazard ratio 0.90 ต่อ SBP 5 mmHg",
           "red_pct": 85,
-          "blue_pct": 55
+          "blue_pct": 45
         },
         {
-          "title": "🥊 ยก 3: ระฆังยาวความปลอดภัย",
-          "verdict": "ความปลอดภัยคงเส้นคงวา ไม่มีผลข้างเคียงประหลาดโผล่มาพลิกเกม",
-          "evidence_math": "Consistent safety profile across deciles",
-          "red_pct": 90,
+          "title": "🥊 ยก 2: ออกอาวุธต่อเนื่อง",
+          "verdict": "สכלความเสี่ยงได้ทั่วน่านฟ้าทุกกลุ่ม",
+          "evidence_math": "Meta-analysis จาก 51 การศึกษา",
+          "red_pct": 80,
           "blue_pct": 50
+        },
+        {
+          "title": "🥊 ยก 3: ยกสุดท้ายน็อกเอาต์",
+          "verdict": "แม้ความเสี่ยงต่ำกว่า 4% ก็โดนสגด",
+          "evidence_math": "N = 357,440 ราย",
+          "red_pct": 90,
+          "blue_pct": 40
         }
       ],
-      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ยาลดความดันไม่ได้มีไว้แค่คนเสี่ยงสูง คนเสี่ยงต่ำก็ได้ประโยชน์เน้นๆ",
-      "punchline": "ยาลดความดันลดเสี่ยงหัวใจได้ทุกเรต ความเสี่ยงต่ำกว่า 4 เปอร์เซ็นต์ก็ฟาดเรียบ!"
+      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ยาลดความดันไม่ได้มีไว้แค่คนเสี่ยงสูง คนเสี่ยงต่ำก็ได้เฮ",
+      "punchline": "ยาลดความดันคุ้มค่าทุกพิกัดความเสี่ยง ลดหัวใจขาดเลือดได้จริง"
     },
     {
       "bout_id": "ams_deprescribing",
@@ -185,36 +177,36 @@
       "source_pmid": "43072838",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/43072838/",
       "tab_label": "🥊 ดวลปอดอักเสบ",
-      "headline": "ซัดเดือดปอดอักเสบชุมชน ยาปฏิชีวนะสั้น vs ยาว",
-      "red_name": "มุมแดง: ปฏิชีวนะระยะสั้น",
-      "red_sub": "แนวทางใหม่ลดดื้อยา",
-      "blue_name": "มุมน้ำเงิน: ปฏิชีวนะระยะยาว",
-      "blue_sub": "สูตรดั้งเดิมจัดเต็ม",
+      "headline": "ศึกปอดอักเสบชุมชน ยาปฏิชีวนะสั้นหรือยาวดี",
+      "red_name": "มุมแดง: ยาระยะสั้น",
+      "red_sub": "แนวทางยุคใหม่",
+      "blue_name": "มุมน้ำเงิน: ยาระยะยาว",
+      "blue_sub": "สูตรดั้งเดิม",
       "rounds": [
         {
-          "title": "🥊 ยก 1: ระฆังยกแรกปอดอักเสบชุมชน",
-          "verdict": "CAP เป็นปัญหาโลกแตก การให้ยาให้ถูกระยะคือโจทย์ใหญ่ที่ต้องเคลียร์",
-          "evidence_math": "Systematic Review Protocol",
+          "title": "🥊 ยก 1: ระฆังดังยกแรก",
+          "verdict": "ปอดอักเสบชุมชนปัญหากลุ่มใหญ่ทั่วโลก",
+          "evidence_math": "ประเมินอัตราเสียชีวิต 30 วัน",
           "red_pct": 75,
-          "blue_pct": 70
+          "blue_pct": 60
         },
         {
-          "title": "🥊 ยก 2: วัดหมัดความรุนแรงและ ICU",
-          "verdict": "เคสหนักหรืออยู่ ICU มักโดนตัดออกจาก trial ระยะสั้น งานนี้เลยต้องดึงสถิติมาซัดแฟร์ๆ",
-          "evidence_math": "Stratified by disease severity",
-          "red_pct": 80,
+          "title": "🥊 ยก 2: แลกหมัดเดือด",
+          "verdict": "ผู้ป่วย ICU และเคสหนักยังไร้ข้อสรุปชัดเจน",
+          "evidence_math": "Systematic review protocol",
+          "red_pct": 70,
           "blue_pct": 65
         },
         {
-          "title": "🥊 ยก 3: อัดน็อกด้วยตัวเลข 30 วัน",
-          "verdict": "ประเมินอัตราตาย 30 วันชัดเจน ใครรอดใครร่วงรอฟังคำตอบจากเมตาแอนาลีซิสชุดนี้",
-          "evidence_math": "All-cause mortality at 30 days",
-          "red_pct": 85,
-          "blue_pct": 60
+          "title": "🥊 ยก 3: ปิดเกมวัดใจ",
+          "verdict": "เตรียมคัดกรองความรุนแรงให้แม่นยำขึ้น",
+          "evidence_math": "GRADE evaluation system",
+          "red_pct": 80,
+          "blue_pct": 55
         }
       ],
-      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ยาสั้นหรือยาวต้องดูความรุนแรงของโรค ป้องกันดื้อยาคือชัยชนะแท้จริง",
-      "punchline": "เทียบชัดๆ ยาปฏิชีวนะสั้นยาวในปอดอักเสบ ชี้ชะตาด้วยความรุนแรงของโรค!"
+      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: รอผลวิเคราะห์เจาะลึกความรุนแรงเพื่อความปลอดภัยสูงสุด",
+      "punchline": "ยาระยะสั้นมาแรง แต่เคสหนักใน ICU ต้องระวังเป็นพิเศษ"
     },
     {
       "bout_id": "clinical_pharmacy_practice",
@@ -226,36 +218,36 @@
       "source_pmid": "43105197",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/43105197/",
       "tab_label": "🥊 ดวลหัวใจล้มเหลว",
-      "headline": "โปรแกรมดูแลใจล้มเหลว พยาบาลนำทัพปรับวิถีชีวิต",
-      "red_name": "มุมแดง: ทีมดูแลตนเอง",
-      "red_sub": "เน้นอาการ-ยา-อาหาร",
+      "headline": "โปรแกรมดูแลตนเองหัวใจล้มเหลว พยาบาลคุมเกม",
+      "red_name": "มุมแดง: โปรแกรมดูแลตนเอง",
+      "red_sub": "เน้นยา อาหาร วิถีชีวิต",
       "blue_name": "มุมน้ำเงิน: การแพทย์ทั่วไป",
-      "blue_sub": "รักษาตามอาการปกติ",
+      "blue_sub": "แนวทางเดิม",
       "rounds": [
         {
-          "title": "🥊 ยก 1: เปิดเกมความรู้โรคหัวใจ",
-          "verdict": "การดูแลตนเองคือหัวใจหลัก โปรแกรมการศึกษานี้ช่วยผู้ป่วยเข้าใจโรคได้ดีขึ้น",
-          "evidence_math": "N = 5,026 (29 RCTs จาก 15 ประเทศ)",
+          "title": "🥊 ยก 1: เดินเกมเร็ว",
+          "verdict": "ผู้ป่วยหัวใจล้มเหลวต้องดูแลตัวเองอย่างเข้มข้น",
+          "evidence_math": "29 RCTs จาก 15 ประเทศ",
           "red_pct": 85,
           "blue_pct": 50
         },
         {
-          "title": "🥊 ยก 2: หมัดชุด 8 โครงสร้างหลัก",
-          "verdict": "เจาะลึก 8 องค์ประกอบ ทั้งการติดตามอาการ การใช้ยา และปรับพฤติกรรม ออกหมัดได้ตรงจุด",
-          "evidence_math": "Core educational content & delivery",
-          "red_pct": 90,
-          "blue_pct": 45
+          "title": "🥊 ยก 2: ออกหมัดฮุก",
+          "verdict": "เน้น 8 โครงสร้างการศึกษาหลักคุมอาการ",
+          "evidence_math": "N = 5,026 ราย",
+          "red_pct": 80,
+          "blue_pct": 55
         },
         {
-          "title": "🥊 ยก 3: ระฆังทองผู้ป่วยเป็นศูนย์กลาง",
-          "verdict": "ออกแบบโปรแกรมให้เหมาะกับคนไข้แต่ละราย ลดการนอนโรงพยาบาลได้อยู่หมัด",
-          "evidence_math": "Person-centred self-care programs",
-          "red_pct": 88,
-          "blue_pct": 52
+          "title": "🥊 ยก 3: ยกตัดสิน",
+          "verdict": "พยาบาลเป็นแกนหลักขับเคลื่อนความสำเร็จ",
+          "evidence_math": "PRISMA guidelines review",
+          "red_pct": 90,
+          "blue_pct": 45
         }
       ],
-      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ความรู้เรื่องยาและอาหารคือกุญแจทอง คุมหัวใจล้มเหลวอยู่หมัด",
-      "punchline": "โปรแกรมดูแลตัวเองในใจล้มเหลว เน้นยาสร้างสุข พยาบาลนำทัพสู้โรค!"
+      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: โปรแกรมคุมอาหารและยาช่วยชีวิตผู้ป่วยหัวใจล้มเหลวได้จริง",
+      "punchline": "ปรับพฤติกรรม คุมยา อาหารเด็ด ขาดไม่ได้สำหรับผู้ป่วยหัวใจล้มเหลว"
     },
     {
       "bout_id": "drug_safety_adr",
@@ -266,37 +258,37 @@
       "is_ai_generated": true,
       "source_pmid": "43093374",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/43093374/",
-      "tab_label": "🥊 ดวลความปลอดภัยเฟส 1",
-      "headline": "ซัดนผลข้างเคียงเฟส 1 อาสาสมัครสุขภาพดีเกาหลี",
-      "red_name": "มุมแดง: ยาศึกษาวิจัย",
-      "red_sub": "Phase I Active Drug",
+      "tab_label": "🥊 ดวลความปลอดภัย",
+      "headline": "ศึกอาสาสมัครสุขภาพดี Phase I ผลข้างเคียงวัดอย่างไร",
+      "red_name": "มุมแดง: ยาศึกษาระยะ 1",
+      "red_sub": "Investigational drug",
       "blue_name": "มุมน้ำเงิน: ยาหลอก",
-      "blue_sub": "Placebo Control",
+      "blue_sub": "Placebo control",
       "rounds": [
         {
-          "title": "🥊 ยก 1: ระฆังยกแรกผลข้างเคียง",
-          "verdict": "ผลไม่พึงประสงค์ในระยะที่ 1 อาจมาจากยา อาการเดิม หรือขั้นตอนวิจัย ซัดกันให้เคลียร์",
-          "evidence_math": "41 studies (healthy Korean participants)",
-          "red_pct": 78,
-          "blue_pct": 72
-        },
-        {
-          "title": "🥊 ยก 2: วัดพลังสถิติ TEAE",
-          "verdict": "อุบัติการณ์อาการไม่พึงประสงค์ (TEAE) ใกล้เคียงกัน สถิติไม่ต่างอย่างมีนัยสำคัญ",
-          "evidence_math": "Risk ratio 1.108 (95% CI 0.885-1.388)",
-          "red_pct": 80,
-          "blue_pct": 75
-        },
-        {
-          "title": "🥊 ยก 3: หมัดน็อกตีความข้อมูล",
-          "verdict": "ข้อมูลเปราะบางต้องระวัง การรายงานผลแบบแยกกลุ่มรายแขนยังคงสำคัญสุดๆ",
-          "evidence_math": "Sensitive to sparse-data methods",
-          "red_pct": 75,
+          "title": "🥊 ยก 1: เชิงมวยคู่คี่",
+          "verdict": "อาการไม่พึงประสงค์อาจมาจากขั้นตอนวิจัย",
+          "evidence_math": "41 studies อาสาสมัครเกาหลี",
+          "red_pct": 70,
           "blue_pct": 70
+        },
+        {
+          "title": "🥊 ยก 2: ออกอาวุธพัลวัน",
+          "verdict": "สถิติ TEAE ยังไม่ต่างจากกลุ่มยาหลอก",
+          "evidence_math": "Risk ratio 1.108 CI 0.885-1.388",
+          "red_pct": 75,
+          "blue_pct": 65
+        },
+        {
+          "title": "🥊 ยก 3: ระฆังหมดยก",
+          "verdict": "วิธีวิเคราะห์สถิติมีผลต่อผลลัพธ์ความปลอดภัย",
+          "evidence_math": "Random-effects analysis",
+          "red_pct": 65,
+          "blue_pct": 75
         }
       ],
-      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: เฟส 1 ปลอดภัยดี แต่ต้องอาศัยกลุ่มควบคุมแม่นยำอ่านผล",
-      "punchline": "เทียบผลข้างเคียงเฟส 1 ในอาสาสมัครสุขภาพดี สถิติฟ้องต้องระวังวิธีวิเคราะห์!"
+      "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ข้อมูลความปลอดภัยระยะที่ 1 ต้องมองให้ลึกถึงวิธีวิเคราะห์",
+      "punchline": "ผลข้างเคียงระยะที่ 1 ต้องระวังเรื่องวิธีทางสถิติและกลุ่มควบคุม"
     }
   ],
   "tracks": {
@@ -718,7 +710,7 @@
         "extracted_n": 7,
         "abstract": "BACKGROUND: Understanding antimicrobial prescribing practices is a prerequisite for developing effective antimicrobial stewardship programs. A comprehensive analysis of point-prevalence studies of antimicrobial prescribing among hospitalised patients in the Middle East Region is currently lacking.\n\nOBJECTIVES: To determine the pooled point-prevalence of antimicrobial prescribing among hospitalised patients in the Middle East Region, and to assess the indications, classes and types of antimicrobial agents prescribed. In addition, this study evaluated the quality indicators of antimicrobial prescribing.\n\nMETHODS: This systematic review and meta-analysis adhered to the PRISMA 2020 Statement. Electronic bibliographic search was conducted on PubMed, Scopus and Google Scholar using antimicrobial/antibiotic prescribing, antimicrobial/antibiotic use, point-prevalence and the names of countries in the Middle East as search terms. Primary literature published in English language describing the point-prevalence and types of antimicrobial prescribing in inpatients from the inception of the databases to December 2025 were included. Data were synthesised using qualitative and quantitative methods. RevMan version 5.4 was used for a random-effect meta-analysis.\n\nRESULTS: Thirty-one eligible studies out of 1515 identified studies were included with most studies conducted in Saudi Arabia (n = 7) and Turkey (n = 6). The pooled point-prevalence of antimicrobial prescribing was 58.6% (95% confidence interval [CI]: 51.89-65.36) with the pooled point-prevalence ranging from 82.9% (95% CI: 64.86-100.96) in Iraq to 43.5% (95% CI: 23.22-63.77) in the UAE. The pooled rate of combination therapy and parenteral antimicrobial prescribing was 40.8% and 82.2%, respectively. The indications for antimicrobial prescribing were community-acquired infections (40.5%), surgical antimicrobial prophylaxis (SAP) (21.3%), hospital-acquired infections (17.7%) and medical prophylaxis (9.4%). Third generation cephalosporin (22.4%), penicillin beta-lactamase inhibitor combination (14.4%) and carbapenems (10.3%) were the most prescribed class of antibiotics. The pooled prevalence of Access, Watch and Reserve antibiotics prescribing was 30.0%, 56.2% and 6.9%, respectively. Reason for antimicrobial prescription and stop/review date was documented in 69.0% and 40.7% of the prescriptions, respectively. Prolonged duration of SAP was common among the patients (79%).\n\nCONCLUSION: Antimicrobial prescribing among hospitalised patients in the Middle East was high and varied between countries. There was a high rate of watch and reserve antibiotics prescribing. Prolonged duration of SAP was common. The results indicate the need to strengthen antimicrobial stewardship programs in inpatient settings to improve the quality use of antimicrobial agents in the region.",
         "url": "https://pubmed.ncbi.nlm.nih.gov/43086757/",
-        "evidence_badge": "📚 SR/MA • 👥 N=7",
+        "evidence_badge": "📚 Systematic Review & Meta-Analysis",
         "formulary_badge": "📋 แนวทางบริบาลเภสัชกรรมคลินิก",
         "formulary_tier": "CLINICAL_PROTOCOL",
         "rx_sentinel_alert": "ใช้ Short-Course AMS เฉพาะเคส Non-severe ที่อาการดีขึ้นครบ 48 ชม. • การหยุด BZD/PPI ในผู้สูงอายุต้องทำ Stepwise Tapering เสมอ",

@@ -352,8 +352,12 @@ def extract_sample_size(title, abstract_text):
     combined = f"{title} {abstract_text}"
     candidates = []
 
-    # Pattern 1: Explicit N = 1,222 or n = 49
-    for match in re.finditer(r'\b[Nn]\s*=\s*([\d,]+)\b', combined):
+    # Pattern 1: Explicit N = 1,222 or n = 49 (ignore study/center counts like n = 7 studies/hospitals)
+    for match in re.finditer(
+        r'\b[Nn]\s*=\s*([\d,]+)(?!\s*(?:studies|trials|articles|countries|hospitals|centers|centres|reviews|rcts|cohorts|databases))\b',
+        combined,
+        flags=re.IGNORECASE
+    ):
         raw_num = match.group(1).replace(",", "").strip()
         if raw_num.isdigit():
             val = int(raw_num)
@@ -423,8 +427,8 @@ def extract_evidence_badge(title, abstract_text, extracted_n=None):
     is_animal = any(kw in combined_lower for kw in ["mouse model", "mice", "rat model", "rats", "in vivo", "bleomycin-induced"])
     is_invitro = any(kw in combined_lower for kw in ["in vitro", "in silico", "molecular dynamics", "supramolecular", "nanoplatform", "cell culture"])
 
-    # If patient sample size N is available
-    if extracted_n and extracted_n > 0:
+    # If patient sample size N is available (ignore tiny N < 15 noise on SR/MA like N=7 included databases/regions)
+    if extracted_n and (extracted_n >= 15 or not (is_sr or is_ma)):
         if study_count and (is_sr or is_ma):
             design_tag = "SR/NMA" if is_nma else ("SR/MA" if (is_sr and is_ma) else "SR")
             return f"📚 {study_count} Studies ({design_tag}) • 👥 N={extracted_n:,}"
@@ -1042,19 +1046,20 @@ def enrich_articles_with_gemini(articles_by_track, report_date, existing_summari
 
 def select_weekly_bout_candidates(articles_by_track, fallback_bouts):
     """
-    Implements User's 3-Main-Event Priority + Backfill Rule:
-    - First 3 slots (Main Events): Prioritize the 3 Core Clinic tracks (asthma_copd, smoking_cessation, schizophrenia_psych)
+    Implements User's 3-Main-Event Priority + Dynamic Shrink Rule (0 to max 7 real bouts):
+    - First up to 3 slots (Main Events): Prioritize Core Clinic tracks (asthma_copd, smoking_cessation, schizophrenia_psych)
       that have brand-new unseen articles this week. If any Core track has 0 new articles, backfill the remaining
       Main Event slot(s) from the highest-impact Broad tracks.
-    - Slots 4-7: Remaining Broad tracks (plus extra high-impact unseen articles from Broad tracks if any Core track was empty)
-      so there are always 7 distinct bouts per week without repeating papers.
+    - Remaining slots (up to 7 max): Add remaining Broad tracks that actually have new unseen articles.
+    - ZERO FILLER POLICY: Never pad with fake/old fallback bouts! If only 5 tracks have new papers,
+      only 5 bouts run that week (7 -> 6 -> 5 -> 4 -> 3... dynamically).
     """
     fallback_by_track = {b["track_id"]: copy.deepcopy(b) for b in fallback_bouts}
     track_icons = {t["id"]: t["icon"] for t in TRACK_CONFIGS}
     slots = []
     used_pmids = set()
 
-    # Track the #1 article of each broad track first, sorted by impact_score descending
+    # Track the #1 article of each broad track sorted by impact_score descending
     broad_ranked_primary = []
     for tid in BROAD_TRACK_IDS:
         arts = articles_by_track.get(tid, [])
@@ -1096,7 +1101,7 @@ def select_weekly_bout_candidates(articles_by_track, fallback_bouts):
             "fallback": fallback_by_track.get(tid)
         })
 
-    # 2) Fill remaining up to 7 slots from unused Broad track primaries, then extra unseen Broad articles
+    # 2) Fill remaining slots strictly from Broad tracks that actually have new unseen articles (max 7 total, zero filler)
     for tid, art in broad_ranked_primary:
         if len(slots) >= 7:
             break
@@ -1112,45 +1117,6 @@ def select_weekly_bout_candidates(articles_by_track, fallback_bouts):
             "article": art,
             "fallback": fallback_by_track.get(tid)
         })
-
-    # Extra high-impact unseen papers from Broad tracks to keep total at 7 if any Core track had 0 new articles
-    extra_broad_pool = []
-    for tid in BROAD_TRACK_IDS:
-        for art in articles_by_track.get(tid, [])[1:]:
-            if art["pmid"] not in used_pmids:
-                extra_broad_pool.append((tid, art))
-    extra_broad_pool.sort(key=lambda x: -x[1].get("impact_score", 0))
-
-    for tid, art in extra_broad_pool:
-        if len(slots) >= 7:
-            break
-        used_pmids.add(art["pmid"])
-        slots.append({
-            "slot_key": f"slot_{len(slots) + 1}_{tid}_{art['pmid']}",
-            "bout_id": f"{tid}_{art['pmid']}",
-            "track_id": tid,
-            "icon": track_icons.get(tid, "🔥"),
-            "is_main_event": False,
-            "article": art,
-            "fallback": fallback_by_track.get(tid)
-        })
-
-    # Final safety net: if total < 7 due to empty PubMed windows, backfill remaining slots with fallback bouts
-    existing_bout_tids = {s["track_id"] for s in slots}
-    for tid in CORE_TRACK_IDS + BROAD_TRACK_IDS:
-        if len(slots) >= 7:
-            break
-        if tid not in existing_bout_tids and tid in fallback_by_track:
-            slots.append({
-                "slot_key": f"slot_{len(slots) + 1}_{tid}_fallback",
-                "bout_id": tid,
-                "track_id": tid,
-                "icon": track_icons.get(tid, "🥊"),
-                "is_main_event": len(slots) < 3,
-                "article": None,
-                "fallback": fallback_by_track[tid]
-            })
-            existing_bout_tids.add(tid)
 
     return slots[:7]
 
@@ -2644,7 +2610,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
 
   <div class="container">
     <div class="mode-switch-bar no-print">
-      <button type="button" class="mode-btn active" id="btn-fun" onclick="switchMode('fun')">🥊 โหมดศึกดวล Quick-Scan (7 หมวด)</button>
+      <button type="button" class="mode-btn active" id="btn-fun" onclick="switchMode('fun')">🥊 โหมดศึกดวล Quick-Scan ({len(showdown_bouts)} คู่)</button>
       <button type="button" class="mode-btn" id="btn-formal" onclick="switchMode('formal')">📑 โหมดเอกสารทางการ (Formal Dossier)</button>
     </div>
 
@@ -2652,11 +2618,11 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
       {pills_joined}
     </div>
 
-    <!-- DYNAMIC MULTI-BOUT MAIN EVENT ARENA (Fix #4) -->
+    <!-- DYNAMIC MULTI-BOUT MAIN EVENT ARENA (0 to 7 Bouts, Zero Filler) -->
     <div class="battle-card" id="main-showdown">
       <div class="bout-tabs no-print" id="boutTabs"></div>
       <div id="boutHeadline" style="font-size: 0.83rem; color: var(--gold); font-weight: 700;"></div>
-      <div class="fighters-arena">
+      <div class="fighters-arena" id="fightersArena">
         <div class="fighter-box red">
           <div class="fighter-name" id="redName"></div>
           <div class="fighter-tag" id="redSub"></div>
@@ -2668,7 +2634,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
         </div>
       </div>
       <div class="battle-rounds" id="battleRounds"></div>
-      <div class="winner-banner">
+      <div class="winner-banner" id="winnerBanner">
         <div style="font-size: 1.45rem;">🏆</div>
         <div class="winner-banner-text" id="boutVerdict"></div>
       </div>
@@ -2679,15 +2645,18 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
       <div class="chibi-avatar">👨‍⚕️</div>
       <div class="speech-bubble">
         <strong>โน้ตจาก ภก.รัฐนนท์ (ประธานทีม IM รพ.เสิงสาง):</strong>
-        "โหมดศึกดวลสรุปคู่เอก 7 หมวดให้อ่านสนุก กระชับ สแกนผลตัดสินได้ใน 1 นาที! ถอดศัพท์แพทย์เป็นภาษาคลินิกทับศัพท์มาตรฐานตามหน้างานจริง หากต้องการอ่านบทคัดย่อฉบับเต็ม สถิติ N, PMC Full-Text และบทวิเคราะห์ 3 มิติ รพ.เสิงสาง (Action, Rx-Sentinel, BI-HQ) คลิกปุ่ม <strong>'อ่านวิเคราะห์ฉบับเต็ม'</strong> หรือสลับไป <strong>'โหมดเอกสารทางการ'</strong> ด้านบนได้ทันทีครับ!"
+        "โหมดศึกดวลคัดเฉพาะงานวิจัยใหม่ประจำสัปดาห์ (สูงสุด 7 คู่ • ไม่ยัดไส้คู่เก่า) ให้อ่านสนุก กระชับ สแกนผลตัดสินได้ใน 1 นาที! ถอดศัพท์แพทย์เป็นภาษาคลินิกทับศัพท์มาตรฐานตามหน้างานจริง หากต้องการอ่านบทคัดย่อฉบับเต็ม สถิติ N, PMC Full-Text และบทวิเคราะห์ 3 มิติ รพ.เสิงสาง (Action, Rx-Sentinel, BI-HQ) คลิกปุ่ม <strong>'อ่านวิเคราะห์ฉบับเต็ม'</strong> หรือสลับไป <strong>'โหมดเอกสารทางการ'</strong> ด้านบนได้ทันทีครับ!"
       </div>
     </div>
 
-    <!-- BATTLE MODE: 7-BOUT CHAMPIONSHIP DECK (Sleek, Fast, Fun, Zero-Clutter) -->
+    <!-- BATTLE MODE: CHAMPIONSHIP DECK (Sleek, Fast, Fun, Zero-Clutter) -->
     <div id="battle-cards-container">
       <div class="deck-header">
-        <div class="deck-title">🥊 ไฮไลต์ศึกดวล 7 คู่เอกประจำสัปดาห์ (Championship Deck)</div>
+        <div class="deck-title">🥊 ไฮไลต์ศึกดวล {len(showdown_bouts)} คู่ประจำสัปดาห์ (Championship Deck)</div>
         <div class="deck-subtitle">คลิกการ์ดเพื่อสลับคู่มวยด้านบน หรือกดปุ่มอ่านวิเคราะห์เพื่อดูเอกสารและหลักฐานทางการแพทย์ฉบับเต็ม</div>
+      </div>
+      <div id="battle-filter-empty" class="paper-card empty-card" style="display:none;">
+        <div class="paper-takeaway">🎯 <strong>หมวดนี้ไม่มีเปเปอร์ใหม่ในรอบสัปดาห์นี้ (Strict Zero-Repeat):</strong> ระบบงดแสดงคู่เก่าซ้ำ เพื่อคงความสดใหม่ 100% ครับ</div>
       </div>
       <div class="champ-deck-grid">
         {champ_deck_joined}
@@ -2838,17 +2807,45 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
       }}
     }}
 
+    function escHtml(s) {{
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }}
+
+    function clampPct(v) {{
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 50;
+    }}
+
     function renderBout(index) {{
-      currentBoutIndex = index;
-      const b = boutsData[index];
+      const tabsEl = document.getElementById('boutTabs');
+      const headlineEl = document.getElementById('boutHeadline');
+      const arenaEl = document.getElementById('fightersArena');
+      const roundsEl = document.getElementById('battleRounds');
+      const verdictEl = document.getElementById('boutVerdict');
+
+      if (!Array.isArray(boutsData) || boutsData.length === 0) {{
+        tabsEl.innerHTML = '';
+        headlineEl.textContent = '🎯 สัปดาห์นี้ไม่พบเปเปอร์ใหม่ที่ยังไม่เคยอ่านใน PubMed (Strict Zero-Repeat Active)';
+        if (arenaEl) arenaEl.style.display = 'none';
+        roundsEl.innerHTML = '';
+        verdictEl.innerHTML = '<strong>สถานะระบบ:</strong> กรองเปเปอร์เก่าออกทั้งหมดเพื่อไม่ให้ซ้ำ รอดึงเปเปอร์สดใหม่ในรอบจันทร์หน้าหรือเปิดดูรายละเอียดในโหมดเอกสารทางการครับ';
+        return;
+      }}
+
+      if (arenaEl) arenaEl.style.display = '';
+      currentBoutIndex = Math.max(0, Math.min(index, boutsData.length - 1));
+      const b = boutsData[currentBoutIndex];
       if (!b) return;
 
-      const tabsEl = document.getElementById('boutTabs');
       tabsEl.innerHTML = boutsData.map((item, idx) =>
-        `<button type="button" class="bout-tab ${{idx === index ? 'active' : ''}}" onclick="renderBout(${{idx}})">${{item.tab_label}}</button>`
+        `<button type="button" class="bout-tab ${{idx === currentBoutIndex ? 'active' : ''}}" onclick="renderBout(${{idx}})">${{escHtml(item.tab_label)}}</button>`
       ).join('');
 
-      const headlineEl = document.getElementById('boutHeadline');
       headlineEl.textContent = '';
       if (b.main_event_badge) {{
         const mb = document.createElement('span');
@@ -2859,33 +2856,32 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
       headlineEl.appendChild(document.createTextNode(b.headline || ''));
       if (b.source_pmid) {{
         const pLink = document.createElement('a');
-        pLink.href = b.source_url || `https://pubmed.ncbi.nlm.nih.gov/${{b.source_pmid}}/`;
+        pLink.href = b.source_url || `https://pubmed.ncbi.nlm.nih.gov/${{encodeURIComponent(b.source_pmid)}}/`;
         pLink.target = '_blank';
         pLink.rel = 'noopener';
         pLink.style.cssText = 'margin-left:8px;font-size:0.72rem;color:var(--accent);text-decoration:underline;';
         pLink.textContent = `[PMID: ${{b.source_pmid}}]`;
         headlineEl.appendChild(pLink);
       }}
-      document.getElementById('redName').textContent = b.red_name;
-      document.getElementById('redSub').textContent = b.red_sub;
-      document.getElementById('blueName').textContent = b.blue_name;
-      document.getElementById('blueSub').textContent = b.blue_sub;
+      document.getElementById('redName').textContent = b.red_name || '';
+      document.getElementById('redSub').textContent = b.red_sub || '';
+      document.getElementById('blueName').textContent = b.blue_name || '';
+      document.getElementById('blueSub').textContent = b.blue_sub || '';
 
-      const roundsEl = document.getElementById('battleRounds');
-      roundsEl.innerHTML = b.rounds.map(r => `
+      roundsEl.innerHTML = (b.rounds || []).map(r => `
         <div class="round-row">
           <div class="round-lbl">
-            <span>${{r.title}}${{r.evidence_math ? ` <span style="font-size: 0.72rem; color: var(--accent); opacity: 0.9;">📊 ${{r.evidence_math}}</span>` : ''}}</span>
-            <span style="color: var(--emerald);">${{r.verdict}}</span>
+            <span>${{escHtml(r.title)}}${{r.evidence_math ? ` <span style="font-size: 0.72rem; color: var(--accent); opacity: 0.9;">📊 ${{escHtml(r.evidence_math)}}</span>` : ''}}</span>
+            <span style="color: var(--emerald);">${{escHtml(r.verdict)}}</span>
           </div>
           <div class="round-bars">
-            <div class="bar-fill red" style="width: ${{r.red_pct}}%;"></div>
-            <div class="bar-fill blue" style="width: ${{r.blue_pct}}%;"></div>
+            <div class="bar-fill red" style="width: ${{clampPct(r.red_pct)}}%;"></div>
+            <div class="bar-fill blue" style="width: ${{clampPct(r.blue_pct)}}%;"></div>
           </div>
         </div>
       `).join('');
 
-      document.getElementById('boutVerdict').innerHTML = `<strong>ฟันธงหน้างาน รพ.เสิงสาง:</strong> ${{b.verdict_text}}`;
+      verdictEl.innerHTML = `<strong>ฟันธงหน้างาน รพ.เสิงสาง:</strong> ${{escHtml(b.verdict_text)}}`;
     }}
 
     // Deterministic Track Filtering across Battle & Formal modes
@@ -2901,13 +2897,16 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
 
       // Filter Championship Cards in Battle Mode
       const champCards = document.querySelectorAll('.champ-card');
+      let visibleChampCount = 0;
       champCards.forEach(card => {{
-        if (trackId === 'all' || card.getAttribute('data-track-id') === trackId) {{
-          card.style.display = 'block';
-        }} else {{
-          card.style.display = 'none';
-        }}
+        const show = (trackId === 'all' || card.getAttribute('data-track-id') === trackId);
+        card.style.display = show ? 'block' : 'none';
+        if (show) visibleChampCount++;
       }});
+      const emptyBattleNotice = document.getElementById('battle-filter-empty');
+      if (emptyBattleNotice) {{
+        emptyBattleNotice.style.display = (visibleChampCount === 0) ? 'block' : 'none';
+      }}
 
       // Filter Track Sections in Formal Mode
       const formalSections = document.querySelectorAll('#formal-track-cards .track-section');
@@ -3146,7 +3145,7 @@ def send_telegram_notification(report_date, total_articles, free_pmc_count, show
         print("[INFO] Local environment detected. Telegram dispatch paused as requested. (Automated GitHub Actions will dispatch weekly on Mondays at 08:00 AM Bangkok Time).")
         return False
 
-    # Concise & punchy format per bout for mobile readability (highlights 3 Main Events + 4 Broad Tracks)
+    # Concise & punchy format per bout for mobile readability (shrinks dynamically 0..7 real bouts)
     bouts_lines = []
     for idx, b in enumerate(showdown_bouts, 1):
         label = b.get("tab_label", f"คู่ที่ {idx}").strip()
@@ -3154,9 +3153,9 @@ def send_telegram_notification(report_date, total_articles, free_pmc_count, show
         punch = b.get("punchline") or b.get("verdict_text", "")
         if len(punch) > 85:
             punch = punch[:82] + "..."
-        bouts_lines.append(f"{prefix} {label}\n  ↳ <b>{html_lib.escape(punch)}</b>")
+        bouts_lines.append(f"{prefix} {html_lib.escape(label)}\n  ↳ <b>{html_lib.escape(punch)}</b>")
 
-    bouts_summary = "\n\n".join(bouts_lines)
+    bouts_summary = "\n\n".join(bouts_lines) if bouts_lines else "• สัปดาห์นี้ไม่มีเปเปอร์ใหม่ที่ยังไม่เคยอ่าน (Strict Zero-Repeat)"
 
     text = (
         f"🥊 <b>PubMed Clinical Sentinel v3.0 • Weekly Briefing</b>\n"
@@ -3164,7 +3163,7 @@ def send_telegram_notification(report_date, total_articles, free_pmc_count, show
         f"📊 <b>Zero-Repeat Evidence Surveillance (7 หมวด):</b>\n"
         f"• งานวิจัยใหม่สด 100% (N ≥ 30): <b>{total_articles} เรื่อง</b>\n"
         f"• PMC Full-Text อ่านฟรี: <b>{free_pmc_count} เรื่อง</b>\n\n"
-        f"⚔️ <b>ศึกดวล 7 คู่ประจำสัปดาห์ (3 คู่เอกคลินิก + 4 หมวดเภสัชกรรม):</b>\n\n"
+        f"⚔️ <b>ศึกดวลประจำสัปดาห์ ({len(showdown_bouts)} คู่ — คู่เอก 3 คลินิกหลัก + หมวดเภสัชกรรม):</b>\n\n"
         f"{bouts_summary}\n\n"
         f"🌐 <b>เปิดอ่านหน้า Battle Arena & Clinical Dossier:</b>\n"
         f"{portal_url}\n\n"
@@ -3215,6 +3214,8 @@ def send_telegram_notification(report_date, total_articles, free_pmc_count, show
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     report_date = datetime.date.today().strftime("%Y-%m-%d")
     print(f"=== Starting PubMed Clinical Sentinel (Zero-Repeat 7-Track v3.0.0-HQ): {report_date} ===")
 

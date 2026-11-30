@@ -199,7 +199,7 @@
 - 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43072838/)
 
 #### 2. Antimicrobial prescribing in acute care hospitals in the Middle East: a systematic review and meta-analysis of point-prevalence studies.
-- **วารสาร & PMID:** BMC infectious diseases • [PMID: 43086757](https://pubmed.ncbi.nlm.nih.gov/43086757/) • `📚 SR/MA • 👥 N=7` • `📊 Score 65/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13810909/)
+- **วารสาร & PMID:** BMC infectious diseases • [PMID: 43086757](https://pubmed.ncbi.nlm.nih.gov/43086757/) • `📚 Systematic Review & Meta-Analysis` • `📊 Score 65/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13810909/)
 - **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`
 - 🎯 **ใจความสำคัญ 1 บรรทัด:** ตะลึง! ผู้ป่วยในตะวันออกกลางได้รับยาต้านจุลชีพสูงถึง 58.6% แถมใช้กลุ่ม Watch/Reserve และให้ Surgical Prophylaxis นานเกินความจำเป็นเพียบ
 - 📊 **ตัวเลขผลลัพธ์สำคัญ:**

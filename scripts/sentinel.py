@@ -905,9 +905,9 @@ def parse_existing_markdown_summaries(reports_dir):
 
 
 GEMINI_MODELS_PRIORITY = [
-    "gemini-3.5-flash-lite",
+    "gemini-4-hydrogen",
     "gemini-3.8-flash",
-    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
     "gemini-flash-latest"
 ]
 
@@ -933,42 +933,62 @@ def _parse_lenient_json(raw_text):
         return json.loads(no_trailing)
 
 
+def _extract_interaction_text(res_data):
+    """Extracts text output from Interactions API REST steps array."""
+    parts = []
+    for step in res_data.get("steps", []):
+        if step.get("type") == "model_output":
+            for item in step.get("content", []):
+                if item.get("type") == "text" and item.get("text"):
+                    parts.append(item["text"])
+    return "".join(parts).strip()
+
+
 def _call_gemini_json(prompt, task_label="synthesis"):
-    """Calls Gemini JSON endpoint following 1945ae3 model priority, thinkingLevel=LOW for non-lite fallbacks, and token logging."""
+    """Calls Gemini Interactions REST API with Hydrogen-first priority, thinking_level=low, and token logging."""
     load_dotenv_if_exists()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print(f"[INFO] GEMINI_API_KEY missing; using deterministic fallback for {task_label}.")
         return None
 
+    url = "https://generativelanguage.googleapis.com/v1beta/interactions"
     for model_name in GEMINI_MODELS_PRIORITY:
         try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
             gen_cfg = {
                 "temperature": 0.2,
-                "maxOutputTokens": 4096,
-                "responseMimeType": "application/json",
+                "max_output_tokens": 8192,
             }
             if "lite" not in model_name:
-                gen_cfg["thinkingConfig"] = {"thinkingLevel": "LOW"}
+                gen_cfg["thinking_level"] = "low"
             req_body = {
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": gen_cfg,
+                "model": model_name,
+                "input": prompt,
+                "generation_config": gen_cfg,
+                "response_format": {
+                    "type": "text",
+                    "mime_type": "application/json",
+                },
             }
             req = urllib.request.Request(
                 url,
                 data=json.dumps(req_body).encode("utf-8"),
-                headers={"Content-Type": "application/json"}
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": api_key,
+                },
             )
             with urllib.request.urlopen(req, timeout=90) as resp:
                 res_data = json.loads(resp.read().decode("utf-8"))
-                um = res_data.get("usageMetadata", {})
+                usage = res_data.get("usage", {})
                 print(
-                    f"[INFO] Gemini [{task_label}] model={model_name} | "
-                    f"prompt={um.get('promptTokenCount', 0)} out={um.get('candidatesTokenCount', 0)} "
-                    f"think={um.get('thoughtsTokenCount', 0)}"
+                    f"[INFO] Gemini [{task_label}] model={model_name} (Interactions) | "
+                    f"in={usage.get('total_input_tokens', 0)} out={usage.get('total_output_tokens', 0)} "
+                    f"think={usage.get('total_thought_tokens', 0)}"
                 )
-                raw_text = res_data["candidates"][0]["content"]["parts"][0]["text"]
+                raw_text = _extract_interaction_text(res_data)
+                if not raw_text:
+                    raise ValueError("Empty model_output text in Interactions response")
                 return _parse_lenient_json(raw_text)
         except Exception as e:
             print(f"[WARN] Gemini [{task_label}] with {model_name} failed: {e}")

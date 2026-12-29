@@ -60,7 +60,7 @@ PAYLOAD_FILE = os.path.join(DATA_DIR, "latest_sentinel_payload.json")
 
 NCBI_ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 NCBI_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-USER_AGENT = "PubMedClinicalSentinel/2.2-HQ (nutcodelaw@gmail.com; Soeng Sang Hospital IM Team)"
+USER_AGENT = "PubMedClinicalSentinel/3.0-HQ (+https://github.com/NutCodeLaw/pubmed-clinical-sentinel; Soeng Sang Hospital IM Team)"
 
 REPORT_START_MARKER = "<!-- SENTINEL_REPORT_START -->"
 REPORT_END_MARKER = "<!-- SENTINEL_REPORT_END -->"
@@ -3280,7 +3280,7 @@ def send_telegram_notification(report_date, total_articles, free_pmc_count, show
                     pass
             print(f"[ERROR] Failed to send Telegram notification to {target}: {err_msg}")
             if "chat not found" in err_msg.lower():
-                print(f"  💡 คำแนะนำ: สำหรับ Channel/Group {target} กรุณาเชิญ @Google_Antigravity_alert_bot เข้ากลุ่มในฐานะ Administrator")
+                print(f"  💡 คำแนะนำ: สำหรับ Channel/Group {target} กรุณาเชิญ Telegram Bot ที่ตั้งค่าไว้เข้ากลุ่มในฐานะ Administrator")
 
     return success_count > 0
 
@@ -3379,11 +3379,11 @@ def main():
         "showdown_bouts": calculated_bouts,
         "tracks": articles_by_track,
         "allied_hq_consumers": {
-            "rx_sentinel_hq": "9c526177-b891-4897-9464-c241a9d83f00",
-            "nano_banana_visual_hq": "868c4bf8-e705-4425-a903-518e783cfacd",
-            "game_master_supreme_hq": "576e2ea3-d67e-495c-835e-e75fa1f1e557",
-            "the_economic_bi_hq": "2ac58029-fde8-4710-9f54-be162f70f3f4",
-            "notebooklm_refinery_hq": "8ae2bf04-9004-4f7e-9c39-8d3875f6f9dc"
+            "rx_sentinel_hq": "<INTERNAL_HQ_ID>",
+            "nano_banana_visual_hq": "<INTERNAL_HQ_ID>",
+            "game_master_supreme_hq": "<INTERNAL_HQ_ID>",
+            "the_economic_bi_hq": "<INTERNAL_HQ_ID>",
+            "notebooklm_refinery_hq": "<INTERNAL_HQ_ID>"
         }
     }
     save_json_file(PAYLOAD_FILE, payload_data)

@@ -745,10 +745,10 @@
     ]
   },
   "allied_hq_consumers": {
-    "rx_sentinel_hq": "9c526177-b891-4897-9464-c241a9d83f00",
-    "nano_banana_visual_hq": "868c4bf8-e705-4425-a903-518e783cfacd",
-    "game_master_supreme_hq": "576e2ea3-d67e-495c-835e-e75fa1f1e557",
-    "the_economic_bi_hq": "2ac58029-fde8-4710-9f54-be162f70f3f4",
-    "notebooklm_refinery_hq": "8ae2bf04-9004-4f7e-9c39-8d3875f6f9dc"
+    "rx_sentinel_hq": "<INTERNAL_HQ_ID>",
+    "nano_banana_visual_hq": "<INTERNAL_HQ_ID>",
+    "game_master_supreme_hq": "<INTERNAL_HQ_ID>",
+    "the_economic_bi_hq": "<INTERNAL_HQ_ID>",
+    "notebooklm_refinery_hq": "<INTERNAL_HQ_ID>"
   }
 }

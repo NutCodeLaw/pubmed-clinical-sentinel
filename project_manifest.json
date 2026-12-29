@@ -1,7 +1,7 @@
 {
   "project_name": "pubmed-clinical-sentinel",
   "project_title": "PubMed Clinical Sentinel & Multi-HQ Intelligence Grid",
-  "version": "3.0.0-HQ",
+  "version": "3.1.0-HQ",
   "lead_investigator": "ภก.รัฐนนท์ แสงไทยทวีพร (เภสัชกรชำนาญการ, ประธานทีม IM โรงพยาบาลเสิงสาง)",
   "official_workspace_path": "<LOCAL_WORKSPACE_ROOT>/pubmed-clinical-sentinel",
   "github_repository": "https://github.com/NutCodeLaw/pubmed-clinical-sentinel",
@@ -35,6 +35,15 @@
     "Fix #7: The Economic / BI-HQ integration (1-line Hospital Cost-Effectiveness & BIA)",
     "Fix #8: Standardized Multi-HQ output bus (data/latest_sentinel_payload.json)"
   ],
+  "lean_top5_v3_1": {
+    "max_weekly_articles": 5,
+    "core_clinics": 3,
+    "broad_top_k": 2,
+    "primary_model": "gemini-4-hydrogen",
+    "api": "Interactions REST v1beta (thinking_level=low)",
+    "abstract_condenser": "section-aware (CONCLUSIONS + RESULTS priority, bug-free bounded slices)",
+    "zero_repeat_ledger_policy": "persist displayed winning PMIDs only (<=5/week)"
+  },
   "active_tracks": [
     "Asthma & COPD Pharmacotherapy (Core Clinic, Adaptive 7->30->90d Zero-Repeat)",
     "Smoking Cessation Pharmacotherapy (Core Clinic, Adaptive 7->30->90d Zero-Repeat)",

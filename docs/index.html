@@ -16,7 +16,7 @@
       }
     } catch (e) {}
   </script>
-  <title>⚔️ Clinical Battle Arena (v3.0-HQ) | ภก.รัฐนนท์ แสงไทยทวีพร</title>
+  <title>⚔️ Clinical Battle Arena (v3.1.0-HQ) | ภก.รัฐนนท์ แสงไทยทวีพร</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800;900&family=Sarabun:wght@400;500;600;700&family=Bungee&display=swap" rel="stylesheet">
@@ -1113,32 +1113,32 @@
   </nav>
 
   <header class="arena-header">
-    <div class="live-tag">🟢 PUBMED SENTINEL v3.0-HQ • ZERO-REPEAT &amp; DYNAMIC ARENA</div>
+    <div class="live-tag">🟢 PUBMED SENTINEL v3.1.0-HQ • LEAN TOP-5 &amp; DYNAMIC ARENA</div>
     <h1 class="arena-title">⚔️ CLINICAL BATTLE ARENA</h1>
     <div class="arena-subtitle">ระบบเฝ้าระวังงานวิจัยยา PubMed รายสัปดาห์ (3 คลินิกหลัก + 4 หมวดเปิดกว้างเภสัชกรรมคลินิก &amp; ความปลอดภัย) • รพ.เสิงสาง</div>
     <div class="kpi-strip">
-      <div class="kpi-chip">📅 อัปเดตล่าสุด: <strong>2026-12-28</strong></div>
-      <div class="kpi-chip">📚 เปเปอร์ผ่านเกณฑ์: <strong>15 เรื่อง</strong></div>
-      <div class="kpi-chip">📖 PMC Full-Text: <strong>อ่านฟรี 12 เรื่อง</strong></div>
+      <div class="kpi-chip">📅 อัปเดตล่าสุด: <strong>2026-12-29</strong></div>
+      <div class="kpi-chip">📚 เปเปอร์ผ่านเกณฑ์: <strong>5 เรื่อง</strong></div>
+      <div class="kpi-chip">📖 PMC Full-Text: <strong>อ่านฟรี 2 เรื่อง</strong></div>
     </div>
     <button type="button" class="sound-btn no-print" onclick="playGong()">🔔 เคาะระฆังเปิดศึก (Fight Bell)</button>
   </header>
 
   <div class="container">
     <div class="mode-switch-bar no-print">
-      <button type="button" class="mode-btn active" id="btn-fun" onclick="switchMode('fun')">🥊 โหมดศึกดวล Quick-Scan (7 คู่)</button>
+      <button type="button" class="mode-btn active" id="btn-fun" onclick="switchMode('fun')">🥊 โหมดศึกดวล Quick-Scan (5 คู่)</button>
       <button type="button" class="mode-btn" id="btn-formal" onclick="switchMode('formal')">📑 โหมดเอกสารทางการ (Formal Dossier)</button>
     </div>
 
     <div class="filter-scroll no-print" id="trackPills">
-      <button class="pill-btn active" onclick="filterTrack('all', this)">🌟 ทั้งหมด (7 หมวด)</button>
-      <button class="pill-btn" data-pill-track="asthma_copd" onclick="filterTrack('asthma_copd', this)">🫁 Asthma/COPD <span class="pill-count">2</span></button>
-      <button class="pill-btn" data-pill-track="smoking_cessation" onclick="filterTrack('smoking_cessation', this)">🚭 เลิกบุหรี่ (Smoking) <span class="pill-count">2</span></button>
-      <button class="pill-btn" data-pill-track="schizophrenia_psych" onclick="filterTrack('schizophrenia_psych', this)">🧠 จิตเภท (Schizophrenia) <span class="pill-count">2</span></button>
-      <button class="pill-btn" data-pill-track="trending_drug_trials" onclick="filterTrack('trending_drug_trials', this)">🔥 Hot Drug Trials <span class="pill-count">3</span></button>
-      <button class="pill-btn" data-pill-track="clinical_pharmacy_practice" onclick="filterTrack('clinical_pharmacy_practice', this)">💊 Clinical Pharmacy <span class="pill-count">2</span></button>
-      <button class="pill-btn" data-pill-track="drug_safety_adr" onclick="filterTrack('drug_safety_adr', this)">⚠️ Drug Safety & ADR <span class="pill-count">2</span></button>
-      <button class="pill-btn" data-pill-track="ams_deprescribing" onclick="filterTrack('ams_deprescribing', this)">🛡️ AMS & Deprescribing <span class="pill-count">2</span></button>
+      <button class="pill-btn active" onclick="filterTrack('all', this)">🌟 ทั้งหมด (Top 5 / 7 หมวด)</button>
+      <button class="pill-btn" data-pill-track="asthma_copd" onclick="filterTrack('asthma_copd', this)">🫁 Asthma/COPD <span class="pill-count">1</span></button>
+      <button class="pill-btn" data-pill-track="smoking_cessation" onclick="filterTrack('smoking_cessation', this)">🚭 เลิกบุหรี่ (Smoking) <span class="pill-count">1</span></button>
+      <button class="pill-btn" data-pill-track="schizophrenia_psych" onclick="filterTrack('schizophrenia_psych', this)">🧠 จิตเภท (Schizophrenia) <span class="pill-count">1</span></button>
+      <button class="pill-btn" data-pill-track="trending_drug_trials" onclick="filterTrack('trending_drug_trials', this)">🔥 Hot Drug Trials <span class="pill-count">1</span></button>
+      <button class="pill-btn" data-pill-track="clinical_pharmacy_practice" onclick="filterTrack('clinical_pharmacy_practice', this)">💊 Clinical Pharmacy <span class="pill-count">0</span></button>
+      <button class="pill-btn" data-pill-track="drug_safety_adr" onclick="filterTrack('drug_safety_adr', this)">⚠️ Drug Safety & ADR <span class="pill-count">1</span></button>
+      <button class="pill-btn" data-pill-track="ams_deprescribing" onclick="filterTrack('ams_deprescribing', this)">🛡️ AMS & Deprescribing <span class="pill-count">0</span></button>
     </div>
 
     <!-- DYNAMIC MULTI-BOUT MAIN EVENT ARENA (0 to 7 Bouts, Zero Filler) -->
@@ -1168,33 +1168,33 @@
       <div class="chibi-avatar">👨‍⚕️</div>
       <div class="speech-bubble">
         <strong>โน้ตจาก ภก.รัฐนนท์ (ประธานทีม IM รพ.เสิงสาง):</strong>
-        "โหมดศึกดวลคัดเฉพาะงานวิจัยใหม่ประจำสัปดาห์ (สูงสุด 7 คู่ • ไม่ยัดไส้คู่เก่า) ให้อ่านสนุก กระชับ สแกนผลตัดสินได้ใน 1 นาที! ถอดศัพท์แพทย์เป็นภาษาคลินิกทับศัพท์มาตรฐานตามหน้างานจริง หากต้องการอ่านบทคัดย่อฉบับเต็ม สถิติ N, PMC Full-Text และบทวิเคราะห์ 3 มิติ รพ.เสิงสาง (Action, Rx-Sentinel, BI-HQ) คลิกปุ่ม <strong>'อ่านวิเคราะห์ฉบับเต็ม'</strong> หรือสลับไป <strong>'โหมดเอกสารทางการ'</strong> ด้านบนได้ทันทีครับ!"
+        "โหมดศึกดวลคัดเฉพาะงานวิจัยฮอตประจำสัปดาห์ (สูงสุด 5 คู่จากเรดาร์ 7 หมวด • ไม่ยัดไส้คู่เก่า) ให้อ่านสนุก กระชับ สแกนผลตัดสินได้ใน 1 นาที! ถอดศัพท์แพทย์เป็นภาษาคลินิกทับศัพท์มาตรฐานตามหน้างานจริง หากต้องการอ่านบทคัดย่อฉบับเต็ม สถิติ N, PMC Full-Text และบทวิเคราะห์ 3 มิติ รพ.เสิงสาง (Action, Rx-Sentinel, BI-HQ) คลิกปุ่ม <strong>'อ่านวิเคราะห์ฉบับเต็ม'</strong> หรือสลับไป <strong>'โหมดเอกสารทางการ'</strong> ด้านบนได้ทันทีครับ!"
       </div>
     </div>
 
     <!-- BATTLE MODE: CHAMPIONSHIP DECK (Sleek, Fast, Fun, Zero-Clutter) -->
     <div id="battle-cards-container">
       <div class="deck-header">
-        <div class="deck-title">🥊 ไฮไลต์ศึกดวล 7 คู่ประจำสัปดาห์ (Championship Deck)</div>
+        <div class="deck-title">🥊 ไฮไลต์ศึกดวล 5 คู่ประจำสัปดาห์ (Championship Deck)</div>
         <div class="deck-subtitle">คลิกการ์ดเพื่อสลับคู่มวยด้านบน หรือกดปุ่มอ่านวิเคราะห์เพื่อดูเอกสารและหลักฐานทางการแพทย์ฉบับเต็ม</div>
       </div>
       <div id="battle-filter-empty" class="paper-card empty-card" style="display:none;">
-        <div class="paper-takeaway">🎯 <strong>หมวดนี้ไม่มีเปเปอร์ใหม่ในรอบสัปดาห์นี้ (Strict Zero-Repeat):</strong> ระบบงดแสดงคู่เก่าซ้ำ เพื่อคงความสดใหม่ 100% ครับ</div>
+        <div class="paper-takeaway">🎯 <strong>หมวดนี้ไม่มีคู่มวยในรอบ Top 5 สัปดาห์นี้:</strong> อาจไม่พบเปเปอร์ใหม่ (Strict Zero-Repeat) หรือไม่ติด Top 2 หมวดเปิดกว้างที่คัดเข้าศึก — ระบบงดแสดงคู่เก่าซ้ำเพื่อคงความสดใหม่และกระชับ 100% ครับ</div>
       </div>
       <div class="champ-deck-grid">
         
         <div class="champ-card" data-track-id="asthma_copd" data-bout-id="asthma_copd" onclick="handleChampCardClick('asthma_copd', event)">
           <div class="champ-header">
-            <span class="champ-tag">🫁 หอบหืด vs ฟันผุ</span>
+            <span class="champ-tag">🫁 Biologics vs COPD</span>
             <span class="champ-status">⭐ คู่เอก #1</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 มุมแดง: หอบหืด &amp; ยาพ่น</div>
+            <div class="champ-fighter red">🔴 Type-2 Biologics</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 มุมน้ำเงิน: สุขภาพช่องปาก</div>
+            <div class="champ-fighter blue">🔵 Standard Care</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> เด็กหอบหืดใช้ยาพ่นเสี่ยงฟันผุ 73% OR 2.39 อย่าลืมบ้วนปากหลังพ่นยาทุกครั้ง!
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> Biologics ลดกำเริบ Eosinophilic COPD ได้จริง แต่ยังไม่ลดอัตราตาย
           </div>
           <div class="champ-footer">
             <button type="button" class="champ-read-btn" onclick="goToFormalTrack('asthma_copd')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
@@ -1203,16 +1203,16 @@
 
         <div class="champ-card" data-track-id="smoking_cessation" data-bout-id="smoking_cessation" onclick="handleChampCardClick('smoking_cessation', event)">
           <div class="champ-header">
-            <span class="champ-tag">🦷 แจกยา NRT คลินิกทันตกรรม</span>
+            <span class="champ-tag">🤰 บุหรี่ไฟฟ้า vs NRT</span>
             <span class="champ-status">⭐ คู่เอก #2</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 มุมแดง แจก NRT</div>
+            <div class="champ-fighter red">🔴 Behavioral + NRT</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 มุมน้ำเงิน ดูแลปกติ</div>
+            <div class="champ-fighter blue">🔵 E-Cigarettes</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> แจก NRT ที่คลินิกฟัน กระตุ้นคนไข้อยากเลิกบุหรี่พุ่ง 7 เท่า!
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> บุหรี่ไฟฟ้าในคนท้องไม่ปลอดภัย ใช้ Behavioral support และ NRT ดีกว่า
           </div>
           <div class="champ-footer">
             <button type="button" class="champ-read-btn" onclick="goToFormalTrack('smoking_cessation')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
@@ -1221,16 +1221,16 @@
 
         <div class="champ-card" data-track-id="schizophrenia_psych" data-bout-id="schizophrenia_psych" onclick="handleChampCardClick('schizophrenia_psych', event)">
           <div class="champ-header">
-            <span class="champ-tag">🧠 ยีนเสี่ยงจิตเภท vs การเรียนรู้</span>
+            <span class="champ-tag">🧠 จิตเภท vs ผลข้างเคียง</span>
             <span class="champ-status">⭐ คู่เอก #3</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 มุมแดง: ยีน SCHEMA32</div>
+            <div class="champ-fighter red">🔴 ผู้ป่วยจิตเภทหญิง</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 มุมน้ำเงิน: กลุ่มควบคุมปกติ</div>
+            <div class="champ-fighter blue">🔵 ผู้ป่วยจิตเภทชาย</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> ยีนเสี่ยง SCHEMA32 ตะบันสมองพัง การเรียนรู้ร่วง แถมดื้อยา!
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> ผู้ป่วยจิตเภทมีปัญหาทางเพศสูง 72.5% (หญิง 89%) ต้องหมั่นซักถาม
           </div>
           <div class="champ-footer">
             <button type="button" class="champ-read-btn" onclick="goToFormalTrack('schizophrenia_psych')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
@@ -1239,73 +1239,37 @@
 
         <div class="champ-card" data-track-id="drug_safety_adr" data-bout-id="drug_safety_adr" onclick="handleChampCardClick('drug_safety_adr', event)">
           <div class="champ-header">
-            <span class="champ-tag">🥊 ผิวหนัง ADC</span>
+            <span class="champ-tag">💉 วัคซีน RSV vs GBS</span>
             <span class="champ-status">🥊 ไฮไลต์ #4</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 ทีม ADC รักษามะเร็ง</div>
+            <div class="champ-fighter red">🔴 วัคซีน RSVpreF</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 ทีมพิษต่อผิวหนัง</div>
+            <div class="champ-fighter blue">🔵 กลุ่มไม่ฉีด/เฝ้าระวัง</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> ระวังผื่นผิวหนังจาก ADC รักษามะเร็ง คลินิกต้องเฝ้าระวังใกล้ชิด!
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> RSVpreF เสี่ยง GBS เพิ่ม ~17 ราย/ล้านโดส เฝ้าระวัง 42 วันหลังฉีด!
           </div>
           <div class="champ-footer">
             <button type="button" class="champ-read-btn" onclick="goToFormalTrack('drug_safety_adr')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
           </div>
         </div>
 
-        <div class="champ-card" data-track-id="clinical_pharmacy_practice" data-bout-id="clinical_pharmacy_practice" onclick="handleChampCardClick('clinical_pharmacy_practice', event)">
+        <div class="champ-card" data-track-id="trending_drug_trials" data-bout-id="trending_drug_trials" onclick="handleChampCardClick('trending_drug_trials', event)">
           <div class="champ-header">
-            <span class="champ-tag">🥊 เภสัชผู้สูงอายุ</span>
+            <span class="champ-tag">🫁 Sacituzumab+Pembro</span>
             <span class="champ-status">🥊 ไฮไลต์ #5</span>
           </div>
           <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 ทีมเภสัชคลินิก</div>
+            <div class="champ-fighter red">🔴 Sacituzumab + Pembro</div>
             <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 ทีมผู้ป่วยสูงวัย</div>
+            <div class="champ-fighter blue">🔵 Chemo + Pembro</div>
           </div>
           <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> เภสัชคลินิกช่วยลดความไม่เหมาะสมของยาในผู้สูงอายุได้อย่างแท้จริง!
-          </div>
-          <div class="champ-footer">
-            <button type="button" class="champ-read-btn" onclick="goToFormalTrack('clinical_pharmacy_practice')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
-          </div>
-        </div>
-
-        <div class="champ-card" data-track-id="trending_drug_trials" data-bout-id="trending_drug_trials" onclick="handleChampCardClick('trending_drug_trials', event)">
-          <div class="champ-header">
-            <span class="champ-tag">🥊 Mebufotenin ซึมเศร้า</span>
-            <span class="champ-status">🥊 ไฮไลต์ #6</span>
-          </div>
-          <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 ทีม Mebufotenin</div>
-            <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 ทีมซึมเศร้าดื้อยา</div>
-          </div>
-          <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> พ่นจมูก Mebufotenin ทางเลือกใหม่ซึมเศร้าดื้อยา ออกฤทธิ์ไวปลอดภัยสูง!
+            🎯 <strong>หมัดเด็ดฟันธง:</strong> Sacituzumab+Pembro ยืด mPFS 15.0 vs 5.7 เดือน (HR 0.49) ใน NSCLC!
           </div>
           <div class="champ-footer">
             <button type="button" class="champ-read-btn" onclick="goToFormalTrack('trending_drug_trials')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
-          </div>
-        </div>
-
-        <div class="champ-card" data-track-id="ams_deprescribing" data-bout-id="ams_deprescribing" onclick="handleChampCardClick('ams_deprescribing', event)">
-          <div class="champ-header">
-            <span class="champ-tag">🥊 เต้านมอักเสบวัว</span>
-            <span class="champ-status">🥊 ไฮไลต์ #7</span>
-          </div>
-          <div class="champ-matchup">
-            <div class="champ-fighter red">🔴 ทีมสัตวแพทย์โคนม</div>
-            <div class="champ-vs">VS</div>
-            <div class="champ-fighter blue">🔵 ทีมเชื้อดื้อยา AMR</div>
-          </div>
-          <div class="champ-verdict">
-            🎯 <strong>หมัดเด็ดฟันธง:</strong> วิกฤตเต้านมอักเสบโคนมและเชื้อดื้อยา ต้องคุมเข้มการใช้ยาปฏิชีวนะ!
-          </div>
-          <div class="champ-footer">
-            <button type="button" class="champ-read-btn" onclick="goToFormalTrack('ams_deprescribing')">📄 อ่านวิเคราะห์ฉบับเต็มในโหมดทางการ →</button>
           </div>
         </div>
       </div>
@@ -1322,9 +1286,9 @@
           </div>
         </div>
         <div class="formal-meta-grid">
-          <div class="formal-meta-item">📅 <strong>วันที่จัดทำ:</strong> 2026-12-28</div>
-          <div class="formal-meta-item">📚 <strong>งานวิจัยผ่านเกณฑ์คัดกรอง N ≥ 30:</strong> 15 เรื่อง</div>
-          <div class="formal-meta-item">📖 <strong>วารสารเปิดอ่านฟรี PMC Full-Text:</strong> 12 เรื่อง</div>
+          <div class="formal-meta-item">📅 <strong>วันที่จัดทำ:</strong> 2026-12-29</div>
+          <div class="formal-meta-item">📚 <strong>งานวิจัยผ่านเกณฑ์คัดกรอง N ≥ 30:</strong> 5 เรื่อง</div>
+          <div class="formal-meta-item">📖 <strong>วารสารเปิดอ่านฟรี PMC Full-Text:</strong> 2 เรื่อง</div>
           <div class="formal-meta-item">👨‍⚕️ <strong>ผู้รับผิดชอบระบบ:</strong> ภก.รัฐนนท์ แสงไทยทวีพร (ภก.ชพ.)</div>
         </div>
       </div>
@@ -1351,28 +1315,28 @@
           
             <article class="paper-card">
               <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
+                <span class="formulary-tag tier-PTC_CANDIDATE">🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC</span>
                 <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 80/100</span>
-                  <span class="meta-badge n-badge">📚 20 Studies (SR/MA) • 👥 N=16,916</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13894447/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                  <span class="meta-badge impact-badge">📊 Score 69/100</span>
+                  <span class="meta-badge n-badge">📚 7 Studies (SR/NMA) • 👥 N=6,479</span>
+                  
                 </div>
               </div>
-              <h3 class="paper-title">1. The effect of asthma and its medication on dental caries in children: a systematic review and meta-analysis.</h3>
+              <h3 class="paper-title">1. Efficacy of Type-2-Targeting Biologics in Eosinophilic COPD Differs by Mechanism of Action: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.</h3>
               <div class="paper-meta">
-                📰 <strong>BMC oral health</strong> (2026 Oct) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43224326/" target="_blank">PMID: 43224326</a>
+                📰 <strong>Respiratory medicine</strong> (2026 Dec) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43240654/" target="_blank">PMID: 43240654</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> เด็กเป็นหอบหืดเสี่ยงฟันผุสูงขึ้น โดยเฉพาะการใช้ยาพ่นกลุ่ม Beta-2 agonists
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> Biologics ต้าน Type-2 ลดอาการกำเริบใน Eosinophilic COPD ได้จริง แต่ยังไม่ลดอัตราตาย
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 16,916 (20 studies)</li><li>Pooled Caries Prevalence = 73% (OR 2.39 vs non-asthma)</li></ul>
+                <ul><li>N=6,479: ลดกำเริบปานกลาง-รุนแรง RR 0.82 (p=0.005), รุนแรง RR 0.77</li><li>SGRQ ดีขึ้น -1.66 (p=0.007) แต่สมรรถภาพปอดและอัตราตายไม่ต่างกัน</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ย้ำเตือนทันตแพทย์และแพทย์ รพ.เสิงสาง แนะนำเด็กหอบหืดบ้วนปากหลังพ่นยาและตรวจสุขภาพช่องปากสม่ำเสมอ
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> คัดกรอง Eosinophil ใน COPD ที่กำเริบบ่อย เพื่อส่งต่อพิจารณา Biologics
                 </div>
                 <div class="hq-box rx-box">
                   🏥 <strong>Rx-Sentinel Safety Alert:</strong> ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์
@@ -1382,43 +1346,7 @@
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43224326/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
-                <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 71/100</span>
-                  <span class="meta-badge n-badge">👥 N=340 (RCT)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13896229/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">2. Disease burden, lung function, and treatment patterns among patients with uncontrolled asthma in Brazilian primary care: baseline data from the CuidAR cluster-randomized trial.</h3>
-              <div class="paper-meta">
-                📰 <strong>NPJ primary care respiratory medicine</strong> (2026 Dec) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43228761/" target="_blank">PMID: 43228761</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ผู้ป่วยหอบหืดในชุมชนคุมอาการไม่ได้ยังใช้ยาเดี่ยว SABA เกินความจำเป็นและเสี่ยงกำเริบสูง
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 340 (RCT baseline)</li><li>SABA Monotherapy = 49.8%</li><li>Post-BD FEV1 &lt; 80% = 61.9% in adults</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ลดการจ่าย SABA เดี่ยวที่ รพ.เสิงสาง และปรับมาใช้ ICS-containing therapy ตามแนวทางสากล
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการแอดมิดหรือลด Oral Steroid ได้ชัดเจน
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43228761/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43240654/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
         </section>
@@ -1427,33 +1355,33 @@
           <div class="track-header">
             <span class="track-icon">🚭</span>
             <h2 class="track-title">2. เภสัชบำบัดช่วยเลิกบุหรี่ (Smoking Cessation / คลินิกฟ้าใส)</h2>
-            <span class="track-window">สแกน 90 วัน (Zero-Repeat)</span>
+            <span class="track-window">สแกน 30 วัน (Zero-Repeat)</span>
           </div>
           
             <article class="paper-card">
               <div class="paper-top-bar">
                 <span class="formulary-tag tier-IN_FORMULARY">🟢 มีในคลังยา รพ.เสิงสาง</span>
                 <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 72/100</span>
-                  <span class="meta-badge n-badge">👥 N=1,196 (RCT)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13717405/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                  <span class="meta-badge impact-badge">📊 Score 49/100</span>
+                  <span class="meta-badge n-badge">📋 Clinical Guideline / Consensus</span>
+                  
                 </div>
               </div>
-              <h3 class="paper-title">1. Nicotine replacement therapy sampling for cigarette cessation in dental care: A National Dental Practice-Based Research Network cluster randomized clinical trial.</h3>
+              <h3 class="paper-title">1. E-Cigarette Use During Pregnancy: A Critical Narrative Review of Perinatal Outcomes and Clinical Implications.</h3>
               <div class="paper-meta">
-                📰 <strong>Addiction (Abingdon, England)</strong> (2027 Jan) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42845101/" target="_blank">PMID: 42845101</a>
+                📰 <strong>Rambam Maimonides medical journal</strong> (2026 Dec) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43159745/" target="_blank">PMID: 43159745</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การแจกตัวยา NRT เริ่มต้นในคลินิกทันตกรรมช่วยกระตุ้นความพยายามเลิกบุหรี่ได้ดีขึ้น
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> บุหรี่ไฟฟ้าในหญิงตั้งครรภ์ยังไม่ปลอดภัย ไม่แนะนำใช้เลิกบุหรี่ ใช้ NRT เป็นทางเลือกแรก
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 1,196 (RCT)</li><li>NRT use increased (50% vs 13%, aOR 7.39)</li><li>6-month abstinence = 8.4% vs 8.0% (NS)</li></ul>
+                <ul><li>หลักฐานไม่พบความปลอดภัยหรือประโยชน์ต่อทารกจากการใช้ร่วม</li><li>Guideline 2026 แนะนำ Behavioral support และ NRT เป็นอันดับแรก</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> บูรณาการการคัดกรองและให้คำแนะนำเลิกบุหรี่ร่วมกับการแจก NRT เบื้องต้นในคลินิกทันตกรรม รพ.เสิงสาง
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ห้ามแนะนำบุหรี่ไฟฟ้าในหญิงตั้งครรภ์ ให้คำปรึกษาเลิกบุหรี่ร่วมกับ NRT เมื่อจำเป็น
                 </div>
                 <div class="hq-box rx-box">
                   🏥 <strong>Rx-Sentinel Safety Alert:</strong> คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว
@@ -1463,43 +1391,7 @@
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42845101/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-IN_FORMULARY">🟢 มีในคลังยา รพ.เสิงสาง</span>
-                <div class="badge-group">
-                  <span class="meta-badge impact-badge">📊 Score 61/100</span>
-                  <span class="meta-badge n-badge">👥 N=408 (RCT)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13698943/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">2. Actívatexto: Advancing smoking cessation and physical activity among Latino adults. Study protocol for a randomized clinical trial.</h3>
-              <div class="paper-meta">
-                📰 <strong>Contemporary clinical trials</strong> (2026 Nov) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42833471/" target="_blank">PMID: 42833471</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> โครงการวิจัยผสมผสานข้อความมือถือและกิจกรรมทางกายเพื่อช่วยชาวลาตินอเมริกาเลิกบุหรี่
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 408 (RCT protocol)</li><li>Target: Cotinine-verified 7-day point prevalence abstinence at Month 6</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> นำแนวคิด Mobile Health (mHealth) มาปรับใช้ติดตามผู้ป่วยเลิกบุหรี่หรือโรคเรื้อรังผ่าน Line Official ของ รพ.เสิงสาง
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหัวใจและ COPD กำเริบ
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42833471/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43159745/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
         </section>
@@ -1508,69 +1400,33 @@
           <div class="track-header">
             <span class="track-icon">🧠</span>
             <h2 class="track-title">3. เภสัชบำบัดโรคจิตเภทและยาจิตเวช (Schizophrenia &amp; Psychopharmacology Clinic)</h2>
-            <span class="track-window">สแกน 30 วัน (Zero-Repeat)</span>
+            <span class="track-window">สแกน 7 วัน (Zero-Repeat)</span>
           </div>
           
             <article class="paper-card">
               <div class="paper-top-bar">
-                <span class="formulary-tag tier-IN_FORMULARY">🟢 มีในคลังยา รพ.เสิงสาง</span>
-                <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 70/100</span>
-                  <span class="meta-badge n-badge">📚 Meta-Analysis</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13888825/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">1. Cognitive and Educational Outcomes Among Carriers of Rare Variants in Schizophrenia-Related Genes.</h3>
-              <div class="paper-meta">
-                📰 <strong>Schizophrenia bulletin</strong> (2026 Oct) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43217711/" target="_blank">PMID: 43217711</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ผู้ป่วยที่มีความผิดปกติของยีนเสี่ยงโรคจิตเภทมีผลการเรียนรู้แย่และตอบสนองต่อยาวิถีทางยาก
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>SCHEMA32 carriers show lower educational attainment (P &lt; 0.001)</li><li>Higher mental/behavioral disorder risk (P = 0.004)</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> เฝ้าระวังผู้ป่วยจิตเภทที่มีอาการดื้อยาใน รพ.เสิงสาง พร้อมติดตามการใช้ยา Clozapine อย่างใกล้ชิด
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43217711/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
                 <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
                 <div class="badge-group">
-                  <span class="meta-badge impact-badge">📊 Score 60/100</span>
-                  <span class="meta-badge n-badge">📚 33 Studies (SR/MA)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13883739/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                  <span class="meta-badge impact-badge">📊 Score 66/100</span>
+                  <span class="meta-badge n-badge">📚 13 Studies (SR/MA)</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13914589/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
                 </div>
               </div>
-              <h3 class="paper-title">2. Interventions to reduce psychotropic polypharmacy and high-dose and off-label prescribing for mental health conditions: a systematic review and meta-analysis of randomised and non-randomised studies.</h3>
+              <h3 class="paper-title">1. Sexual Dysfunction in Indian Patients with Schizophrenia: A Systematic Review and Meta-analysis.</h3>
               <div class="paper-meta">
-                📰 <strong>BMC psychiatry</strong> (2026 Dec) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43206803/" target="_blank">PMID: 43206803</a>
+                📰 <strong>Indian journal of psychological medicine</strong> (2026 Dec) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43248913/" target="_blank">PMID: 43248913</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การทบทวนยาโดยผู้เชี่ยวชาญร่วมกับ Peer Feedback ช่วยลดการใช้ยาจิตเภทซ้ำซ้อนได้ดีที่สุด
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ภาวะหย่อนสมรรถภาพทางเพศพบสูงมาก (72.5%) ในผู้ป่วยจิตเภท โดยเฉพาะเพศหญิง
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 12,884 patients (33 studies)</li><li>Peer feedback reduction (RR = 0.53)</li><li>Psychotherapy + medication review reduction (RR = 0.73)</li></ul>
+                <ul><li>13 การศึกษา: ความชุกโดยรวม 72.5% (95% CI 54.3%-85.4%, I2=93%)</li><li>กลุ่มย่อย: หญิง 89%, ชาย 54%, ผสม 55% (ความเชื่อมั่นหลักฐานต่ำมาก)</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> จัดทีมสหวิชาชีพเภสัชกรและจิตแพทย์ รพ.เสิงสาง ทำ Peer Review ลด Polypharmacy ในผู้ป่วยจิตเวช
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ซักถามผลข้างเคียงทางเพศในผู้ป่วยจิตเภทที่รับยาต้านโรคจิต โดยเฉพาะเพศหญิง
                 </div>
                 <div class="hq-box rx-box">
                   🏥 <strong>Rx-Sentinel Safety Alert:</strong> Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome
@@ -1580,7 +1436,7 @@
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43206803/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43248913/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
         </section>
@@ -1596,62 +1452,26 @@
               <div class="paper-top-bar">
                 <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
                 <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 73/100</span>
-                  <span class="meta-badge n-badge">👥 N=74 (RCT)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13711228/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">1. Single Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression: A Randomized Clinical Trial.</h3>
-              <div class="paper-meta">
-                📰 <strong>JAMA</strong> (2026 Dec) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42931733/" target="_blank">PMID: 42931733</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> Mebufotenin พ่นจมูกออกฤทธิ์เร็วและปลอดภัย เป็นทางเลือกใหม่รักษาโรคซึมเศร้าดื้อยา
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 74 (Phase 2b RCT)</li><li>MADRS score change: -11.1 (12 mg) vs -5.5 (0.3 mg, P=0.003)</li><li>Discharge within 2 hours in 78-85%</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ติดตามข้อมูลความปลอดภัยและความพร้อมใช้ของยากลุ่ม Psychedelics นวัตกรรมใหม่ในอนาคต
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ประเมิน Cost-Effectiveness &amp; 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42931733/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
-                <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 72/100</span>
-                  <span class="meta-badge n-badge">👥 N=2,339 (RCT)</span>
+                  <span class="meta-badge impact-badge">📊 Score 69/100</span>
+                  <span class="meta-badge n-badge">👥 N=455 (RCT)</span>
                   
                 </div>
               </div>
-              <h3 class="paper-title">2. Retatrutide, a Triple Hormone Receptor Agonist, for Treatment of Obesity.</h3>
+              <h3 class="paper-title">1. Sacituzumab Tirumotecan plus Pembrolizumab in PD-L1-Negative Advanced NSCLC.</h3>
               <div class="paper-meta">
                 📰 <strong>The New England journal of medicine</strong> (2026 Nov) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42814954/" target="_blank">PMID: 42814954</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42929694/" target="_blank">PMID: 42929694</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> Retatrutide ยาลดระดับฮอร์โมน 3 ชนิด ช่วยลดน้ำหนักตัวและอาการปวดเข่าในคนอ้วนได้ดีเยี่ยม
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> Sacituzumab tirumotecan + Pembro ยืด PFS เหนือกว่า Chemo ใน NSCLC ที่ PD-L1 ลบ
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 2,339 (Phase 3 RCT)</li><li>Weight change: -25.0% (12 mg) vs -3.9% (Placebo, P&lt;0.001)</li></ul>
+                <ul><li>N=455 (Phase 3): mPFS 15.0 vs 5.7 เดือน (HR 0.49)</li><li>กลุ่มเป้าหมาย: Advanced nonsquamous NSCLC ที่ PD-L1-negative</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> เตรียมความพร้อมองค์ความรู้ยาฉีดลดน้ำหนักรุ่นใหม่ (Triple agonist) สำหรับรักษาโรคอ้วนซับซ้อนใน รพ.เสิงสาง
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ติดตามข้อมูลยากลุ่ม ADC ใหม่สำหรับส่งต่อผู้ป่วยมะเร็งปอด PD-L1 ลบที่ไม่มีกลายพันธุ์
                 </div>
                 <div class="hq-box rx-box">
                   🏥 <strong>Rx-Sentinel Safety Alert:</strong> ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง
@@ -1661,43 +1481,7 @@
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42814954/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
-                <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 72/100</span>
-                  <span class="meta-badge n-badge">👥 N=2,047 (RCT)</span>
-                  
-                </div>
-              </div>
-              <h3 class="paper-title">3. Retatrutide in adults with obesity and type 2 diabetes (TRIUMPH-2): a double-blind, parallel-group, randomised, placebo-controlled, phase 3 trial.</h3>
-              <div class="paper-meta">
-                📰 <strong>Lancet (London, England)</strong> (2026 Oct) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42810372/" target="_blank">PMID: 42810372</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> Retatrutide ลดน้ำหนักและคุมระดับน้ำตาลได้ดีในผู้ป่วยเบาหวานชนิดที่ 2 ที่มีภาวะอ้วน
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 2,047 (TRIUMPH-2 RCT)</li><li>Weight reduction: -16.8% (9mg) and -18.8% (12mg) vs -5.1% (Placebo, P&lt;0.0001)</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ระวังผลข้างเคียงระบบทางเดินอาหาร ความดันโลหิตต่ำ และอาการชาปลายประสาทเมื่อยาออกสู่ตลาดจริง
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ประเมิน Cost-Effectiveness &amp; 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/42810372/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42929694/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
         </section>
@@ -1709,78 +1493,9 @@
             <span class="track-window">สแกน 7 วัน (Zero-Repeat)</span>
           </div>
           
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
-                <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 76/100</span>
-                  <span class="meta-badge n-badge">👥 N=281 (RCT)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12247195/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">1. Impacts of a Clinical Pharmacy Consultation on Medication Adherence Barriers and Appropriateness in Geriatric Outpatients: A Randomized Controlled Trial.</h3>
-              <div class="paper-meta">
-                📰 <strong>Drugs &amp; aging</strong> (2026 Dec) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43231379/" target="_blank">PMID: 43231379</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> เภสัชกรคลินิกช่วยเพิ่มความเหมาะสมของยาในผู้สูงอายุ แต่ไม่ลดอุปสรรคการกินยาในระยะสั้น
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 281 (RCT)</li><li>STOPP criteria reduction: 63% vs 44% (P &lt; 0.02)</li><li>START criteria improvement: 48% vs 29% (P &lt; 0.02)</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> สนับสนุนให้เภสัชกร รพ.เสิงสาง เข้าร่วมตรวจประเมินและทบทวนยา (STOPP/START) ในคลินิกผู้สูงอายุ
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> เชื่อมข้อมูล Medication Reconciliation ตั้งแต่แรกรับถึงจำหน่าย (Discharge Counseling) พร้อมตรวจสอบ DRPs และ Adherence ซ้ำทุกนัด
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> บริการ MTM และ Med Rec โดยเภสัชกรช่วยลดมูลค่าค่ายาสูญเปล่าและลด 30-day Readmission สร้าง High ROI ให้ทีมสหวิชาชีพ
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43231379/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
-                <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 70/100</span>
-                  <span class="meta-badge n-badge">📚 29 Studies (SR/MA) • 👥 N=25,441</span>
-                  
-                </div>
-              </div>
-              <h3 class="paper-title">2. Glycemic Control in Adults With Type 2 Diabetes Using Smartphone Apps: Systematic Review and Meta-Analysis of Randomized Controlled Trials.</h3>
-              <div class="paper-meta">
-                📰 <strong>JMIR mHealth and uHealth</strong> (2026 Dec) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43233487/" target="_blank">PMID: 43233487</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> แอปพลิเคชันมือถือช่วยลดระดับ HbA1c ในผู้ป่วยเบาหวานได้จริง แต่หลักฐานยังมีความแน่นอนต่ำ
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 25,441 (29 RCTs)</li><li>Pooled HbA1c reduction = -0.51% (95% CI -0.68 to -0.35)</li><li>Only 6 studies measured genuine medication adherence</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> ส่งเสริมการใช้ Digital Health Tool ติดตามเบาหวาน รพ.เสิงสาง พร้อมกำหนดนิยาม Adherence ให้ชัดเจน
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> เชื่อมข้อมูล Medication Reconciliation ตั้งแต่แรกรับถึงจำหน่าย (Discharge Counseling) พร้อมตรวจสอบ DRPs และ Adherence ซ้ำทุกนัด
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> บริการ MTM และ Med Rec โดยเภสัชกรช่วยลดมูลค่าค่ายาสูญเปล่าและลด 30-day Readmission สร้าง High ROI ให้ทีมสหวิชาชีพ
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43233487/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
+            <div class="paper-card empty-card">
+              <div class="paper-takeaway">🏆 <strong>สถานะประจำสัปดาห์:</strong> คัดเฉพาะ Top 5 ฮอตสุดประจำสัปดาห์ — หมวดนี้มีเปเปอร์ใหม่แต่ไม่ติด Top 2 หมวดเปิดกว้างรอบนี้ (เก็บเปเปอร์ไว้พิจารณาสัปดาห์ถัดไปโดยไม่เผาสิทธิ์ Zero-Repeat)</div>
+            </div>
         </section>
 
         <section class="track-section" data-track-id="drug_safety_adr">
@@ -1794,26 +1509,26 @@
               <div class="paper-top-bar">
                 <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
                 <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 80/100</span>
-                  <span class="meta-badge n-badge">📚 19 Studies (SR) • 👥 N=7,986</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13889763/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
+                  <span class="meta-badge impact-badge">🔥 Impact 74/100</span>
+                  <span class="meta-badge n-badge">📚 4 Studies (SR/MA) • 👥 N=618,672</span>
+                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13910423/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
                 </div>
               </div>
-              <h3 class="paper-title">1. Skin toxicity associated with antibody-drug conjugates: a safety analysis based on clinical trials and the FDA adverse event reporting system.</h3>
+              <h3 class="paper-title">1. Guillain-Barré Syndrome After Respiratory Syncytial Virus Vaccination in Adults: A Systematic Review and Meta-Analysis of Randomised Trials and Post-Licensure Studies.</h3>
               <div class="paper-meta">
-                📰 <strong>Frontiers in medicine</strong> (2026) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43225157/" target="_blank">PMID: 43225157</a>
+                📰 <strong>Vaccines</strong> (2026 Dec) •
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43239576/" target="_blank">PMID: 43239576</a>
               </div>
               <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยา ADC รักษามะเร็งเพิ่มความเสี่ยงผื่นผิวหนังระดับ 1-2 ต้องเฝ้าระวังเป็นพิเศษ
+                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> วัคซีน RSVpreF ในผู้สูงอายุอาจเพิ่มความเสี่ยง GBS เล็กน้อย (~17 รายต่อล้านโดส)
               </div>
               <div class="paper-metrics">
                 <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 7,986 (19 RCTs + FAERS data)</li><li>Enfortumab vedotin and Sacituzumab govitecan show highest skin ADE signals</li></ul>
+                <ul><li>N=618,672 (6 RCTs): พบ GBS 6 รายหลังฉีด RSVpreF (RD 19.8/ล้าน)</li><li>10.1 ล้านโดส: เสี่ยง GBS ใน 42 วัน IRR 2.82 (ส่วนเกิน ~17/ล้านโดส)</li></ul>
               </div>
               <div class="hq-grid">
                 <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> เภสัชกรเคมีบำบัด รพ.เสิงสาง ต้องคอยตรวจประเมินผิวหนังและแนะนำการดูแลผิวเมื่อผู้ป่วยได้รับยากลุ่ม ADC
+                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> เฝ้าระวังอาการอ่อนแรงคล้าย GBS ภายใน 42 วันหลังฉีดวัคซีน RSVpreF ในผู้สูงอายุ
                 </div>
                 <div class="hq-box rx-box">
                   🏥 <strong>Rx-Sentinel Safety Alert:</strong> ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช
@@ -1823,43 +1538,7 @@
                 </div>
               </div>
               <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43225157/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
-                <div class="badge-group">
-                  <span class="meta-badge impact-badge">🔥 Impact 77/100</span>
-                  <span class="meta-badge n-badge">📚 11 Studies (SR/MA) • 👥 N=1,172</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13888633/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">2. Effectiveness of Novel Therapeutic Alternatives for the Treatment of Carbapenem-Resistant Enterobacterales Infections: A Systematic Review and Meta-Analysis.</h3>
-              <div class="paper-meta">
-                📰 <strong>Cureus</strong> (2026 Nov) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43219403/" target="_blank">PMID: 43219403</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> ยาต้านจุลชีพใหม่รักษาเชื้อ CRE ลดอัตราตายและลดพิษต่อไตได้ดีกว่ายาเดิม
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 1,172 (11 studies)</li><li>All-cause mortality RR = 0.62</li><li>Clinical cure RR = 1.60</li><li>AKI risk RR = 0.42</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> พิจารณาเบิกใช้ยาปฏิชีวนะใหม่ตามข้อบ่งชี้สำหรับเชื้อดื้อยาซับซ้อนใน รพ.เสิงสาง เพื่อลด AKI และเพิ่มอัตราหาย
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43219403/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43239576/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
               </div>
             </article>
         </section>
@@ -1871,78 +1550,9 @@
             <span class="track-window">สแกน 7 วัน (Zero-Repeat)</span>
           </div>
           
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
-                <div class="badge-group">
-                  <span class="meta-badge impact-badge">📊 Score 65/100</span>
-                  <span class="meta-badge n-badge">📚 9 Studies (SR/MA)</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13889938/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">1. Bovine Mastitis in Ethiopian Dairy Herds: A Systematic Review and Meta-Analysis of Prevalence, Risk Factors, Bacterial Pathogens, and Antimicrobial Resistance Profiles.</h3>
-              <div class="paper-meta">
-                📰 <strong>Veterinary medicine international</strong> (2026) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43225240/" target="_blank">PMID: 43225240</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> หลักฐานทางคลินิกล่าสุดจาก Veterinary medicine international: Bovine mastitis is one of the most economically important diseases of dairy cattle worldwide. In Ethiopia, numerous studies have investigated its occurrence, but reported prevalence varies substantially, while comprehens
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>N = 18,141 cows (51 studies)</li><li>Pooled Mastitis Prevalence = 45.3% (Subclinical 36.6%)</li><li>Staphylococcus aureus is predominant</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> บูรณาการความปลอดภัยทางอาหารและเฝ้าระวังการดื้อยา Antimicrobial Resistance (AMR) ข้ามสายพันธุ์
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ใช้ Short-Course AMS เฉพาะเคส Non-severe ที่อาการดีขึ้นครบ 48 ชม. • การหยุด BZD/PPI ในผู้สูงอายุต้องทำ Stepwise Tapering เสมอ
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ประหยัดงบยาปฏิชีวนะ 40–50% ต่อคอร์ส ลดเชื้อดื้อยาแพง และลด Polypharmacy Waste ในคลินิกผู้สูงอายุ
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43225240/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
-            <article class="paper-card">
-              <div class="paper-top-bar">
-                <span class="formulary-tag tier-CLINICAL_PROTOCOL">📋 แนวทางบริบาลเภสัชกรรมคลินิก</span>
-                <div class="badge-group">
-                  <span class="meta-badge impact-badge">📊 Score 62/100</span>
-                  <span class="meta-badge n-badge">📚 Systematic Review</span>
-                  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13898988/" target="_blank" class="meta-badge pmc-badge">📖 อ่านฟรี PMC Full-Text</a>
-                </div>
-              </div>
-              <h3 class="paper-title">2. Avoiding the Perfect Storm: Medication Reconciliation as a Diagnostic and Therapeutic Tool to Address Polypharmacy in Older Adults.</h3>
-              <div class="paper-meta">
-                📰 <strong>Cureus</strong> (2026 Nov) •
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43236938/" target="_blank">PMID: 43236938</a>
-              </div>
-              <div class="paper-takeaway">
-                🎯 <strong>ใจความสำคัญ 1 บรรทัด:</strong> การทบทวนยาและกระบวนการ Medication Reconciliation เป็นเครื่องมือสำคัญแก้ปัญหา Polypharmacy
-              </div>
-              <div class="paper-metrics">
-                <div class="metrics-header">📊 ตัวเลขผลลัพธ์สำคัญ:</div>
-                <ul><li>Systematic review integrating 7-step deprescribing framework for older adults</li><li>Addresses prescribing cascades and potentially inappropriate medications</li></ul>
-              </div>
-              <div class="hq-grid">
-                <div class="hq-box action-box">
-                  💡 <strong>สิ่งที่ต้องรู้ใน รพ.เสิงสาง:</strong> นำกรอบการทำงาน 7 ขั้นตอนของ Medication Reconciliation ไปใช้จริงในงานบริบาลเภสัชกรรมผู้สูงอายุ รพ.เสิงสาง
-                </div>
-                <div class="hq-box rx-box">
-                  🏥 <strong>Rx-Sentinel Safety Alert:</strong> ใช้ Short-Course AMS เฉพาะเคส Non-severe ที่อาการดีขึ้นครบ 48 ชม. • การหยุด BZD/PPI ในผู้สูงอายุต้องทำ Stepwise Tapering เสมอ
-                </div>
-                <div class="hq-box bi-box">
-                  💰 <strong>มุมมองความคุ้มค่า (BI-HQ):</strong> ประหยัดงบยาปฏิชีวนะ 40–50% ต่อคอร์ส ลดเชื้อดื้อยาแพง และลด Polypharmacy Waste ในคลินิกผู้สูงอายุ
-                </div>
-              </div>
-              <div class="paper-footer">
-                <a href="https://pubmed.ncbi.nlm.nih.gov/43236938/" target="_blank" class="read-btn">🔗 เปิดอ่านบทคัดย่อตัวเต็มบน PubMed →</a>
-              </div>
-            </article>
+            <div class="paper-card empty-card">
+              <div class="paper-takeaway">🏆 <strong>สถานะประจำสัปดาห์:</strong> คัดเฉพาะ Top 5 ฮอตสุดประจำสัปดาห์ — หมวดนี้มีเปเปอร์ใหม่แต่ไม่ติด Top 2 หมวดเปิดกว้างรอบนี้ (เก็บเปเปอร์ไว้พิจารณาสัปดาห์ถัดไปโดยไม่เผาสิทธิ์ Zero-Repeat)</div>
+            </div>
         </section>
         </div>
       </div>
@@ -1971,8 +1581,8 @@
   </dialog>
 
   <script>
-    const mdContent = "# 🩺 สรุปรายงานวิจัยทางคลินิก 7 หมวดสำคัญ (Clinical Pharmacy Research Update)\n**ประจำวันที่:** 2026-12-28 | **เวอร์ชันเครื่องยนต์:** `v3.0.0-HQ (Zero-Repeat PubMed & Dynamic Arena)`  \n*กลุ่มงานเภสัชกรรมและทีมสารสนเทศทางการแพทย์ (IM Team) โรงพยาบาลเสิงสาง*\n\n---\n\n### 1. 🫁 เภสัชบำบัดโรคหอบหืดและปอดอุดกั้นเรื้อรัง (Asthma & COPD Clinic)\n\n#### 1. The effect of asthma and its medication on dental caries in children: a systematic review and meta-analysis.\n- **วารสาร & PMID:** BMC oral health • [PMID: 43224326](https://pubmed.ncbi.nlm.nih.gov/43224326/) • `📚 20 Studies (SR/MA) • 👥 N=16,916` • `🔥 Impact 80/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13894447/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** เด็กเป็นหอบหืดเสี่ยงฟันผุสูงขึ้น โดยเฉพาะการใช้ยาพ่นกลุ่ม Beta-2 agonists\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 16,916 (20 studies)]\n  • [Pooled Caries Prevalence = 73% (OR 2.39 vs non-asthma)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ย้ำเตือนทันตแพทย์และแพทย์ รพ.เสิงสาง แนะนำเด็กหอบหืดบ้วนปากหลังพ่นยาและตรวจสุขภาพช่องปากสม่ำเสมอ\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการแอดมิดหรือลด Oral Steroid ได้ชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43224326/)\n\n#### 2. Disease burden, lung function, and treatment patterns among patients with uncontrolled asthma in Brazilian primary care: baseline data from the CuidAR cluster-randomized trial.\n- **วารสาร & PMID:** NPJ primary care respiratory medicine • [PMID: 43228761](https://pubmed.ncbi.nlm.nih.gov/43228761/) • `👥 N=340 (RCT)` • `🔥 Impact 71/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13896229/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ผู้ป่วยหอบหืดในชุมชนคุมอาการไม่ได้ยังใช้ยาเดี่ยว SABA เกินความจำเป็นและเสี่ยงกำเริบสูง\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 340 (RCT baseline)]\n  • [SABA Monotherapy = 49.8%]\n  • [Post-BD FEV1 < 80% = 61.9% in adults]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ลดการจ่าย SABA เดี่ยวที่ รพ.เสิงสาง และปรับมาใช้ ICS-containing therapy ตามแนวทางสากล\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการแอดมิดหรือลด Oral Steroid ได้ชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43228761/)\n\n---\n\n### 2. 🚭 เภสัชบำบัดช่วยเลิกบุหรี่ (Smoking Cessation / คลินิกฟ้าใส)\n\n#### 1. Nicotine replacement therapy sampling for cigarette cessation in dental care: A National Dental Practice-Based Research Network cluster randomized clinical trial.\n- **วารสาร & PMID:** Addiction (Abingdon, England) • [PMID: 42845101](https://pubmed.ncbi.nlm.nih.gov/42845101/) • `👥 N=1,196 (RCT)` • `🔥 Impact 72/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13717405/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟢 มีในคลังยา รพ.เสิงสาง`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การแจกตัวยา NRT เริ่มต้นในคลินิกทันตกรรมช่วยกระตุ้นความพยายามเลิกบุหรี่ได้ดีขึ้น\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 1,196 (RCT)]\n  • [NRT use increased (50% vs 13%, aOR 7.39)]\n  • [6-month abstinence = 8.4% vs 8.0% (NS)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** บูรณาการการคัดกรองและให้คำแนะนำเลิกบุหรี่ร่วมกับการแจก NRT เบื้องต้นในคลินิกทันตกรรม รพ.เสิงสาง\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหัวใจและ COPD กำเริบ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42845101/)\n\n#### 2. Actívatexto: Advancing smoking cessation and physical activity among Latino adults. Study protocol for a randomized clinical trial.\n- **วารสาร & PMID:** Contemporary clinical trials • [PMID: 42833471](https://pubmed.ncbi.nlm.nih.gov/42833471/) • `👥 N=408 (RCT)` • `📊 Score 61/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13698943/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟢 มีในคลังยา รพ.เสิงสาง`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** โครงการวิจัยผสมผสานข้อความมือถือและกิจกรรมทางกายเพื่อช่วยชาวลาตินอเมริกาเลิกบุหรี่\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 408 (RCT protocol)]\n  • [Target: Cotinine-verified 7-day point prevalence abstinence at Month 6]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** นำแนวคิด Mobile Health (mHealth) มาปรับใช้ติดตามผู้ป่วยเลิกบุหรี่หรือโรคเรื้อรังผ่าน Line Official ของ รพ.เสิงสาง\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหัวใจและ COPD กำเริบ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42833471/)\n\n---\n\n### 3. 🧠 เภสัชบำบัดโรคจิตเภทและยาจิตเวช (Schizophrenia & Psychopharmacology Clinic)\n\n#### 1. Cognitive and Educational Outcomes Among Carriers of Rare Variants in Schizophrenia-Related Genes.\n- **วารสาร & PMID:** Schizophrenia bulletin • [PMID: 43217711](https://pubmed.ncbi.nlm.nih.gov/43217711/) • `📚 Meta-Analysis` • `🔥 Impact 70/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13888825/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟢 มีในคลังยา รพ.เสิงสาง`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ผู้ป่วยที่มีความผิดปกติของยีนเสี่ยงโรคจิตเภทมีผลการเรียนรู้แย่และตอบสนองต่อยาวิถีทางยาก\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [SCHEMA32 carriers show lower educational attainment (P < 0.001)]\n  • [Higher mental/behavioral disorder risk (P = 0.004)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** เฝ้าระวังผู้ป่วยจิตเภทที่มีอาการดื้อยาใน รพ.เสิงสาง พร้อมติดตามการใช้ยา Clozapine อย่างใกล้ชิด\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43217711/)\n\n#### 2. Interventions to reduce psychotropic polypharmacy and high-dose and off-label prescribing for mental health conditions: a systematic review and meta-analysis of randomised and non-randomised studies.\n- **วารสาร & PMID:** BMC psychiatry • [PMID: 43206803](https://pubmed.ncbi.nlm.nih.gov/43206803/) • `📚 33 Studies (SR/MA)` • `📊 Score 60/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13883739/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การทบทวนยาโดยผู้เชี่ยวชาญร่วมกับ Peer Feedback ช่วยลดการใช้ยาจิตเภทซ้ำซ้อนได้ดีที่สุด\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 12,884 patients (33 studies)]\n  • [Peer feedback reduction (RR = 0.53)]\n  • [Psychotherapy + medication review reduction (RR = 0.73)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** จัดทีมสหวิชาชีพเภสัชกรและจิตแพทย์ รพ.เสิงสาง ทำ Peer Review ลด Polypharmacy ในผู้ป่วยจิตเวช\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43206803/)\n\n---\n\n### 4. 🔥 งานวิจัยยาตัวท็อปหลากหลายโรค (Hot Drug Trials • Top Core Journals)\n\n#### 1. Single Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression: A Randomized Clinical Trial.\n- **วารสาร & PMID:** JAMA • [PMID: 42931733](https://pubmed.ncbi.nlm.nih.gov/42931733/) • `👥 N=74 (RCT)` • `🔥 Impact 73/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13711228/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** Mebufotenin พ่นจมูกออกฤทธิ์เร็วและปลอดภัย เป็นทางเลือกใหม่รักษาโรคซึมเศร้าดื้อยา\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 74 (Phase 2b RCT)]\n  • [MADRS score change: -11.1 (12 mg) vs -5.5 (0.3 mg, P=0.003)]\n  • [Discharge within 2 hours in 78-85%]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ติดตามข้อมูลความปลอดภัยและความพร้อมใช้ของยากลุ่ม Psychedelics นวัตกรรมใหม่ในอนาคต\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประเมิน Cost-Effectiveness & 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42931733/)\n\n#### 2. Retatrutide, a Triple Hormone Receptor Agonist, for Treatment of Obesity.\n- **วารสาร & PMID:** The New England journal of medicine • [PMID: 42814954](https://pubmed.ncbi.nlm.nih.gov/42814954/) • `👥 N=2,339 (RCT)` • `🔥 Impact 72/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** Retatrutide ยาลดระดับฮอร์โมน 3 ชนิด ช่วยลดน้ำหนักตัวและอาการปวดเข่าในคนอ้วนได้ดีเยี่ยม\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 2,339 (Phase 3 RCT)]\n  • [Weight change: -25.0% (12 mg) vs -3.9% (Placebo, P<0.001)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** เตรียมความพร้อมองค์ความรู้ยาฉีดลดน้ำหนักรุ่นใหม่ (Triple agonist) สำหรับรักษาโรคอ้วนซับซ้อนใน รพ.เสิงสาง\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประเมิน Cost-Effectiveness & 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42814954/)\n\n#### 3. Retatrutide in adults with obesity and type 2 diabetes (TRIUMPH-2): a double-blind, parallel-group, randomised, placebo-controlled, phase 3 trial.\n- **วารสาร & PMID:** Lancet (London, England) • [PMID: 42810372](https://pubmed.ncbi.nlm.nih.gov/42810372/) • `👥 N=2,047 (RCT)` • `🔥 Impact 72/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** Retatrutide ลดน้ำหนักและคุมระดับน้ำตาลได้ดีในผู้ป่วยเบาหวานชนิดที่ 2 ที่มีภาวะอ้วน\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 2,047 (TRIUMPH-2 RCT)]\n  • [Weight reduction: -16.8% (9mg) and -18.8% (12mg) vs -5.1% (Placebo, P<0.0001)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ระวังผลข้างเคียงระบบทางเดินอาหาร ความดันโลหิตต่ำ และอาการชาปลายประสาทเมื่อยาออกสู่ตลาดจริง\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประเมิน Cost-Effectiveness & 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42810372/)\n\n---\n\n### 5. 💊 งานบริบาลเภสัชกรรมคลินิก & ความร่วมมือในการใช้ยา (Clinical Pharmacy & MTM)\n\n#### 1. Impacts of a Clinical Pharmacy Consultation on Medication Adherence Barriers and Appropriateness in Geriatric Outpatients: A Randomized Controlled Trial.\n- **วารสาร & PMID:** Drugs & aging • [PMID: 43231379](https://pubmed.ncbi.nlm.nih.gov/43231379/) • `👥 N=281 (RCT)` • `🔥 Impact 76/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12247195/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** เภสัชกรคลินิกช่วยเพิ่มความเหมาะสมของยาในผู้สูงอายุ แต่ไม่ลดอุปสรรคการกินยาในระยะสั้น\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 281 (RCT)]\n  • [STOPP criteria reduction: 63% vs 44% (P < 0.02)]\n  • [START criteria improvement: 48% vs 29% (P < 0.02)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** สนับสนุนให้เภสัชกร รพ.เสิงสาง เข้าร่วมตรวจประเมินและทบทวนยา (STOPP/START) ในคลินิกผู้สูงอายุ\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** เชื่อมข้อมูล Medication Reconciliation ตั้งแต่แรกรับถึงจำหน่าย (Discharge Counseling) พร้อมตรวจสอบ DRPs และ Adherence ซ้ำทุกนัด\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** บริการ MTM และ Med Rec โดยเภสัชกรช่วยลดมูลค่าค่ายาสูญเปล่าและลด 30-day Readmission สร้าง High ROI ให้ทีมสหวิชาชีพ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43231379/)\n\n#### 2. Glycemic Control in Adults With Type 2 Diabetes Using Smartphone Apps: Systematic Review and Meta-Analysis of Randomized Controlled Trials.\n- **วารสาร & PMID:** JMIR mHealth and uHealth • [PMID: 43233487](https://pubmed.ncbi.nlm.nih.gov/43233487/) • `📚 29 Studies (SR/MA) • 👥 N=25,441` • `🔥 Impact 70/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** แอปพลิเคชันมือถือช่วยลดระดับ HbA1c ในผู้ป่วยเบาหวานได้จริง แต่หลักฐานยังมีความแน่นอนต่ำ\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 25,441 (29 RCTs)]\n  • [Pooled HbA1c reduction = -0.51% (95% CI -0.68 to -0.35)]\n  • [Only 6 studies measured genuine medication adherence]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ส่งเสริมการใช้ Digital Health Tool ติดตามเบาหวาน รพ.เสิงสาง พร้อมกำหนดนิยาม Adherence ให้ชัดเจน\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** เชื่อมข้อมูล Medication Reconciliation ตั้งแต่แรกรับถึงจำหน่าย (Discharge Counseling) พร้อมตรวจสอบ DRPs และ Adherence ซ้ำทุกนัด\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** บริการ MTM และ Med Rec โดยเภสัชกรช่วยลดมูลค่าค่ายาสูญเปล่าและลด 30-day Readmission สร้าง High ROI ให้ทีมสหวิชาชีพ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43233487/)\n\n---\n\n### 6. ⚠️ ความปลอดภัยด้านยา, ADR, Drug Interactions & High-Alert Drugs\n\n#### 1. Skin toxicity associated with antibody-drug conjugates: a safety analysis based on clinical trials and the FDA adverse event reporting system.\n- **วารสาร & PMID:** Frontiers in medicine • [PMID: 43225157](https://pubmed.ncbi.nlm.nih.gov/43225157/) • `📚 19 Studies (SR) • 👥 N=7,986` • `🔥 Impact 80/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13889763/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยา ADC รักษามะเร็งเพิ่มความเสี่ยงผื่นผิวหนังระดับ 1-2 ต้องเฝ้าระวังเป็นพิเศษ\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 7,986 (19 RCTs + FAERS data)]\n  • [Enfortumab vedotin and Sacituzumab govitecan show highest skin ADE signals]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** เภสัชกรเคมีบำบัด รพ.เสิงสาง ต้องคอยตรวจประเมินผิวหนังและแนะนำการดูแลผิวเมื่อผู้ป่วยได้รับยากลุ่ม ADC\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43225157/)\n\n#### 2. Effectiveness of Novel Therapeutic Alternatives for the Treatment of Carbapenem-Resistant Enterobacterales Infections: A Systematic Review and Meta-Analysis.\n- **วารสาร & PMID:** Cureus • [PMID: 43219403](https://pubmed.ncbi.nlm.nih.gov/43219403/) • `📚 11 Studies (SR/MA) • 👥 N=1,172` • `🔥 Impact 77/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13888633/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ยาต้านจุลชีพใหม่รักษาเชื้อ CRE ลดอัตราตายและลดพิษต่อไตได้ดีกว่ายาเดิม\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 1,172 (11 studies)]\n  • [All-cause mortality RR = 0.62]\n  • [Clinical cure RR = 1.60]\n  • [AKI risk RR = 0.42]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** พิจารณาเบิกใช้ยาปฏิชีวนะใหม่ตามข้อบ่งชี้สำหรับเชื้อดื้อยาซับซ้อนใน รพ.เสิงสาง เพื่อลด AKI และเพิ่มอัตราหาย\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43219403/)\n\n---\n\n### 7. 🛡️ การใช้ยาสมเหตุผล: จัดการยาปฏิชีวนะ & ลดยาไม่เหมาะสม (AMS & Deprescribing)\n\n#### 1. Bovine Mastitis in Ethiopian Dairy Herds: A Systematic Review and Meta-Analysis of Prevalence, Risk Factors, Bacterial Pathogens, and Antimicrobial Resistance Profiles.\n- **วารสาร & PMID:** Veterinary medicine international • [PMID: 43225240](https://pubmed.ncbi.nlm.nih.gov/43225240/) • `📚 9 Studies (SR/MA)` • `📊 Score 65/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13889938/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** หลักฐานทางคลินิกล่าสุดจาก Veterinary medicine international: Bovine mastitis is one of the most economically important diseases of dairy cattle worldwide. In Ethiopia, numerous studies have investigated its occurrence, but reported prevalence varies substantially, while comprehens\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N = 18,141 cows (51 studies)]\n  • [Pooled Mastitis Prevalence = 45.3% (Subclinical 36.6%)]\n  • [Staphylococcus aureus is predominant]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** บูรณาการความปลอดภัยทางอาหารและเฝ้าระวังการดื้อยา Antimicrobial Resistance (AMR) ข้ามสายพันธุ์\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ใช้ Short-Course AMS เฉพาะเคส Non-severe ที่อาการดีขึ้นครบ 48 ชม. • การหยุด BZD/PPI ในผู้สูงอายุต้องทำ Stepwise Tapering เสมอ\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประหยัดงบยาปฏิชีวนะ 40–50% ต่อคอร์ส ลดเชื้อดื้อยาแพง และลด Polypharmacy Waste ในคลินิกผู้สูงอายุ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43225240/)\n\n#### 2. Avoiding the Perfect Storm: Medication Reconciliation as a Diagnostic and Therapeutic Tool to Address Polypharmacy in Older Adults.\n- **วารสาร & PMID:** Cureus • [PMID: 43236938](https://pubmed.ncbi.nlm.nih.gov/43236938/) • `📚 Systematic Review` • `📊 Score 62/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13898988/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** การทบทวนยาและกระบวนการ Medication Reconciliation เป็นเครื่องมือสำคัญแก้ปัญหา Polypharmacy\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [Systematic review integrating 7-step deprescribing framework for older adults]\n  • [Addresses prescribing cascades and potentially inappropriate medications]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** นำกรอบการทำงาน 7 ขั้นตอนของ Medication Reconciliation ไปใช้จริงในงานบริบาลเภสัชกรรมผู้สูงอายุ รพ.เสิงสาง\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ใช้ Short-Course AMS เฉพาะเคส Non-severe ที่อาการดีขึ้นครบ 48 ชม. • การหยุด BZD/PPI ในผู้สูงอายุต้องทำ Stepwise Tapering เสมอ\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประหยัดงบยาปฏิชีวนะ 40–50% ต่อคอร์ส ลดเชื้อดื้อยาแพง และลด Polypharmacy Waste ในคลินิกผู้สูงอายุ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43236938/)\n\n---\n\n**จัดทำโดย:** ภก.รัฐนนท์ แสงไทยทวีพร, เภสัชกรชำนาญการ  \n*ประธานทีม Information Management (IM) โรงพยาบาลเสิงสาง*";
-    const boutsData = [{"bout_id": "asthma_copd", "track_id": "asthma_copd", "bout_rank": 1, "is_main_event": true, "main_event_badge": "⭐ คู่เอก #1", "is_ai_generated": true, "source_pmid": "43224326", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43224326/", "tab_label": "🫁 หอบหืด vs ฟันผุ", "headline": "ศึกพ่นยาพาสยอง! เด็กหอบหืดเสี่ยงฟันผุพุ่ง 73%", "red_name": "มุมแดง: หอบหืด & ยาพ่น", "red_sub": "Beta-2 agonists ตัวแสบ", "blue_name": "มุมน้ำเงิน: สุขภาพช่องปาก", "blue_sub": "", "rounds": [{"title": "🥊 ยก 1: ระฆังดังเปิดฉากซัด", "verdict": "เปิดศึกวิเคราะห์ 20 งานวิจัยรวมเด็ก 16,916 คน พบหอบหืดเกี่ยวโยงฟันผุชัดเจน", "evidence_math": "N = 16,916 (20 studies)", "red_pct": 70, "blue_pct": 45}, {"title": "🥊 ยก 2: ออกอาวุธชุดใหญ่ด้วยยาพ่น", "verdict": "น้ำลายลดลงและช่องปากเปลี่ยนไปจากยาพ่น ทำให้เชื้อโรคเข้าทำลายฟันง่ายขึ้น", "evidence_math": "Pooled Caries Prevalence = 73%", "red_pct": 80, "blue_pct": 35}, {"title": "🥊 ยก 3: ยกสุดท้ายวัดใจหมอและเภสัช", "verdict": "OR พุ่ง 2.39 เท่า ต้องคุมหอบหืดพร้อมดูแลทันตกรรมป้องกันควบคู่กันไป", "evidence_math": "OR 2.39 vs non-asthma", "red_pct": 85, "blue_pct": 30}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: เด็กหอบหืดที่ใช้ยาพ่นต้องบ้วนปากทุกครั้งหลังพ่นยา ป้องกันฟันผุระนาว!", "punchline": "เด็กหอบหืดใช้ยาพ่นเสี่ยงฟันผุ 73% OR 2.39 อย่าลืมบ้วนปากหลังพ่นยาทุกครั้ง!"}, {"bout_id": "smoking_cessation", "track_id": "smoking_cessation", "bout_rank": 2, "is_main_event": true, "main_event_badge": "⭐ คู่เอก #2", "is_ai_generated": true, "source_pmid": "42845101", "source_url": "https://pubmed.ncbi.nlm.nih.gov/42845101/", "tab_label": "🦷 แจกยา NRT คลินิกทันตกรรม", "headline": "แจกตัวยา NRT ในคลินิกทันตกรรม กระตุ้นใจคนสูบบุหรี่ให้อยากเลิกได้สูงปรี๊ด!", "red_name": "มุมแดง แจก NRT", "red_sub": "เสริมยาตัวอย่างทันที", "blue_name": "มุมน้ำเงิน ดูแลปกติ", "blue_sub": "แนวทางมาตรฐาน", "rounds": [{"title": "🥊 ยก 1: เปิดศึกคลินิกฟัน", "verdict": "มุมแดงเดินหน้าแจก NRT สตาร์ทเตอร์คอร์ส กระตุ้นการใช้ยาพุ่งกระฉูด", "evidence_math": "N = 1,196 คน (RCT)", "red_pct": 88, "blue_pct": 42}, {"title": "🥊 ยก 2: หมัดฮุกอัตราการใช้ยา", "verdict": "ฝ่ายแจกยาซัดหมัดน็อค ยอดใช้ NRT สูงกว่ากลุ่มปกติอย่างชัดเจน", "evidence_math": "NRT use 50% vs 13% (aOR 7.39)", "red_pct": 82, "blue_pct": 45}, {"title": "🥊 ยก 3: วัดผลระยะยาว 6 เดือน", "verdict": "แม้ตัวเลขเลิกบุหรี่ระยะยาวยังไม่ต่างกัน แต่ช่วยจุดประกายพฤติกรรมเลิกบุหรี่ได้ดี", "evidence_math": "6-month abstinence = 8.4% vs 8.0% (NS)", "red_pct": 70, "blue_pct": 60}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง แจก NRT เริ่มต้นที่คลินิกทันตกรรมช่วยเพิ่มการตื่นตัวเลิกบุหรี่ได้ แต่ต้องตามติดต่อเนื่อง", "punchline": "แจก NRT ที่คลินิกฟัน กระตุ้นคนไข้อยากเลิกบุหรี่พุ่ง 7 เท่า!"}, {"bout_id": "schizophrenia_psych", "track_id": "schizophrenia_psych", "bout_rank": 3, "is_main_event": true, "main_event_badge": "⭐ คู่เอก #3", "is_ai_generated": true, "source_pmid": "43217711", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43217711/", "tab_label": "🧠 ยีนเสี่ยงจิตเภท vs การเรียนรู้", "headline": "ศึกพันธุกรรมเดือด! ยีนเสี่ยงโรคจิตเภท SCHEMA32 ตะบันสมองและการเรียนรู้ร่วงกราว", "red_name": "มุมแดง: ยีน SCHEMA32", "red_sub": "กลุ่มพันธุกรรมเสี่ยงโรคจิตเภท", "blue_name": "มุมน้ำเงิน: กลุ่มควบคุมปกติ", "blue_sub": "ประชากรทั่วไปใน UK Biobank", "rounds": [{"title": "🥊 ยก 1: หมัดเปิดซัดวุฒิการศึกษา", "verdict": "มุมแดงโดนหมัดหนัก การศึกษาร่วงกราว ไม่ผ่านเกณฑ์มาตรฐาน", "evidence_math": "SCHEMA32 carriers show lower educational attainment P < 0.001", "red_pct": 35, "blue_pct": 85}, {"title": "🥊 ยก 2: ออกอาวุธด้วยความเสี่ยงโรคทางจิตเวช", "verdict": "มุมแดงสะบักสะบอม รับความเสี่ยงโรคทางจิตและพฤติกรรมพุ่งสูง", "evidence_math": "Higher mental and behavioral disorder risk P = 0.004", "red_pct": 40, "blue_pct": 80}, {"title": "🥊 ยก 3: ออกอาวุธชุดใหญ่ใส่อาการดื้อยา", "verdict": "มุมแดงอาการหนัก ป่วยไวแถมตอบสนองต่อยาวิถีทางยากลำบาก", "evidence_math": "UCL cohort shows earlier onset and treatment-resistant trends", "red_pct": 30, "blue_pct": 90}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ยีนหายาก SCHEMA32 เป็นตัวการสำคัญตัดทอนศักยภาพสมองและการตอบสนองต่อยาจิตเวชอย่างชัดเจน", "punchline": "ยีนเสี่ยง SCHEMA32 ตะบันสมองพัง การเรียนรู้ร่วง แถมดื้อยา!"}, {"bout_id": "drug_safety_adr", "track_id": "drug_safety_adr", "bout_rank": 4, "is_main_event": false, "main_event_badge": "🥊 ไฮไลต์ #4", "is_ai_generated": true, "source_pmid": "43225157", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43225157/", "tab_label": "🥊 ผิวหนัง ADC", "headline": "ศึก ADC ปะทะ ผื่นผิวหนัง", "red_name": "ทีม ADC รักษามะเร็ง", "red_sub": "7,986 ผู้ป่วย (19 RCTs)", "blue_name": "ทีมพิษต่อผิวหนัง", "blue_sub": "FAERS Signal Mining", "rounds": [{"title": "🥊 ยก 1: ระฆังดังเปิดเกมรุก", "verdict": "Enfortumab vedotin โชว์หมัดหนักสุด", "evidence_math": "N = 7,986 จาก 19 RCTs", "red_pct": 85, "blue_pct": 45}, {"title": "🥊 ยก 2: แลกหมัดกลางเวที", "verdict": "พบสัญญาณผื่นผิวหนังระดับสูงชัดเจน", "evidence_math": "ROR & PRR analysis active", "red_pct": 80, "blue_pct": 50}, {"title": "🥊 ยก 3: ยกสุดท้ายวัดใจ", "verdict": "ต้องเฝ้าระวังผิวหนังเข้มงวด", "evidence_math": "Enhanced monitoring recommended", "red_pct": 75, "blue_pct": 55}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ยา ADC กลุ่ม Enfortumab และ Sacituzumab ต้องคุมเข้มพิษต่อผิวหนัง", "punchline": "ระวังผื่นผิวหนังจาก ADC รักษามะเร็ง คลินิกต้องเฝ้าระวังใกล้ชิด!"}, {"bout_id": "clinical_pharmacy_practice", "track_id": "clinical_pharmacy_practice", "bout_rank": 5, "is_main_event": false, "main_event_badge": "🥊 ไฮไลต์ #5", "is_ai_generated": true, "source_pmid": "43231379", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43231379/", "tab_label": "🥊 เภสัชผู้สูงอายุ", "headline": "ศึกทบทวนยาผู้สูงอายุ 281 ราย", "red_name": "ทีมเภสัชคลินิก", "red_sub": "N = 281 (RCT)", "blue_name": "ทีมผู้ป่วยสูงวัย", "blue_sub": "Age median 84 years", "rounds": [{"title": "🥊 ยก 1: ระฆังดังเปิดเกมรุก", "verdict": "ลดการใช้ยาไม่เหมาะสมได้เยี่ยม", "evidence_math": "STOPP 63% vs 44% (P < 0.02)", "red_pct": 90, "blue_pct": 40}, {"title": "🥊 ยก 2: แลกหมัดกลางเวที", "verdict": "เพิ่มรายการยาจำเป็นตามเกณฑ์", "evidence_math": "START 48% vs 29% (P < 0.02)", "red_pct": 85, "blue_pct": 45}, {"title": "🥊 ยก 3: ยกสุดท้ายวัดใจ", "verdict": "อุปสรรคการกินยาไม่ต่างในระยะสั้น", "evidence_math": "ASK-20 score no diff at 6 wks", "red_pct": 70, "blue_pct": 60}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: เภสัชกรช่วยปรับความเหมาะสมของยาผู้สูงอายุได้ดีเยี่ยมแม้ไม่ลดอุปสรรคกินยา", "punchline": "เภสัชคลินิกช่วยลดความไม่เหมาะสมของยาในผู้สูงอายุได้อย่างแท้จริง!"}, {"bout_id": "trending_drug_trials", "track_id": "trending_drug_trials", "bout_rank": 6, "is_main_event": false, "main_event_badge": "🥊 ไฮไลต์ #6", "is_ai_generated": true, "source_pmid": "42931733", "source_url": "https://pubmed.ncbi.nlm.nih.gov/42931733/", "tab_label": "🥊 Mebufotenin ซึมเศร้า", "headline": "ศึกพ่นจมูกสู้ซึมเศร้าดื้อยา", "red_name": "ทีม Mebufotenin", "red_sub": "N = 74 Phase 2b", "blue_name": "ทีมซึมเศร้าดื้อยา", "blue_sub": "Treatment-resistant", "rounds": [{"title": "🥊 ยก 1: ระฆังดังเปิดเกมรุก", "verdict": "ออกฤทธิ์เร็วและลดอาการซึมเศร้าชัดเจน", "evidence_math": "MADRS -11.1 vs -5.5 (P=0.003)", "red_pct": 92, "blue_pct": 38}, {"title": "🥊 ยก 2: แลกหมัดกลางเวที", "verdict": "ผู้ป่วยกลับบ้านได้ไวไม่ต้องนอนรอนาน", "evidence_math": "Discharge within 2 hrs in 78-85%", "red_pct": 88, "blue_pct": 42}, {"title": "🥊 ยก 3: ยกสุดท้ายวัดใจ", "verdict": "ปลอดภัยและสะดวกกว่าไซโลไซบิน", "evidence_math": "Well tolerated 8-wk follow-up", "red_pct": 85, "blue_pct": 45}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: Mebufotenin พ่นจมูกเป็นทางเลือกใหม่รักษาซึมเศร้าดื้อยาที่ออกฤทธิ์ไว", "punchline": "พ่นจมูก Mebufotenin ทางเลือกใหม่ซึมเศร้าดื้อยา ออกฤทธิ์ไวปลอดภัยสูง!"}, {"bout_id": "ams_deprescribing", "track_id": "ams_deprescribing", "bout_rank": 7, "is_main_event": false, "main_event_badge": "🥊 ไฮไลต์ #7", "is_ai_generated": true, "source_pmid": "43225240", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43225240/", "tab_label": "🥊 เต้านมอักเสบวัว", "headline": "ศึกเต้านมอักเสบโคนมเอธิโอเปีย", "red_name": "ทีมสัตวแพทย์โคนม", "red_sub": "N = 18,141 (51 studies)", "blue_name": "ทีมเชื้อดื้อยา AMR", "blue_sub": "Staphylococcus aureus", "rounds": [{"title": "🥊 ยก 1: ระฆังดังเปิดเกมรุก", "verdict": "พบอัตราป่วยเต้านมอักเสบสูงมาก", "evidence_math": "Pooled Prevalence = 45.3%", "red_pct": 88, "blue_pct": 50}, {"title": "🥊 ยก 2: แลกหมัดกลางเวที", "verdict": "ชนิดไม่แสดงอาการครองแชมป์", "evidence_math": "Subclinical infection 36.6%", "red_pct": 82, "blue_pct": 52}, {"title": "🥊 ยก 3: ยกสุดท้ายวัดใจ", "verdict": "ต้องเร่งคุมการใช้ยาต้านจุลชีพด่วน", "evidence_math": "Antimicrobial stewardship needed", "red_pct": 78, "blue_pct": 58}], "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง: ปัญหาเต้านมอักเสบในโคนมและเชื้อดื้อยาต้องอาศัย Antimicrobial stewardship", "punchline": "วิกฤตเต้านมอักเสบโคนมและเชื้อดื้อยา ต้องคุมเข้มการใช้ยาปฏิชีวนะ!"}];
+    const mdContent = "# 🩺 สรุปรายงานวิจัยทางคลินิก Top 5 ประจำสัปดาห์ (สแกน 7 หมวดสำคัญ)\n**ประจำวันที่:** 2026-12-29 | **เวอร์ชันเครื่องยนต์:** `v3.1.0-HQ (Lean Top-5 PubMed & Dynamic Arena)`  \n*กลุ่มงานเภสัชกรรมและทีมสารสนเทศทางการแพทย์ (IM Team) โรงพยาบาลเสิงสาง*\n\n---\n\n### 1. 🫁 เภสัชบำบัดโรคหอบหืดและปอดอุดกั้นเรื้อรัง (Asthma & COPD Clinic)\n\n#### 1. Efficacy of Type-2-Targeting Biologics in Eosinophilic COPD Differs by Mechanism of Action: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.\n- **วารสาร & PMID:** Respiratory medicine • [PMID: 43240654](https://pubmed.ncbi.nlm.nih.gov/43240654/) • `📚 7 Studies (SR/NMA) • 👥 N=6,479` • `📊 Score 69/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `🔴 ยานอกบัญชี รพ. / ผู้ท้าชิงเข้า PTC`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** Biologics ต้าน Type-2 ลดอาการกำเริบใน Eosinophilic COPD ได้จริง แต่ยังไม่ลดอัตราตาย\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N=6,479: ลดกำเริบปานกลาง-รุนแรง RR 0.82 (p=0.005), รุนแรง RR 0.77]\n  • [SGRQ ดีขึ้น -1.66 (p=0.007) แต่สมรรถภาพปอดและอัตราตายไม่ต่างกัน]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** คัดกรอง Eosinophil ใน COPD ที่กำเริบบ่อย เพื่อส่งต่อพิจารณา Biologics\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ทบทวนเทคนิคการพ่นยา (Inhaler Technique) ทุกครั้งก่อนปรับ Step ยา • ยากลุ่ม Biologics ต้องคัดกรอง Eosinophils/FeNO ตามเกณฑ์\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ยากลุ่ม Biologics มีราคาสูง ควรจำกัดเฉพาะเคส Severe Refractory ที่ลดการแอดมิดหรือลด Oral Steroid ได้ชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43240654/)\n\n---\n\n### 2. 🚭 เภสัชบำบัดช่วยเลิกบุหรี่ (Smoking Cessation / คลินิกฟ้าใส)\n\n#### 1. E-Cigarette Use During Pregnancy: A Critical Narrative Review of Perinatal Outcomes and Clinical Implications.\n- **วารสาร & PMID:** Rambam Maimonides medical journal • [PMID: 43159745](https://pubmed.ncbi.nlm.nih.gov/43159745/) • `📋 Clinical Guideline / Consensus` • `📊 Score 49/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `🟢 มีในคลังยา รพ.เสิงสาง`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** บุหรี่ไฟฟ้าในหญิงตั้งครรภ์ยังไม่ปลอดภัย ไม่แนะนำใช้เลิกบุหรี่ ใช้ NRT เป็นทางเลือกแรก\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [หลักฐานไม่พบความปลอดภัยหรือประโยชน์ต่อทารกจากการใช้ร่วม]\n  • [Guideline 2026 แนะนำ Behavioral support และ NRT เป็นอันดับแรก]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ห้ามแนะนำบุหรี่ไฟฟ้าในหญิงตั้งครรภ์ ให้คำปรึกษาเลิกบุหรี่ร่วมกับ NRT เมื่อจำเป็น\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** คัดกรองประวัติโรคลมชัก (Seizure risk) ก่อนจ่าย Bupropion ในคลินิกฟ้าใส • ติดตามอาการนอนไม่หลับและน้ำหนักตัว\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การช่วยให้ผู้ป่วยเลิกบุหรี่สำเร็จในคลินิกฟ้าใส ให้ผลตอบแทนทางเศรษฐศาสตร์สาธารณสุขสูงสุดในการลดโรคหัวใจและ COPD กำเริบ\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43159745/)\n\n---\n\n### 3. 🧠 เภสัชบำบัดโรคจิตเภทและยาจิตเวช (Schizophrenia & Psychopharmacology Clinic)\n\n#### 1. Sexual Dysfunction in Indian Patients with Schizophrenia: A Systematic Review and Meta-analysis.\n- **วารสาร & PMID:** Indian journal of psychological medicine • [PMID: 43248913](https://pubmed.ncbi.nlm.nih.gov/43248913/) • `📚 13 Studies (SR/MA)` • `📊 Score 66/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13914589/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** ภาวะหย่อนสมรรถภาพทางเพศพบสูงมาก (72.5%) ในผู้ป่วยจิตเภท โดยเฉพาะเพศหญิง\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [13 การศึกษา: ความชุกโดยรวม 72.5% (95% CI 54.3%-85.4%, I2=93%)]\n  • [กลุ่มย่อย: หญิง 89%, ชาย 54%, ผสม 55% (ความเชื่อมั่นหลักฐานต่ำมาก)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ซักถามผลข้างเคียงทางเพศในผู้ป่วยจิตเภทที่รับยาต้านโรคจิต โดยเฉพาะเพศหญิง\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** Psych Safety Guard: ติดตาม ANC/WBC ในผู้ใช้ Clozapine (เสี่ยง Agranulocytosis) • เฝ้าระวัง QTc prolongation, EPS/TD และ Metabolic syndrome\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ลดต้นทุน Re-admission จิตเวช: การคุม Adherence หรือใช้ยาฉีด LAI ในกลุ่มขาดยาซ้ำ ช่วยลดค่าใช้จ่ายแอดมิดฉุกเฉินและการส่งต่อ รพ.จิตเวชชัดเจน\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43248913/)\n\n---\n\n### 4. 🔥 งานวิจัยยาตัวท็อปหลากหลายโรค (Hot Drug Trials • Top Core Journals)\n\n#### 1. Sacituzumab Tirumotecan plus Pembrolizumab in PD-L1-Negative Advanced NSCLC.\n- **วารสาร & PMID:** The New England journal of medicine • [PMID: 42929694](https://pubmed.ncbi.nlm.nih.gov/42929694/) • `👥 N=455 (RCT)` • `📊 Score 69/100`\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** Sacituzumab tirumotecan + Pembro ยืด PFS เหนือกว่า Chemo ใน NSCLC ที่ PD-L1 ลบ\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N=455 (Phase 3): mPFS 15.0 vs 5.7 เดือน (HR 0.49)]\n  • [กลุ่มเป้าหมาย: Advanced nonsquamous NSCLC ที่ PD-L1-negative]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** ติดตามข้อมูลยากลุ่ม ADC ใหม่สำหรับส่งต่อผู้ป่วยมะเร็งปอด PD-L1 ลบที่ไม่มีกลายพันธุ์\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ตรวจสอบเกณฑ์การปรับขนาดยาตาม eGFR/ตับ และคัดกรองอันตรกิริยาระหว่างยาก่อนประยุกต์ใช้ในผู้ป่วยนอก/ใน รพ.เสิงสาง\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** ประเมิน Cost-Effectiveness & 1-Yr Budget Impact เทียบกับยาที่มีในบัญชียาหลักแห่งชาติ รพ.เสิงสาง ก่อนเสนอเข้า PTC\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/42929694/)\n\n---\n\n### 5. 💊 งานบริบาลเภสัชกรรมคลินิก & ความร่วมมือในการใช้ยา (Clinical Pharmacy & MTM)\n\n- 🏆 **สถานะประจำสัปดาห์:** คัดเฉพาะ Top 5 ฮอตสุดประจำสัปดาห์ — หมวดนี้มีเปเปอร์ใหม่แต่ไม่ติด Top 2 หมวดเปิดกว้างรอบนี้ (เก็บเปเปอร์ไว้พิจารณาสัปดาห์ถัดไปโดยไม่เผาสิทธิ์ Zero-Repeat)\n\n---\n\n### 6. ⚠️ ความปลอดภัยด้านยา, ADR, Drug Interactions & High-Alert Drugs\n\n#### 1. Guillain-Barré Syndrome After Respiratory Syncytial Virus Vaccination in Adults: A Systematic Review and Meta-Analysis of Randomised Trials and Post-Licensure Studies.\n- **วารสาร & PMID:** Vaccines • [PMID: 43239576](https://pubmed.ncbi.nlm.nih.gov/43239576/) • `📚 4 Studies (SR/MA) • 👥 N=618,672` • `🔥 Impact 74/100` • 📖 [อ่านฟรี PMC Full-Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13910423/)\n- **สถานะบัญชียา รพ.เสิงสาง:** `📋 แนวทางบริบาลเภสัชกรรมคลินิก`\n- 🎯 **ใจความสำคัญ 1 บรรทัด:** วัคซีน RSVpreF ในผู้สูงอายุอาจเพิ่มความเสี่ยง GBS เล็กน้อย (~17 รายต่อล้านโดส)\n- 📊 **ตัวเลขผลลัพธ์สำคัญ:**\n  • [N=618,672 (6 RCTs): พบ GBS 6 รายหลังฉีด RSVpreF (RD 19.8/ล้าน)]\n  • [10.1 ล้านโดส: เสี่ยง GBS ใน 42 วัน IRR 2.82 (ส่วนเกิน ~17/ล้านโดส)]\n- 💡 **สิ่งที่ต้องรู้ใน รพ.เสิงสาง:** เฝ้าระวังอาการอ่อนแรงคล้าย GBS ภายใน 42 วันหลังฉีดวัคซีน RSVpreF ในผู้สูงอายุ\n- ⚠️ **คำเตือนเภสัชกร (Rx-Sentinel HQ):** ประเมินค่าไต CrCl ก่อนจ่าย DOACs • กรณีใช้ Warfarin ให้คุม Target INR 2.0–3.0 และตรวจสอบ DDI กับยาฆ่าเชื้อ/สมุนไพร/จิตเวช\n- 💰 **มุมมองความคุ้มค่า & งบประมาณ (BI-HQ):** การคัดกรอง ADE/Bleeding ล่วงหน้าและเลือกยาปลอดภัยในกลุ่มเสี่ยงสูง ช่วยลดค่านอน รพ. จากภาวะแทรกซ้อนรุนแรงได้มหาศาล\n- 🔗 **ลิงก์ศึกษาต่อ:** [คลิกเปิดอ่านบทคัดย่อตัวเต็มบน PubMed →](https://pubmed.ncbi.nlm.nih.gov/43239576/)\n\n---\n\n### 7. 🛡️ การใช้ยาสมเหตุผล: จัดการยาปฏิชีวนะ & ลดยาไม่เหมาะสม (AMS & Deprescribing)\n\n- 🏆 **สถานะประจำสัปดาห์:** คัดเฉพาะ Top 5 ฮอตสุดประจำสัปดาห์ — หมวดนี้มีเปเปอร์ใหม่แต่ไม่ติด Top 2 หมวดเปิดกว้างรอบนี้ (เก็บเปเปอร์ไว้พิจารณาสัปดาห์ถัดไปโดยไม่เผาสิทธิ์ Zero-Repeat)\n\n---\n\n**จัดทำโดย:** ภก.รัฐนนท์ แสงไทยทวีพร, เภสัชกรชำนาญการ  \n*ประธานทีม Information Management (IM) โรงพยาบาลเสิงสาง*";
+    const boutsData = [{"bout_id": "asthma_copd", "track_id": "asthma_copd", "bout_rank": 1, "is_main_event": true, "main_event_badge": "⭐ คู่เอก #1", "is_ai_generated": true, "source_pmid": "43240654", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43240654/", "tab_label": "🫁 Biologics vs COPD", "headline": "Biologics ต้าน Type-2 ลดกำเริบ Eosinophilic COPD แต่ไม่ลดตาย", "red_name": "Type-2 Biologics", "red_sub": "Dupilumab/Mepolizumab/Benra", "blue_name": "Standard Care", "blue_sub": "ยามาตรฐานเดิม (Placebo)", "rounds": [{"title": "🥊 ยก 1: ลดอาการกำเริบ", "verdict": "มุมแดงชนะขาด ลดกำเริบปานกลาง-รุนแรงชัดเจน", "evidence_math": "RR 0.82 (p=0.005), รุนแรง RR 0.77", "red_pct": 85, "blue_pct": 40}, {"title": "🥊 ยก 2: คุณภาพชีวิต", "verdict": "มุมแดงเฉือนชนะ คะแนน SGRQ ดีขึ้นเล็กน้อย", "evidence_math": "SGRQ ดีขึ้น -1.66 (p=0.007)", "red_pct": 70, "blue_pct": 50}, {"title": "🥊 ยก 3: ปอดและอัตราตาย", "verdict": "เสมอกัน! สมรรถภาพปอดและอัตราตายไม่ต่างกัน", "evidence_math": "N=6,479 (7 การศึกษา) ไม่ลดตาย", "red_pct": 50, "blue_pct": 50}], "verdict_text": "คัดกรอง Eosinophil ในผู้ป่วย COPD ที่กำเริบบ่อย เพื่อส่งต่อพิจารณา Biologics", "punchline": "Biologics ลดกำเริบ Eosinophilic COPD ได้จริง แต่ยังไม่ลดอัตราตาย"}, {"bout_id": "smoking_cessation", "track_id": "smoking_cessation", "bout_rank": 2, "is_main_event": true, "main_event_badge": "⭐ คู่เอก #2", "is_ai_generated": true, "source_pmid": "43159745", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43159745/", "tab_label": "🤰 บุหรี่ไฟฟ้า vs NRT", "headline": "หญิงตั้งครรภ์ห้ามใช้บุหรี่ไฟฟ้าเลิกบุหรี่ ชู NRT เป็นทางเลือกแรก", "red_name": "Behavioral + NRT", "red_sub": "คำปรึกษา + นิโคตินทดแทน", "blue_name": "E-Cigarettes", "blue_sub": "บุหรี่ไฟฟ้าในหญิงตั้งครรภ์", "rounds": [{"title": "🥊 ยก 1: ความปลอดภัยทารก", "verdict": "มุมแดงชนะน็อก บุหรี่ไฟฟ้ายังไม่พบความปลอดภัย", "evidence_math": "ไม่พบประโยชน์/ความปลอดภัยทารก", "red_pct": 90, "blue_pct": 20}, {"title": "🥊 ยก 2: คำแนะนำ Guideline", "verdict": "มุมแดงคว้าชัย Guideline 2026 ชู NRT อันดับแรก", "evidence_math": "Guideline 2026 แนะนำ NRT", "red_pct": 85, "blue_pct": 25}, {"title": "🥊 ยก 3: การใช้เลิกบุหรี่", "verdict": "มุมน้ำเงินแพ้ฟาวล์ ไม่แนะนำใช้ช่วยเลิกบุหรี่", "evidence_math": "ห้ามใช้ช่วยเลิกขณะตั้งครรภ์", "red_pct": 85, "blue_pct": 15}], "verdict_text": "ห้ามแนะนำบุหรี่ไฟฟ้าในหญิงตั้งครรภ์ ให้คำปรึกษาเลิกบุหรี่ร่วมกับ NRT เมื่อจำเป็น", "punchline": "บุหรี่ไฟฟ้าในคนท้องไม่ปลอดภัย ใช้ Behavioral support และ NRT ดีกว่า"}, {"bout_id": "schizophrenia_psych", "track_id": "schizophrenia_psych", "bout_rank": 3, "is_main_event": true, "main_event_badge": "⭐ คู่เอก #3", "is_ai_generated": true, "source_pmid": "43248913", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43248913/", "tab_label": "🧠 จิตเภท vs ผลข้างเคียง", "headline": "ภาวะหย่อนสมรรถภาพทางเพศในผู้ป่วยจิตเภทพุ่ง 72.5% โดยเฉพาะหญิง", "red_name": "ผู้ป่วยจิตเภทหญิง", "red_sub": "ความเสี่ยงผลข้างเคียงทางเพศ", "blue_name": "ผู้ป่วยจิตเภทชาย", "blue_sub": "ความเสี่ยงผลข้างเคียงทางเพศ", "rounds": [{"title": "🥊 ยก 1: ความชุกรวม", "verdict": "พบปัญหาทางเพศสูงมากเกือบ 3 ใน 4 ของผู้ป่วย", "evidence_math": "รวม 72.5% (13 การศึกษา)", "red_pct": 80, "blue_pct": 60}, {"title": "🥊 ยก 2: เทียบเพศหญิง-ชาย", "verdict": "เพศหญิงพบบ่อยกว่ามาก สูงถึง 89% เทียบชาย 54%", "evidence_math": "หญิง 89% vs ชาย 54% (ผสม 55%)", "red_pct": 89, "blue_pct": 54}, {"title": "🥊 ยก 3: ความน่าเชื่อถือ", "verdict": "หลักฐานมีความหลากหลายสูง ความเชื่อมั่นต่ำมาก", "evidence_math": "I2=93%, ความเชื่อมั่นต่ำมาก", "red_pct": 45, "blue_pct": 45}], "verdict_text": "ซักถามผลข้างเคียงทางเพศในผู้ป่วยจิตเภทที่รับยาต้านโรคจิต โดยเฉพาะเพศหญิง", "punchline": "ผู้ป่วยจิตเภทมีปัญหาทางเพศสูง 72.5% (หญิง 89%) ต้องหมั่นซักถาม"}, {"bout_id": "drug_safety_adr", "track_id": "drug_safety_adr", "bout_rank": 4, "is_main_event": false, "main_event_badge": "🥊 ไฮไลต์ #4", "is_ai_generated": true, "source_pmid": "43239576", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43239576/", "tab_label": "💉 วัคซีน RSV vs GBS", "headline": "วัคซีน RSVpreF ผู้สูงอายุ เสี่ยง GBS เพิ่มเล็กน้อย 17 ราย/ล้านโดส", "red_name": "วัคซีน RSVpreF", "red_sub": "ป้องกัน RSV ในผู้สูงอายุ", "blue_name": "กลุ่มไม่ฉีด/เฝ้าระวัง", "blue_sub": "ความเสี่ยงพื้นฐาน GBS", "rounds": [{"title": "🥊 ยก 1: ข้อมูลใน RCTs 618,672 ราย", "verdict": "พบ GBS 6 รายหลังฉีด RSVpreF ทั้งหมด", "evidence_math": "6 RCTs: RD 19.8 ราย/ล้านโดส", "red_pct": 65, "blue_pct": 80}, {"title": "🥊 ยก 2: ข้อมูลจริง 10.1 ล้านโดส", "verdict": "เสี่ยง GBS ใน 42 วันเพิ่ม IRR 2.82", "evidence_math": "ส่วนเกิน ~17 ราย/ล้านโดส", "red_pct": 60, "blue_pct": 75}, {"title": "🥊 ยก 3: ชั่งน้ำหนักความปลอดภัย", "verdict": "ความเสี่ยงต่ำมาก แต่ต้องเฝ้าระวัง", "evidence_math": "Low-certainty, 42 วันหลังฉีด", "red_pct": 70, "blue_pct": 70}], "verdict_text": "รพ.เสิงสาง: ฉีด RSVpreF ได้ตามข้อบ่งชี้ แต่ต้องเฝ้าระวังอาการอ่อนแรงคล้าย GBS ภายใน 42 วันหลังฉีด", "punchline": "RSVpreF เสี่ยง GBS เพิ่ม ~17 ราย/ล้านโดส เฝ้าระวัง 42 วันหลังฉีด!"}, {"bout_id": "trending_drug_trials", "track_id": "trending_drug_trials", "bout_rank": 5, "is_main_event": false, "main_event_badge": "🥊 ไฮไลต์ #5", "is_ai_generated": true, "source_pmid": "42929694", "source_url": "https://pubmed.ncbi.nlm.nih.gov/42929694/", "tab_label": "🫁 Sacituzumab+Pembro", "headline": "Sacituzumab tirumotecan+Pembro ยืด PFS เหนือ Chemo ใน NSCLC PD-L1 ลบ", "red_name": "Sacituzumab + Pembro", "red_sub": "ยา ADC ใหม่ + ภูมิคุ้มกัน", "blue_name": "Chemo + Pembro", "blue_sub": "สูตรมาตรฐานเดิม", "rounds": [{"title": "🥊 ยก 1: ประสิทธิภาพ mPFS", "verdict": "สูตรใหม่ยืดเวลาโรคสงบกว่าเกือบ 3 เท่า", "evidence_math": "mPFS 15.0 vs 5.7 เดือน", "red_pct": 90, "blue_pct": 45}, {"title": "🥊 ยก 2: ลดความเสี่ยงโรคกำเริบ", "verdict": "ลดโอกาสโรคทรุดหรือเสียชีวิต 51%", "evidence_math": "HR 0.49 (N=455, Phase 3)", "red_pct": 88, "blue_pct": 50}, {"title": "🥊 ยก 3: กลุ่มเป้าหมาย & การส่งต่อ", "verdict": "เหมาะกับ PD-L1 ลบที่ไม่มีกลายพันธุ์", "evidence_math": "ติดตาม 9.7 เดือน, Nonsquamous", "red_pct": 85, "blue_pct": 55}], "verdict_text": "รพ.เสิงสาง: ติดตามข้อมูลยากลุ่ม ADC ใหม่เพื่อเตรียมส่งต่อผู้ป่วยมะเร็งปอด PD-L1 ลบที่ไม่มีกลายพันธุ์", "punchline": "Sacituzumab+Pembro ยืด mPFS 15.0 vs 5.7 เดือน (HR 0.49) ใน NSCLC!"}];
     let currentBoutIndex = 0;
     let currentMode = 'fun';
     let currentTrackFilter = 'all';
@@ -2264,7 +1874,7 @@
         { label: '☀️ สลับเป็นโหมดสว่าง (Apple Daylight)', tag: 'Theme', action: () => setTheme('light') },
         { label: '📖 สลับเป็นโหมดถนอมสายตา (Claude Sepia)', tag: 'Theme', action: () => setTheme('sepia') },
         { label: '🌙 สลับเป็นโหมดมืด (Linear Dark)', tag: 'Theme', action: () => setTheme('dark') },
-        { label: '🥊 โหมดศึกดวล Quick-Scan (7 หมวด)', tag: 'Mode', action: () => switchMode('fun') },
+        { label: '🥊 โหมดศึกดวล Quick-Scan (Top 5)', tag: 'Mode', action: () => switchMode('fun') },
         { label: '📑 โหมดเอกสารทางการ (Formal Dossier)', tag: 'Mode', action: () => switchMode('formal') },
       ];
 

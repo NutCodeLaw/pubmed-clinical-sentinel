@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PubMed Clinical Sentinel (v3.0.0-HQ — Zero-Repeat Trending & Dynamic Weekly Arena)
+PubMed Clinical Sentinel (v3.1.0-HQ — Lean Top-5 Trending & Dynamic Weekly Arena)
 Master Automated 7-Track Clinical Pharmacy Intelligence & Battle Arena Pipeline:
 Core Clinic Tracks (Fixed Foundation):
 1. Asthma & COPD Pharmacotherapy
@@ -12,12 +12,12 @@ Broad Trending & Clinical Pharmacy Safety Tracks:
 6. Medication Safety, ADR, Drug Interactions & High-Alert Drugs
 7. Rational Drug Use: Antimicrobial Stewardship (AMS) & Deprescribing
 
-Upgrades in v3.0.0-HQ:
-- Strict Zero-Repeat Policy: Enforces seen_pmids.json + cross-track uniqueness (no recycled articles)
-- Adaptive Search Window: Automatically expands 7 -> 30 -> 90 days to find unseen high-impact papers
-- MeSH-Lag Unlocked Queries: Combines [tiab] + [Mesh] so brand-new trials are captured immediately
-- Impact & Freshness Scoring (0-100): Ranks by Journal Tier, Study Design, N, Freshness & Free PMC
-- 100% Dynamic Weekly Showdown Arena: Gemini generates fresh 3-round duels from this week's papers
+Upgrades in v3.1.0-HQ:
+- Lean Top-5 Weekly Quota (3 Core Clinics + Top 2 Broad Tracks, 1:1 with Battle Arena)
+- Strict Zero-Repeat Policy: Persists ONLY displayed winning PMIDs (<=5) to seen_pmids.json
+- Section-Aware Abstract Condenser: Fixes negative-slice bug, packs CONCLUSIONS + RESULTS first
+- Popularity & Impact Scoring (0-100): Adds PubMed Best-Match Rank + Hot Clinical Buzz weights
+- Ultra-Safe 3-Call Lean Interactions API (gemini-4-hydrogen, thinking_level=low, token telemetry)
 
 Author: ภก.รัฐนนท์ แสงไทยทวีพร, เภสัชกรชำนาญการ
 Hospital: โรงพยาบาลเสิงสาง (ประธานทีม Information Management - IM)
@@ -74,7 +74,7 @@ TRACK_CONFIGS = [
         "icon": "🫁",
         "days": 7,
         "window_ladder": [7, 30, 90],
-        "max_results": 2,
+        "max_results": 1,
         "query": (
             '("Asthma"[Mesh] OR "Pulmonary Disease, Chronic Obstructive"[Mesh] OR asthma[tiab] OR COPD[tiab]) '
             'AND ("Drug Therapy"[sh] OR pharmacotherapy[tiab] OR inhaler[tiab] OR "triple therapy"[tiab] '
@@ -93,7 +93,7 @@ TRACK_CONFIGS = [
         "icon": "🚭",
         "days": 7,
         "window_ladder": [7, 30, 90],
-        "max_results": 2,
+        "max_results": 1,
         "query": (
             '("Smoking Cessation"[Mesh] OR "smoking cessation"[tiab] OR "tobacco cessation"[tiab] OR "quit smoking"[tiab] OR vaping[tiab]) '
             'AND (varenicline[tiab] OR bupropion[tiab] OR cytisine[tiab] OR cytisinicline[tiab] OR "nicotine replacement"[tiab] '
@@ -111,7 +111,7 @@ TRACK_CONFIGS = [
         "icon": "🧠",
         "days": 7,
         "window_ladder": [7, 30, 90],
-        "max_results": 2,
+        "max_results": 1,
         "query": (
             '("Schizophrenia"[Mesh] OR schizophrenia[tiab] OR schizoaffective[tiab] OR psychosis[tiab] OR "treatment-resistant schizophrenia"[tiab]) '
             'AND ("Antipsychotic Agents"[Mesh] OR antipsychotic*[tiab] OR clozapine[tiab] OR risperidone[tiab] OR olanzapine[tiab] '
@@ -130,7 +130,7 @@ TRACK_CONFIGS = [
         "icon": "🔥",
         "days": 7,
         "window_ladder": [7, 30, 90],
-        "max_results": 3,
+        "max_results": 1,
         "query": (
             '(jsubsetaim[text] OR "N Engl J Med"[ta] OR "Lancet"[ta] OR "JAMA"[ta] OR "BMJ"[ta] '
             'OR "Ann Intern Med"[ta] OR "Nat Med"[ta] OR "Circulation"[ta] OR "J Am Coll Cardiol"[ta] OR "Diabetes Care"[ta]) '
@@ -148,7 +148,7 @@ TRACK_CONFIGS = [
         "icon": "💊",
         "days": 7,
         "window_ladder": [7, 30, 90],
-        "max_results": 2,
+        "max_results": 1,
         "query": (
             '("clinical pharmacist"[tiab] OR "pharmacist-led"[tiab] OR "pharmaceutical care"[tiab] '
             'OR "medication therapy management"[tiab] OR "medication reconciliation"[tiab] OR "Pharmacy Service, Hospital"[Mesh] '
@@ -166,7 +166,7 @@ TRACK_CONFIGS = [
         "icon": "⚠️",
         "days": 7,
         "window_ladder": [7, 30, 90],
-        "max_results": 2,
+        "max_results": 1,
         "query": (
             '("Drug-Related Side Effects and Adverse Reactions"[Mesh] OR "adverse drug reaction*"[tiab] OR "adverse drug event*"[tiab] '
             'OR "drug-drug interaction*"[tiab] OR pharmacovigilance[tiab] OR "medication error*"[tiab] OR "high-alert"[tiab] '
@@ -184,7 +184,7 @@ TRACK_CONFIGS = [
         "icon": "🛡️",
         "days": 7,
         "window_ladder": [7, 30, 90],
-        "max_results": 2,
+        "max_results": 1,
         "query": (
             '("Antimicrobial Stewardship"[Mesh] OR "antimicrobial stewardship"[tiab] '
             'OR (("short-course"[tiab] OR "short course"[tiab]) AND (antibiotic*[tiab] OR antimicrobial*[tiab])) '
@@ -337,14 +337,72 @@ def save_json_file(filepath, data):
 
 
 # Fix #1: Smart 3,000-character abstract preservation (keeps both start and RESULTS/CONCLUSIONS tail)
-def smart_truncate_abstract(abstract_text, max_chars=3000):
+def smart_truncate_abstract(abstract_text, max_chars=950):
+    """Section-aware abstract condenser prioritizing CONCLUSIONS & RESULTS; guaranteed <= max_chars."""
     if not abstract_text:
         return "Abstract not available."
-    if len(abstract_text) <= max_chars:
-        return abstract_text
-    head_len = 1000
-    tail_len = max_chars - head_len - 40
-    return f"{abstract_text[:head_len]}\n...[เนื้อหาส่วนกลางย่อ]...\n{abstract_text[-tail_len:]}"
+    text = re.sub(r"[ \t]+", " ", abstract_text).strip()
+    if len(text) <= max_chars:
+        return text
+
+    max_chars = max(80, int(max_chars))
+    sec_pattern = re.compile(
+        r"(?m)^([A-Z][A-Z0-9 /\-]{2,28}):\s*(.+?)(?=\n\s*[A-Z][A-Z0-9 /\-]{2,28}:|\Z)",
+        re.DOTALL,
+    )
+    sections = [
+        (m.group(1).strip().upper(), re.sub(r"\s+", " ", m.group(2)).strip())
+        for m in sec_pattern.finditer(text)
+    ]
+    if sections:
+        priority_order = [
+            ("CONCLUSIONS", "CONCLUSION", "INTERPRETATION", "SUMMARY", "MEANING"),
+            ("RESULTS", "FINDINGS", "MAIN OUTCOMES AND MEASURES"),
+            ("OBJECTIVE", "OBJECTIVES", "PURPOSE", "IMPORTANCE"),
+            ("METHODS", "DESIGN, SETTING, AND PARTICIPANTS", "PATIENTS AND METHODS"),
+        ]
+        # Share budget smartly so verbose CONCLUSIONS never starves RESULTS (which holds HR/OR/p-value)
+        present_groups = []
+        used_idx = set()
+        for group in priority_order:
+            for idx, (lbl, body) in enumerate(sections):
+                if idx in used_idx:
+                    continue
+                if any(lbl.startswith(k) for k in group):
+                    used_idx.add(idx)
+                    present_groups.append((group[0], f"{lbl}: {body}"))
+                    break
+        if present_groups:
+            chosen = []
+            remaining = max_chars
+            has_results = any(g == "RESULTS" for g, _ in present_groups)
+            has_conc = any(g == "CONCLUSIONS" for g, _ in present_groups)
+            for pos, (gname, piece) in enumerate(present_groups):
+                sep = "\n" if chosen else ""
+                budget = remaining - len(sep)
+                if budget < 40:
+                    continue
+                # If both CONCLUSIONS and RESULTS exist, cap CONCLUSIONS so RESULTS keeps room
+                if gname == "CONCLUSIONS" and has_results and has_conc:
+                    cap_share = max(80, int(max_chars * 0.45))
+                    budget = min(budget, cap_share)
+                elif gname == "RESULTS" and pos < len(present_groups) - 1 and max_chars >= 700:
+                    budget = min(budget, max(160, int(max_chars * 0.50)))
+                if len(piece) > budget:
+                    piece = piece[: max(0, budget - 3)].rstrip() + "..."
+                chosen.append(piece)
+                remaining -= len(sep) + len(piece)
+            if chosen:
+                return "\n".join(chosen)[:max_chars]
+
+    # Safe proportional head + tail fallback (never negative slice)
+    marker = "\n...[ย่อ]...\n"
+    avail = max_chars - len(marker)
+    if avail <= 20:
+        return text[:max_chars]
+    head_len = max(10, int(avail * 0.35))
+    tail_len = max(10, avail - head_len)
+    return f"{text[:head_len].rstrip()}{marker}{text[-tail_len:].lstrip()}"[:max_chars]
 
 
 # Fix #2: Comma-aware sample size extractor (handles N = 1,222 and multi-arm cohorts)
@@ -547,59 +605,82 @@ TIER2_JOURNAL_PATTERNS = [
 ]
 
 
-def score_article_impact(article, matched_window_days):
+HOT_CLINICAL_BUZZ_KEYWORDS = [
+    "glp-1", "semaglutide", "tirzepatide", "sglt2", "empagliflozin", "dapagliflozin",
+    "dupilumab", "tezepelumab", "ensifentrine", "xanomeline", "cytisine", "cytisinicline",
+    "pharmacist-led", "deprescribing", "black box", "fda", "phase 3", "double-blind", "multicenter"
+]
+
+
+def score_article_impact(article, matched_window_days, relevance_rank=None):
     """
-    Computes an Impact & Freshness Score (0-100) to prioritize popular, high-impact,
-    fresh, and clinically actionable pharmacy & pharmacotherapy papers on PubMed.
+    Computes a Popularity, Impact & Freshness Score (0-100) to prioritize popular,
+    high-impact, fresh, and clinically actionable pharmacy papers on PubMed.
     """
     score = 0
     journal_l = (article.get("journal") or "").lower().strip()
     text_l = f"{article.get('title', '')} {article.get('abstract', '')}".lower()
 
-    # 1. Journal Tier (up to 35 pts)
+    # 1. Journal Tier (up to 30 pts)
     if any(p == journal_l or p in journal_l for p in TIER1_JOURNAL_PATTERNS):
-        score += 35
+        score += 30
     elif any(p in journal_l for p in TIER2_JOURNAL_PATTERNS):
-        score += 25
+        score += 22
     elif journal_l and journal_l != "unknown journal":
-        score += 15
+        score += 12
+    else:
+        score += 6
+
+    # 2. Study Design Strength (up to 22 pts)
+    if "network meta-analysis" in text_l or "meta-analysis" in text_l or "meta analysis" in text_l:
+        score += 22
+    elif "guideline" in text_l or "systematic review" in text_l or "consensus" in text_l:
+        score += 20
+    elif "randomized" in text_l or "randomised" in text_l or re.search(r"\brct\b", text_l) or "phase 3" in text_l:
+        score += 18
     else:
         score += 8
 
-    # 2. Study Design Strength (up to 25 pts)
-    if "network meta-analysis" in text_l or "meta-analysis" in text_l or "meta analysis" in text_l:
-        score += 25
-    elif "guideline" in text_l or "systematic review" in text_l or "consensus" in text_l:
-        score += 22
-    elif "randomized" in text_l or "randomised" in text_l or re.search(r"\brct\b", text_l) or "phase 3" in text_l:
-        score += 20
-    else:
-        score += 10
-
-    # 3. Sample Size Power (up to 15 pts)
+    # 3. Sample Size Power (up to 14 pts)
     n_val = article.get("extracted_n") or 0
     if n_val >= 5000:
-        score += 15
+        score += 14
     elif n_val >= 1000:
-        score += 12
+        score += 11
     elif n_val >= 300:
-        score += 9
+        score += 8
     elif n_val >= 100:
-        score += 6
-    elif n_val >= 30:
-        score += 3
-
-    # 4. Freshness Bonus (up to 15 pts)
-    if matched_window_days <= 7:
-        score += 15
-    elif matched_window_days <= 30:
-        score += 10
-    else:
         score += 5
+    elif n_val >= 30:
+        score += 2
 
-    # 5. Free PMC Full-Text Bonus (+10 pts)
+    # 4. Freshness Bonus (up to 12 pts)
+    if matched_window_days <= 7:
+        score += 12
+    elif matched_window_days <= 30:
+        score += 8
+    else:
+        score += 4
+
+    # 5. Free PMC Full-Text Bonus (+8 pts)
     if article.get("has_free_fulltext"):
-        score += 10
+        score += 8
+
+    # 6. PubMed Best-Match Popularity Rank (up to 9 pts)
+    if isinstance(relevance_rank, int) and relevance_rank > 0:
+        if relevance_rank <= 3:
+            score += 9
+        elif relevance_rank <= 8:
+            score += 6
+        elif relevance_rank <= 15:
+            score += 3
+
+    # 7. Hot Clinical Drug / Topic Buzz (up to 5 pts)
+    buzz_hits = sum(1 for kw in HOT_CLINICAL_BUZZ_KEYWORDS if kw in text_l)
+    if buzz_hits >= 2:
+        score += 5
+    elif buzz_hits == 1:
+        score += 3
 
     score = max(0, min(100, int(score)))
     article["impact_score"] = score
@@ -730,6 +811,7 @@ def collect_unseen_articles_for_track(track, seen_set, used_in_run_pmids):
         pub_pmids = search_pubmed_pmids(track["query"], reldate=window_days, retmax=12, sort_mode="pub_date")
         time.sleep(0.4)
 
+        rel_rank_map = {pmid: idx for idx, pmid in enumerate(rel_pmids, 1)}
         merged_pmids = list(dict.fromkeys(rel_pmids + pub_pmids))
         unseen_pmids = [
             p for p in merged_pmids
@@ -748,10 +830,10 @@ def collect_unseen_articles_for_track(track, seen_set, used_in_run_pmids):
         for fa in fetched_articles:
             if fa["pmid"] in candidates_by_pmid:
                 continue
-            score_article_impact(fa, window_days)
+            score_article_impact(fa, window_days, relevance_rank=rel_rank_map.get(fa["pmid"]))
             candidates_by_pmid[fa["pmid"]] = fa
 
-        if len(candidates_by_pmid) >= max_results * 2:
+        if len(candidates_by_pmid) >= max(2, max_results * 2):
             break
 
     if not candidates_by_pmid:
@@ -918,6 +1000,8 @@ BROAD_TRACK_IDS = [
     "drug_safety_adr",
     "ams_deprescribing"
 ]
+MAX_WEEKLY_ARTICLES = 5
+WEEKLY_TOKEN_USAGE = {"calls": 0, "in": 0, "out": 0, "think": 0}
 
 
 def _parse_lenient_json(raw_text):
@@ -944,7 +1028,7 @@ def _extract_interaction_text(res_data):
     return "".join(parts).strip()
 
 
-def _call_gemini_json(prompt, task_label="synthesis"):
+def _call_gemini_json(prompt, task_label="synthesis", max_output_tokens=4096):
     """Calls Gemini Interactions REST API with Hydrogen-first priority, thinking_level=low, and token logging."""
     load_dotenv_if_exists()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -957,7 +1041,7 @@ def _call_gemini_json(prompt, task_label="synthesis"):
         try:
             gen_cfg = {
                 "temperature": 0.2,
-                "max_output_tokens": 8192,
+                "max_output_tokens": max_output_tokens,
             }
             if "lite" not in model_name:
                 gen_cfg["thinking_level"] = "low"
@@ -981,10 +1065,16 @@ def _call_gemini_json(prompt, task_label="synthesis"):
             with urllib.request.urlopen(req, timeout=90) as resp:
                 res_data = json.loads(resp.read().decode("utf-8"))
                 usage = res_data.get("usage", {})
+                in_tok = int(usage.get("total_input_tokens", 0) or 0)
+                out_tok = int(usage.get("total_output_tokens", 0) or 0)
+                think_tok = int(usage.get("total_thought_tokens", 0) or 0)
+                WEEKLY_TOKEN_USAGE["calls"] += 1
+                WEEKLY_TOKEN_USAGE["in"] += in_tok
+                WEEKLY_TOKEN_USAGE["out"] += out_tok
+                WEEKLY_TOKEN_USAGE["think"] += think_tok
                 print(
                     f"[INFO] Gemini [{task_label}] model={model_name} (Interactions) | "
-                    f"in={usage.get('total_input_tokens', 0)} out={usage.get('total_output_tokens', 0)} "
-                    f"think={usage.get('total_thought_tokens', 0)}"
+                    f"in={in_tok} out={out_tok} think={think_tok}"
                 )
                 raw_text = _extract_interaction_text(res_data)
                 if not raw_text:
@@ -993,6 +1083,56 @@ def _call_gemini_json(prompt, task_label="synthesis"):
         except Exception as e:
             print(f"[WARN] Gemini [{task_label}] with {model_name} failed: {e}")
     return None
+
+
+def select_weekly_top_articles(raw_articles_by_track, max_total=MAX_WEEKLY_ARTICLES):
+    """
+    Selects up to max_total (default 5) unique winning articles from the 7 scanned tracks:
+    1) Core Clinics first (up to 1 top paper per Core Clinic).
+    2) Remaining slots filled by the highest-impact distinct Broad tracks.
+    Returns (final_by_track, skipped_by_cap_tracks) so non-winning Broad candidates
+    are NOT prematurely burned in seen_pmids.json.
+    """
+    final_by_track = {t["id"]: [] for t in TRACK_CONFIGS}
+    chosen_pmids = set()
+    skipped_by_cap = set()
+
+    # Step 1: Core Clinics priority (max 1 per Core track)
+    for tid in CORE_TRACK_IDS:
+        arts = raw_articles_by_track.get(tid, [])
+        for art in arts:
+            if art["pmid"] not in chosen_pmids:
+                final_by_track[tid] = [art]
+                chosen_pmids.add(art["pmid"])
+                break
+
+    # Step 2: Broad track competition by Impact/Popularity score
+    broad_candidates = []
+    for tid in BROAD_TRACK_IDS:
+        arts = raw_articles_by_track.get(tid, [])
+        for art in arts:
+            if art["pmid"] not in chosen_pmids:
+                broad_candidates.append((tid, art))
+                break
+
+    broad_candidates.sort(
+        key=lambda x: (
+            -x[1].get("impact_score", 0),
+            -int(bool(x[1].get("has_free_fulltext"))),
+            -(x[1].get("extracted_n") or 0)
+        )
+    )
+
+    remaining = max(0, max_total - sum(len(v) for v in final_by_track.values()))
+    for tid, art in broad_candidates:
+        if remaining > 0 and art["pmid"] not in chosen_pmids:
+            final_by_track[tid] = [art]
+            chosen_pmids.add(art["pmid"])
+            remaining -= 1
+        else:
+            skipped_by_cap.add(tid)
+
+    return final_by_track, skipped_by_cap
 
 
 def enrich_articles_with_gemini(articles_by_track, report_date, existing_summaries):
@@ -1017,27 +1157,16 @@ def enrich_articles_with_gemini(articles_by_track, report_date, existing_summari
                 "journal": a["journal"],
                 "extracted_n": a.get("extracted_n"),
                 "evidence_badge": a.get("evidence_badge"),
-                "abstract": smart_truncate_abstract(a["abstract"], 3000)
+                "abstract": smart_truncate_abstract(a["abstract"], 950)
             }
             for a in needs_ai_pmids
         ]
 
-        prompt = f"""คุณคือผู้เชี่ยวชาญด้านเภสัชบำบัดทางคลินิก (Clinical Pharmacy Specialist) ร่วมกับ ภก.รัฐนนท์ แสงไทยทวีพร (ประธานทีม IM โรงพยาบาลเสิงสาง)
-กรุณาสรุปข้อมูลงานวิจัยต่อไปนี้เป็น JSON Object โดยใช้รหัส PMID เป็น Key (ภาษาไทยเป็นธรรมชาติ ทับศัพท์คำคลินิกมาตรฐานได้ เช่น Adherence, Tapering, Relapse, Exacerbation, Non-inferior):
-{json.dumps(payload_items, ensure_ascii=False, indent=2)}
-
-ตอบกลับเป็น JSON เท่านั้น ตามโครงสร้างนี้:
-{{
-  "<pmid>": {{
-    "thai_takeaway": "สรุปใจความสำคัญที่สุด 1 บรรทัด ภาษาไทยเข้าใจง่าย สนุกกระชับ อ่านจบใน 5 วินาที",
-    "key_metrics": [
-      "ตัวเลขสถิติสำคัญข้อ 1 (เช่น N=..., HR/OR/RR, p-value, ประสิทธิผล)",
-      "ตัวเลขสถิติสำคัญข้อ 2 (ความปลอดภัย หรือผลลัพธ์รอง)"
-    ],
-    "soeng_sang_action": "ข้อเสนอแนะเชิงปฏิบัติการสำหรับเภสัชกรและแพทย์ รพ.เสิงสาง 1 บรรทัดคมๆ"
-  }}
-}}"""
-        parsed_ai = _call_gemini_json(prompt, task_label="article-summary")
+        prompt = f"""คุณคือเภสัชกรคลินิก รพ.เสิงสาง สรุปเปเปอร์ต่อไปนี้เป็น JSON Object (key=PMID) แบบสั้นคม อ่านจบไว จำไปใช้ได้ทันที ทับศัพท์คลินิกได้ (ห้ามใส่ " ซ้อนในข้อความ):
+{json.dumps(payload_items, ensure_ascii=False, separators=(",", ":"))}
+ตอบ JSON เท่านั้น:
+{{"<pmid>":{{"thai_takeaway":"สรุป 1 บรรทัดกระชับอ่านจบใน 3 วิ (<=110 ตัวอักษร)","key_metrics":["ตัวเลขสำคัญข้อ 1 (N/HR/OR/RR/%/p, <=75 ตัวอักษร)","ตัวเลขความปลอดภัย/ผลรองข้อ 2 (<=75 ตัวอักษร)"],"soeng_sang_action":"คำแนะนำหน้างาน รพ.เสิงสาง 1 ประโยคคมๆ (<=110 ตัวอักษร)"}}}}"""
+        parsed_ai = _call_gemini_json(prompt, task_label="article-summary", max_output_tokens=4096)
         if isinstance(parsed_ai, dict):
             for a in needs_ai_pmids:
                 info = parsed_ai.get(a["pmid"])
@@ -1064,15 +1193,15 @@ def enrich_articles_with_gemini(articles_by_track, report_date, existing_summari
                 a["soeng_sang_action"] = a.get("rx_sentinel_alert", "ประยุกต์ใช้ในการติดตามความปลอดภัยและประสิทธิภาพการใช้ยาในผู้ป่วย รพ.เสิงสาง")
 
 
-def select_weekly_bout_candidates(articles_by_track, fallback_bouts):
+def select_weekly_bout_candidates(articles_by_track, fallback_bouts, max_bouts=MAX_WEEKLY_ARTICLES):
     """
-    Implements User's 3-Main-Event Priority + Dynamic Shrink Rule (0 to max 7 real bouts):
+    Implements User's 3-Main-Event Priority + Dynamic Shrink Rule (0 to max_bouts real bouts, default 5):
     - First up to 3 slots (Main Events): Prioritize Core Clinic tracks (asthma_copd, smoking_cessation, schizophrenia_psych)
       that have brand-new unseen articles this week. If any Core track has 0 new articles, backfill the remaining
       Main Event slot(s) from the highest-impact Broad tracks.
-    - Remaining slots (up to 7 max): Add remaining Broad tracks that actually have new unseen articles.
-    - ZERO FILLER POLICY: Never pad with fake/old fallback bouts! If only 5 tracks have new papers,
-      only 5 bouts run that week (7 -> 6 -> 5 -> 4 -> 3... dynamically).
+    - Remaining slots (up to max_bouts): Add remaining Broad tracks that actually have new unseen articles.
+    - ZERO FILLER POLICY: Never pad with fake/old fallback bouts! If only 3 tracks have new papers,
+      only 3 bouts run that week (5 -> 4 -> 3... dynamically).
     """
     fallback_by_track = {b["track_id"]: copy.deepcopy(b) for b in fallback_bouts}
     track_icons = {t["id"]: t["icon"] for t in TRACK_CONFIGS}
@@ -1121,9 +1250,9 @@ def select_weekly_bout_candidates(articles_by_track, fallback_bouts):
             "fallback": fallback_by_track.get(tid)
         })
 
-    # 2) Fill remaining slots strictly from Broad tracks that actually have new unseen articles (max 7 total, zero filler)
+    # 2) Fill remaining slots strictly from Broad tracks that actually have new unseen articles (max_bouts total, zero filler)
     for tid, art in broad_ranked_primary:
-        if len(slots) >= 7:
+        if len(slots) >= max_bouts:
             break
         if tid in used_broad_for_main or art["pmid"] in used_pmids:
             continue
@@ -1138,7 +1267,7 @@ def select_weekly_bout_candidates(articles_by_track, fallback_bouts):
             "fallback": fallback_by_track.get(tid)
         })
 
-    return slots[:7]
+    return slots[:max_bouts]
 
 
 def _clamp_pct(val, default_val=50):
@@ -1150,10 +1279,10 @@ def _clamp_pct(val, default_val=50):
 
 def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bouts):
     """
-    Generates 7 fresh Showdown Bouts per week grounded in this week's newly fetched articles,
-    prioritizing the 3 Core Clinics for Main Events and backfilling cleanly from Broad tracks.
+    Generates up to 5 fresh Showdown Bouts per week grounded in this week's winning articles,
+    prioritizing the 3 Core Clinics for Main Events and filling remaining slots from top Broad tracks.
     """
-    slots = select_weekly_bout_candidates(articles_by_track, fallback_bouts)
+    slots = select_weekly_bout_candidates(articles_by_track, fallback_bouts, max_bouts=MAX_WEEKLY_ARTICLES)
     ai_input = []
     for rank, s in enumerate(slots, 1):
         art = s.get("article")
@@ -1171,7 +1300,8 @@ def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bou
             "impact_score": art.get("impact_score", 0),
             "thai_takeaway": art.get("thai_takeaway", ""),
             "key_metrics": art.get("key_metrics", []),
-            "abstract_excerpt": smart_truncate_abstract(art.get("abstract", ""), 1400)
+            "soeng_sang_action": art.get("soeng_sang_action", ""),
+            "abstract_excerpt": smart_truncate_abstract(art.get("abstract", ""), 400)
         })
 
     def _flatten_dict_bouts(obj):
@@ -1224,39 +1354,15 @@ def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bou
                 "evidence_badge": item["evidence_badge"],
                 "thai_takeaway": item["thai_takeaway"],
                 "key_metrics": item["key_metrics"],
-                "abstract_excerpt": smart_truncate_abstract(item["abstract_excerpt"], 550)
+                "soeng_sang_action": item["soeng_sang_action"],
+                "abstract_excerpt": smart_truncate_abstract(item["abstract_excerpt"], 400)
             }
             for item in batch_items
         ]
-        return f"""คุณคือโปรโมเตอร์เวทีมวยคลินิกและผู้เชี่ยวชาญเภสัชบำบัด รพ.เสิงสาง ({report_date})
-แปลงงานวิจัยชุดนี้เป็น JSON Object ศึกดวล 3 ยกโดยใช้ slot_key เดิมตรงตัวเป็น key:
-กติกาสำคัญ:
-- อ้างอิงข้อเท็จจริงและตัวเลขจากงานวิจัยนั้นๆ จริงเท่านั้น
-- ข้อความทุกช่องกระชับ สนุก ทับศัพท์แพทย์ได้ตามธรรมชาติ
-- ห้ามใส่เครื่องหมาย double quote (") ซ้อนในข้อความ String เด็ดขาด (ให้ใช้ '...' หรือไม่ใส่เครื่องหมายคำพูด)
-- ทุกคู่ต้องมีครบทุกฟิลด์ และ rounds ครบ 3 ยก โดย red_pct / blue_pct เป็นจำนวนเต็ม 15-95
-
-ข้อมูลงานวิจัย:
-{json.dumps(compact_items, ensure_ascii=False, indent=2)}
-
-รูปแบบ JSON Output:
-{{
-  "<slot_key>": {{
-    "tab_label": "ไอคอน + ชื่อคู่ดวลสั้นๆ ไม่เกิน 26 ตัวอักษร",
-    "headline": "พาดหัวศึกดวล 1 บรรทัด",
-    "red_name": "ชื่อมุมแดงสั้นๆ",
-    "red_sub": "คำขยายมุมแดง",
-    "blue_name": "ชื่อมุมน้ำเงินสั้นๆ",
-    "blue_sub": "คำขยายมุมน้ำเงิน",
-    "rounds": [
-      {{"title": "🥊 ยก 1: ...", "verdict": "ผลตัดสินสั้นๆ", "evidence_math": "สถิติสั้นๆ", "red_pct": 85, "blue_pct": 45}},
-      {{"title": "🥊 ยก 2: ...", "verdict": "ผลตัดสินสั้นๆ", "evidence_math": "สถิติสั้นๆ", "red_pct": 80, "blue_pct": 50}},
-      {{"title": "🥊 ยก 3: ...", "verdict": "ผลตัดสินสั้นๆ", "evidence_math": "ความคุ้มค่า/ความปลอดภัย", "red_pct": 75, "blue_pct": 55}}
-    ],
-    "verdict_text": "ฟันธงหน้างาน รพ.เสิงสาง 1 ประโยค",
-    "punchline": "หมัดเด็ดสรุปสั้นสำหรับ Telegram ไม่เกิน 75 ตัวอักษร"
-  }}
-}}"""
+        return f"""โปรโมเตอร์เวทีมวยคลินิก รพ.เสิงสาง ({report_date}): แปลงงานวิจัยนี้เป็น JSON ศึกดวล 3 ยก (key=slot_key เดิมตรงตัว) อ้างอิงข้อเท็จจริงและตัวเลขจริงเท่านั้น สนุกกระชับ ทับศัพท์แพทย์ได้ ห้ามใส่ " ซ้อนใน String (ใช้ '...' แทน) และ red_pct/blue_pct เป็นจำนวนเต็ม 15-95:
+{json.dumps(compact_items, ensure_ascii=False, separators=(",", ":"))}
+ตอบ JSON เท่านั้น:
+{{"<slot_key>":{{"tab_label":"ไอคอน+ชื่อคู่ (<=24 ตัวอักษร)","headline":"พาดหัว 1 บรรทัด (<=72 ตัวอักษร)","red_name":"มุมแดง (<=28 ตัวอักษร)","red_sub":"ขยายสั้น (<=34 ตัวอักษร)","blue_name":"มุมน้ำเงิน (<=28 ตัวอักษร)","blue_sub":"ขยายสั้น (<=34 ตัวอักษร)","rounds":[{{"title":"🥊 ยก 1: ... (<=34 ตัวอักษร)","verdict":"ผลตัดสิน (<=52 ตัวอักษร)","evidence_math":"สถิติสั้น (<=36 ตัวอักษร)","red_pct":85,"blue_pct":45}},{{"title":"🥊 ยก 2: ... (<=34 ตัวอักษร)","verdict":"ผลตัดสิน (<=52 ตัวอักษร)","evidence_math":"สถิติสั้น (<=36 ตัวอักษร)","red_pct":80,"blue_pct":50}},{{"title":"🥊 ยก 3: ... (<=34 ตัวอักษร)","verdict":"ผลตัดสิน (<=52 ตัวอักษร)","evidence_math":"คุ้มค่า/ปลอดภัย (<=36 ตัวอักษร)","red_pct":75,"blue_pct":55}}],"verdict_text":"ฟันธงหน้างาน รพ.เสิงสาง 1 ประโยค (<=115 ตัวอักษร)","punchline":"หมัดเด็ดสั้นสำหรับ Telegram (<=72 ตัวอักษร)"}}}}"""
 
     parsed_bouts = {}
     if ai_input:
@@ -1264,7 +1370,7 @@ def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bou
         for batch_name, batch_items in batches:
             if not batch_items:
                 continue
-            res = _call_gemini_json(_build_prompt(batch_items), task_label=f"dynamic-showdown-{batch_name}")
+            res = _call_gemini_json(_build_prompt(batch_items), task_label=f"dynamic-showdown-{batch_name}", max_output_tokens=4096)
             parsed_bouts.update(_flatten_dict_bouts(res))
 
         # Per-slot recovery retry for any slot still missing or malformed after batch generation
@@ -1276,7 +1382,7 @@ def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bou
             cand = _find_cand_for_slot(parsed_bouts, s, rank_num)
             if _validate_bout_cand(cand) is None:
                 print(f"[INFO] Retrying single slot dynamic showdown generation for {sk}...")
-                res_retry = _call_gemini_json(_build_prompt([ai_item_by_sk[sk]]), task_label=f"retry-{sk}")
+                res_retry = _call_gemini_json(_build_prompt([ai_item_by_sk[sk]]), task_label=f"retry-{sk}", max_output_tokens=4096)
                 flat_retry = _flatten_dict_bouts(res_retry)
                 if flat_retry:
                     if sk in flat_retry:
@@ -1364,10 +1470,12 @@ def generate_dynamic_showdown_bouts(articles_by_track, report_date, fallback_bou
     return final_bouts
 
 
-def build_markdown_report(articles_by_track, report_date):
+def build_markdown_report(articles_by_track, report_date, skipped_by_cap_tracks=None):
+    skipped_set = set(skipped_by_cap_tracks or [])
+    total_selected = sum(len(v) for v in articles_by_track.values())
     lines = [
-        f"# 🩺 สรุปรายงานวิจัยทางคลินิก 7 หมวดสำคัญ (Clinical Pharmacy Research Update)",
-        f"**ประจำวันที่:** {report_date} | **เวอร์ชันเครื่องยนต์:** `v3.0.0-HQ (Zero-Repeat PubMed & Dynamic Arena)`  ",
+        f"# 🩺 สรุปรายงานวิจัยทางคลินิก Top {total_selected} ประจำสัปดาห์ (สแกน 7 หมวดสำคัญ)",
+        f"**ประจำวันที่:** {report_date} | **เวอร์ชันเครื่องยนต์:** `v3.1.0-HQ (Lean Top-5 PubMed & Dynamic Arena)`  ",
         f"*กลุ่มงานเภสัชกรรมและทีมสารสนเทศทางการแพทย์ (IM Team) โรงพยาบาลเสิงสาง*\n",
         "---\n"
     ]
@@ -1380,7 +1488,10 @@ def build_markdown_report(articles_by_track, report_date):
 
         lines.append(f"### {idx}. {icon} {tname}\n")
         if not articles:
-            lines.append(f"- 🎯 **สถานะประจำสัปดาห์:** สัปดาห์นี้ไม่พบเปเปอร์ใหม่ที่ยังไม่เคยอ่าน (Strict Zero-Repeat) ในรอบ {track['days']} วันที่ผ่านมา\n")
+            if tid in skipped_set:
+                lines.append(f"- 🏆 **สถานะประจำสัปดาห์:** คัดเฉพาะ Top 5 ฮอตสุดประจำสัปดาห์ — หมวดนี้มีเปเปอร์ใหม่แต่ไม่ติด Top 2 หมวดเปิดกว้างรอบนี้ (เก็บเปเปอร์ไว้พิจารณาสัปดาห์ถัดไปโดยไม่เผาสิทธิ์ Zero-Repeat)\n")
+            else:
+                lines.append(f"- 🎯 **สถานะประจำสัปดาห์:** สัปดาห์นี้ไม่พบเปเปอร์ใหม่ที่ยังไม่เคยอ่าน (Strict Zero-Repeat) ในรอบ {track['days']} วันที่ผ่านมา\n")
             lines.append("---\n")
             continue
 
@@ -1433,13 +1544,14 @@ def update_readme_non_destructive(markdown_report):
             f.write(report_section)
 
 
-def generate_html_dashboard(markdown_content, report_date, articles_by_track, showdown_bouts):
-    """Fixes #3, #4, #6, #7 + v3.0-HQ Impact Badges & Dynamic Weekly Showdown preserving v2.3 3-Mode UI."""
+def generate_html_dashboard(markdown_content, report_date, articles_by_track, showdown_bouts, skipped_by_cap_tracks=None):
+    """Fixes #3, #4, #6, #7 + v3.1-HQ Lean Top-5 Impact Badges & Dynamic Weekly Showdown preserving v2.3 3-Mode UI."""
+    skipped_set = set(skipped_by_cap_tracks or [])
     total_articles = sum(len(v) for v in articles_by_track.values())
     free_pmc_count = sum(1 for arts in articles_by_track.values() for a in arts if a.get("has_free_fulltext"))
 
     # Build filter pills HTML
-    pills_html = ['<button class="pill-btn active" onclick="filterTrack(\'all\', this)">🌟 ทั้งหมด (7 หมวด)</button>']
+    pills_html = [f'<button class="pill-btn active" onclick="filterTrack(\'all\', this)">🌟 ทั้งหมด (Top {total_articles} / 7 หมวด)</button>']
     for track in TRACK_CONFIGS:
         tid = track["id"]
         cnt = len(articles_by_track.get(tid, []))
@@ -1459,9 +1571,13 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
 
         cards_html = []
         if not articles:
+            if tid in skipped_set:
+                empty_msg = "🏆 <strong>สถานะประจำสัปดาห์:</strong> คัดเฉพาะ Top 5 ฮอตสุดประจำสัปดาห์ — หมวดนี้มีเปเปอร์ใหม่แต่ไม่ติด Top 2 หมวดเปิดกว้างรอบนี้ (เก็บเปเปอร์ไว้พิจารณาสัปดาห์ถัดไปโดยไม่เผาสิทธิ์ Zero-Repeat)"
+            else:
+                empty_msg = f"🎯 <strong>สถานะประจำสัปดาห์:</strong> สัปดาห์นี้ไม่พบเปเปอร์ใหม่ที่ยังไม่เคยอ่าน (Strict Zero-Repeat) ในรอบ {track['days']} วันที่ผ่านมา"
             cards_html.append(f"""
             <div class="paper-card empty-card">
-              <div class="paper-takeaway">🎯 <strong>สถานะประจำสัปดาห์:</strong> สัปดาห์นี้ไม่พบเปเปอร์ใหม่ที่ยังไม่เคยอ่าน (Strict Zero-Repeat) ในรอบ {track['days']} วันที่ผ่านมา</div>
+              <div class="paper-takeaway">{empty_msg}</div>
             </div>""")
         else:
             for i, a in enumerate(articles, 1):
@@ -1586,7 +1702,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
       }}
     }} catch (e) {{}}
   </script>
-  <title>⚔️ Clinical Battle Arena (v3.0-HQ) | ภก.รัฐนนท์ แสงไทยทวีพร</title>
+  <title>⚔️ Clinical Battle Arena (v3.1.0-HQ) | ภก.รัฐนนท์ แสงไทยทวีพร</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800;900&family=Sarabun:wght@400;500;600;700&family=Bungee&display=swap" rel="stylesheet">
@@ -2683,7 +2799,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
   </nav>
 
   <header class="arena-header">
-    <div class="live-tag">🟢 PUBMED SENTINEL v3.0-HQ • ZERO-REPEAT &amp; DYNAMIC ARENA</div>
+    <div class="live-tag">🟢 PUBMED SENTINEL v3.1.0-HQ • LEAN TOP-5 &amp; DYNAMIC ARENA</div>
     <h1 class="arena-title">⚔️ CLINICAL BATTLE ARENA</h1>
     <div class="arena-subtitle">ระบบเฝ้าระวังงานวิจัยยา PubMed รายสัปดาห์ (3 คลินิกหลัก + 4 หมวดเปิดกว้างเภสัชกรรมคลินิก &amp; ความปลอดภัย) • รพ.เสิงสาง</div>
     <div class="kpi-strip">
@@ -2731,7 +2847,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
       <div class="chibi-avatar">👨‍⚕️</div>
       <div class="speech-bubble">
         <strong>โน้ตจาก ภก.รัฐนนท์ (ประธานทีม IM รพ.เสิงสาง):</strong>
-        "โหมดศึกดวลคัดเฉพาะงานวิจัยใหม่ประจำสัปดาห์ (สูงสุด 7 คู่ • ไม่ยัดไส้คู่เก่า) ให้อ่านสนุก กระชับ สแกนผลตัดสินได้ใน 1 นาที! ถอดศัพท์แพทย์เป็นภาษาคลินิกทับศัพท์มาตรฐานตามหน้างานจริง หากต้องการอ่านบทคัดย่อฉบับเต็ม สถิติ N, PMC Full-Text และบทวิเคราะห์ 3 มิติ รพ.เสิงสาง (Action, Rx-Sentinel, BI-HQ) คลิกปุ่ม <strong>'อ่านวิเคราะห์ฉบับเต็ม'</strong> หรือสลับไป <strong>'โหมดเอกสารทางการ'</strong> ด้านบนได้ทันทีครับ!"
+        "โหมดศึกดวลคัดเฉพาะงานวิจัยฮอตประจำสัปดาห์ (สูงสุด 5 คู่จากเรดาร์ 7 หมวด • ไม่ยัดไส้คู่เก่า) ให้อ่านสนุก กระชับ สแกนผลตัดสินได้ใน 1 นาที! ถอดศัพท์แพทย์เป็นภาษาคลินิกทับศัพท์มาตรฐานตามหน้างานจริง หากต้องการอ่านบทคัดย่อฉบับเต็ม สถิติ N, PMC Full-Text และบทวิเคราะห์ 3 มิติ รพ.เสิงสาง (Action, Rx-Sentinel, BI-HQ) คลิกปุ่ม <strong>'อ่านวิเคราะห์ฉบับเต็ม'</strong> หรือสลับไป <strong>'โหมดเอกสารทางการ'</strong> ด้านบนได้ทันทีครับ!"
       </div>
     </div>
 
@@ -2742,7 +2858,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
         <div class="deck-subtitle">คลิกการ์ดเพื่อสลับคู่มวยด้านบน หรือกดปุ่มอ่านวิเคราะห์เพื่อดูเอกสารและหลักฐานทางการแพทย์ฉบับเต็ม</div>
       </div>
       <div id="battle-filter-empty" class="paper-card empty-card" style="display:none;">
-        <div class="paper-takeaway">🎯 <strong>หมวดนี้ไม่มีเปเปอร์ใหม่ในรอบสัปดาห์นี้ (Strict Zero-Repeat):</strong> ระบบงดแสดงคู่เก่าซ้ำ เพื่อคงความสดใหม่ 100% ครับ</div>
+        <div class="paper-takeaway">🎯 <strong>หมวดนี้ไม่มีคู่มวยในรอบ Top 5 สัปดาห์นี้:</strong> อาจไม่พบเปเปอร์ใหม่ (Strict Zero-Repeat) หรือไม่ติด Top 2 หมวดเปิดกว้างที่คัดเข้าศึก — ระบบงดแสดงคู่เก่าซ้ำเพื่อคงความสดใหม่และกระชับ 100% ครับ</div>
       </div>
       <div class="champ-deck-grid">
         {champ_deck_joined}
@@ -3100,7 +3216,7 @@ def generate_html_dashboard(markdown_content, report_date, articles_by_track, sh
         {{ label: '☀️ สลับเป็นโหมดสว่าง (Apple Daylight)', tag: 'Theme', action: () => setTheme('light') }},
         {{ label: '📖 สลับเป็นโหมดถนอมสายตา (Claude Sepia)', tag: 'Theme', action: () => setTheme('sepia') }},
         {{ label: '🌙 สลับเป็นโหมดมืด (Linear Dark)', tag: 'Theme', action: () => setTheme('dark') }},
-        {{ label: '🥊 โหมดศึกดวล Quick-Scan (7 หมวด)', tag: 'Mode', action: () => switchMode('fun') }},
+        {{ label: '🥊 โหมดศึกดวล Quick-Scan (Top 5)', tag: 'Mode', action: () => switchMode('fun') }},
         {{ label: '📑 โหมดเอกสารทางการ (Formal Dossier)', tag: 'Mode', action: () => switchMode('formal') }},
       ];
 
@@ -3250,16 +3366,16 @@ def send_telegram_notification(report_date, total_articles, free_pmc_count, show
     bouts_summary = "\n\n".join(bouts_lines) if bouts_lines else "• สัปดาห์นี้ไม่มีเปเปอร์ใหม่ที่ยังไม่เคยอ่าน (Strict Zero-Repeat)"
 
     text = (
-        f"🥊 <b>PubMed Clinical Sentinel v3.0 • Weekly Briefing</b>\n"
+        f"🥊 <b>PubMed Clinical Sentinel v3.1.0-HQ • Weekly Briefing</b>\n"
         f"📅 <b>ประจำสัปดาห์ (วันจันทร์):</b> {report_date} (08:00 น.) | รพ.เสิงสาง (IM Team)\n\n"
-        f"📊 <b>Zero-Repeat Evidence Surveillance (7 หมวด):</b>\n"
-        f"• งานวิจัยใหม่สด 100% (N ≥ 30): <b>{total_articles} เรื่อง</b>\n"
+        f"📊 <b>Lean Top-5 Zero-Repeat (สแกน 7 หมวด):</b>\n"
+        f"• งานวิจัยฮอตใหม่สด 100% (N ≥ 30): <b>{total_articles} เรื่อง</b>\n"
         f"• PMC Full-Text อ่านฟรี: <b>{free_pmc_count} เรื่อง</b>\n\n"
-        f"⚔️ <b>ศึกดวลประจำสัปดาห์ ({len(showdown_bouts)} คู่ — คู่เอก 3 คลินิกหลัก + หมวดเภสัชกรรม):</b>\n\n"
+        f"⚔️ <b>ศึกดวลประจำสัปดาห์ ({len(showdown_bouts)} คู่ — คู่เอก 3 คลินิกหลัก + Top 2 หมวดฮอต):</b>\n\n"
         f"{bouts_summary}\n\n"
         f"🌐 <b>เปิดอ่านหน้า Battle Arena & Clinical Dossier:</b>\n"
         f"{portal_url}\n\n"
-        f"🤖 <i>Automated Weekly Surveillance Engine v3.0-HQ • รพ.เสิงสาง</i>"
+        f"🤖 <i>Automated Weekly Surveillance Engine v3.1.0-HQ • รพ.เสิงสาง</i>"
     )
 
     # Hard-safety guard: Telegram limit is 4,096 chars; cap strictly at 3,500 chars
@@ -3308,8 +3424,9 @@ def send_telegram_notification(report_date, total_articles, free_pmc_count, show
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    WEEKLY_TOKEN_USAGE.update({"calls": 0, "in": 0, "out": 0, "think": 0})
     report_date = datetime.date.today().strftime("%Y-%m-%d")
-    print(f"=== Starting PubMed Clinical Sentinel (Zero-Repeat 7-Track v3.0.0-HQ): {report_date} ===")
+    print(f"=== Starting PubMed Clinical Sentinel (Lean Top-5 v3.1.0-HQ): {report_date} ===")
 
     seen_data = load_json_file(SEEN_FILE, {"last_updated": None, "processed_pmids": []})
     seen_set = set(str(p) for p in seen_data.get("processed_pmids", []) if p)
@@ -3318,9 +3435,8 @@ def main():
     latest_report_path = os.path.join(REPORTS_DIR, f"{report_date}_clinical_sentinel.md")
     existing_summaries = parse_existing_markdown_summaries(REPORTS_DIR)
 
-    articles_by_track = {}
-    used_in_run_pmids = set()
-    newly_discovered_pmids = []
+    raw_articles_by_track = {}
+    candidate_pmids_in_run = set()
 
     for track in TRACK_CONFIGS:
         tid = track["id"]
@@ -3328,30 +3444,43 @@ def main():
         print(f"\n[SCAN] Searching track: {tname} (Ladder: {track.get('window_ladder', [7, 30, 90])} days)...")
 
         selected_articles, window_used = collect_unseen_articles_for_track(
-            track, seen_set, used_in_run_pmids
+            track, seen_set, candidate_pmids_in_run
         )
         track["days"] = window_used
-        articles_by_track[tid] = selected_articles
-
-        for a in selected_articles:
-            if a["pmid"] not in seen_set:
-                newly_discovered_pmids.append(a["pmid"])
+        raw_articles_by_track[tid] = selected_articles
 
         print(
-            f"  Selected {len(selected_articles)} unseen article(s) for {tname}: "
+            f"  Candidate {len(selected_articles)} unseen article(s) for {tname}: "
             f"{[(a['pmid'], a.get('impact_score')) for a in selected_articles]}"
         )
 
-    # Enrich all newly selected articles with Thai Quick-Scan clinical intelligence
-    print("\n[AI/SYNTHESIS] Enriching unseen articles with Thai Quick-Scan clinical intelligence...")
+    # Select Lean Top-5 winning articles (3 Core Clinics + Top 2 Broad Tracks by popularity/impact)
+    articles_by_track, skipped_by_cap_tracks = select_weekly_top_articles(
+        raw_articles_by_track, max_total=MAX_WEEKLY_ARTICLES
+    )
+    displayed_pmids = [
+        a["pmid"]
+        for arts in articles_by_track.values()
+        for a in arts
+    ]
+    newly_discovered_pmids = [p for p in displayed_pmids if p not in seen_set]
+    print(
+        f"\n[TOP-5] Selected {len(displayed_pmids)} winning article(s) "
+        f"(skipped_by_cap_tracks={sorted(skipped_by_cap_tracks)}): {displayed_pmids}"
+    )
+
+    # Enrich ONLY winning articles with Thai Quick-Scan clinical intelligence
+    print("\n[AI/SYNTHESIS] Enriching Top-5 winning articles with Thai Quick-Scan clinical intelligence...")
     enrich_articles_with_gemini(articles_by_track, report_date, existing_summaries)
 
     # Save active track snapshot cache
     save_json_file(CACHE_FILE, articles_by_track)
-    print(f"[CACHE] Saved active 7-track article snapshot to {CACHE_FILE}")
+    print(f"[CACHE] Saved active Lean Top-5 article snapshot to {CACHE_FILE}")
 
     # Build Markdown Report
-    markdown_report = build_markdown_report(articles_by_track, report_date)
+    markdown_report = build_markdown_report(
+        articles_by_track, report_date, skipped_by_cap_tracks=skipped_by_cap_tracks
+    )
 
     # 1. Non-Destructive README.md update
     update_readme_non_destructive(markdown_report)
@@ -3363,8 +3492,8 @@ def main():
         f.write(markdown_report)
     print(f"[SAVE] Archived report to {latest_report_path}")
 
-    # 3. Generate Dynamic Weekly Showdown Arena (3 Core Clinics prioritized as Main Events + Broad Backfill -> 7 Bouts)
-    print("\n[ARENA] Building 7 dynamic weekly showdown bouts (3 Core Clinics prioritized + Broad backfill)...")
+    # 3. Generate Dynamic Weekly Showdown Arena (1:1 with Top-5 winning articles, zero filler)
+    print("\n[ARENA] Building up to 5 dynamic weekly showdown bouts (3 Core Clinics + Top 2 Broad Tracks)...")
     dynamic_bouts = generate_dynamic_showdown_bouts(articles_by_track, report_date, DEFAULT_SHOWDOWN_BOUTS)
     calculated_bouts = compute_dynamic_evidence_math(dynamic_bouts, articles_by_track)
 
@@ -3374,27 +3503,31 @@ def main():
         markdown_report,
         report_date,
         articles_by_track,
-        calculated_bouts
+        calculated_bouts,
+        skipped_by_cap_tracks=skipped_by_cap_tracks
     )
     html_path = os.path.join(DOCS_DIR, "index.html")
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(html_dashboard)
-    print(f"[SAVE] Generated Mobile Battle Arena v3.0.0-HQ at {html_path}")
+    print(f"[SAVE] Generated Mobile Battle Arena v3.1.0-HQ at {html_path}")
 
     # 5. Export Standardized Multi-HQ Payload
     payload_data = {
-        "schema_version": "3.0.0-HQ",
+        "schema_version": "3.1.0-HQ",
         "project": "pubmed-clinical-sentinel",
         "generated_at": datetime.datetime.now().isoformat(),
         "report_date": report_date,
         "lead_investigator": "ภก.รัฐนนท์ แสงไทยทวีพร (ประธานทีม IM โรงพยาบาลเสิงสาง)",
         "summary_metrics": {
             "total_tracks": len(TRACK_CONFIGS),
-            "total_active_articles": sum(len(v) for v in articles_by_track.values()),
+            "max_weekly_articles": MAX_WEEKLY_ARTICLES,
+            "total_active_articles": len(displayed_pmids),
             "newly_discovered_pmids_count": len(newly_discovered_pmids),
+            "skipped_by_cap_tracks": sorted(skipped_by_cap_tracks),
             "free_pmc_fulltext_count": sum(
                 1 for arts in articles_by_track.values() for a in arts if a.get("has_free_fulltext")
-            )
+            ),
+            "token_usage": dict(WEEKLY_TOKEN_USAGE)
         },
         "showdown_bouts": calculated_bouts,
         "tracks": articles_by_track,
@@ -3409,9 +3542,9 @@ def main():
     save_json_file(PAYLOAD_FILE, payload_data)
     print(f"[BUS] Exported Multi-HQ standardized payload to {PAYLOAD_FILE}")
 
-    # 6. Persist ALL displayed PMIDs into seen_pmids.json to guarantee Zero-Repeat next week
+    # 6. Persist ONLY final displayed winning PMIDs (<=5) into seen_pmids.json (never burn skipped Broad tracks)
     added_seen = 0
-    for p in used_in_run_pmids:
+    for p in displayed_pmids:
         if p not in seen_set:
             seen_data.setdefault("processed_pmids", []).append(p)
             seen_set.add(p)
@@ -3425,7 +3558,7 @@ def main():
     print("\n[TELEGRAM] Checking Telegram dispatch configuration (Mondays 08:00 AM BKK)...")
     send_telegram_notification(
         report_date=report_date,
-        total_articles=sum(len(v) for v in articles_by_track.values()),
+        total_articles=len(displayed_pmids),
         free_pmc_count=sum(
             1 for arts in articles_by_track.values() for a in arts if a.get("has_free_fulltext")
         ),
@@ -3433,7 +3566,13 @@ def main():
         portal_url="https://nutcodelaw.github.io/pubmed-clinical-sentinel/"
     )
 
-    print("\n=== PubMed Clinical Sentinel v3.0.0-HQ completed successfully! ===")
+    total_tok = WEEKLY_TOKEN_USAGE["in"] + WEEKLY_TOKEN_USAGE["out"] + WEEKLY_TOKEN_USAGE["think"]
+    print(
+        f"[TOKENS] Weekly Total -> calls={WEEKLY_TOKEN_USAGE['calls']} "
+        f"in={WEEKLY_TOKEN_USAGE['in']} out={WEEKLY_TOKEN_USAGE['out']} "
+        f"think={WEEKLY_TOKEN_USAGE['think']} total={total_tok}"
+    )
+    print("\n=== PubMed Clinical Sentinel v3.1.0-HQ completed successfully! ===")
 
 
 if __name__ == "__main__":

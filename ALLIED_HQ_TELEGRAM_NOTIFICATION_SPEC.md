@@ -156,5 +156,7 @@ def send_telegram_alert(text: str, parse_mode: str = "HTML") -> bool:
 | `market-sherlock` | Weekly Candlestick Macro Strategy & Cockpit | `cron: '0 1 * * 1-5'` | **ทุกวันจันทร์ 08:00 น. (Weekly + Rollover)** | Active ✅ |
 
 การตั้งค่า GitHub Secrets สำหรับทุก Repository ใน Cluster (**Settings > Secrets and variables > Actions**):
-* `TELEGRAM_BOT_TOKEN` = `8845047207:AAFgu6i0Rg3U4uaFfBDtLEVkAVokCYpq2Vk`
+* `TELEGRAM_BOT_TOKEN` = `<SET_IN_GITHUB_ACTIONS_SECRET_TELEGRAM_BOT_TOKEN>`
 * `TELEGRAM_CHAT_ID` = `-1003712039650` *(ใส่เฉพาะเลขห้องกลุ่มนี้ตัวเดียวเท่านั้น ห้ามใส่ ID ส่วนตัว)*
+
+> ⚠️ **Security Note (2026-12-29):** Token value was scrubbed from HEAD. Any token previously committed to git history must be revoked/rotated via `@BotFather` (`/revoke`) and updated in GitHub Actions Secrets (`TELEGRAM_BOT_TOKEN`).
